@@ -53,11 +53,13 @@ export default async function ArticlePage({ params }: Props) {
   const popularCities = CITIES.filter((c) =>
     ['moskva', 'sankt-peterburg', 'ekaterinburg', 'novosibirsk', 'kazan', 'krasnodar', 'rostov-na-donu', 'nizhniy-novgorod'].includes(c.slug),
   );
-  // «Читайте также»: сначала статьи той же темы (связка про Poizon), потом остальные.
-  const isPoizon = (slug: string) => slug.includes('poizon');
+  // «Читайте также»: сначала статьи той же темы (Poizon; Taobao и Pinduoduo), потом остальные.
+  const topicOf = (slug: string) =>
+    slug.includes('poizon') ? 'poizon' : /taobao|pinduoduo/.test(slug) ? 'taobao' : '';
+  const topic = topicOf(article.slug);
   const rest = articles.filter((a) => a.slug !== article.slug);
-  const otherArticles = (isPoizon(article.slug)
-    ? [...rest.filter((a) => isPoizon(a.slug)), ...rest.filter((a) => !isPoizon(a.slug))]
+  const otherArticles = (topic
+    ? [...rest.filter((a) => topicOf(a.slug) === topic), ...rest.filter((a) => topicOf(a.slug) !== topic)]
     : rest
   ).slice(0, 4);
 

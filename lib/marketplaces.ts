@@ -77,7 +77,7 @@ export const MARKETPLACES: Marketplace[] = [
       { q: 'Берёте ли вы комиссию за выкуп с Taobao?', a: 'Да, 10% от стоимости товаров (минимум 500 ₽), а при заказе от 15 000 ₽ — 7%, от 35 000 ₽ — 5%. Плюс цена товара и доставка в Россию.' },
       { q: 'Можно ли заказать с Taobao опт?', a: 'Для крупного опта мы рекомендуем 1688 — там цены ниже и MOQ настраиваются. Но можно и с Taobao, если нужны мелкие партии. Открытая страница: /1688.' },
     ],
-    relatedArticles: ['kak-nayti-tovar-na-taobao-po-foto', 'razmernaya-setka-kitayskoy-odezhdy', 'taobao-vs-pinduoduo'],
+    relatedArticles: ['kak-zakazat-s-taobao-v-rossiyu', 'kak-zaregistrirovatsya-na-taobao-iz-rossii', 'posrednik-taobao-kak-vybrat', 'kak-nayti-tovar-na-taobao-po-foto', 'razmernaya-setka-kitayskoy-odezhdy', 'taobao-vs-pinduoduo'],
   },
   {
     slug: 'poizon',
@@ -288,7 +288,7 @@ export const MARKETPLACES: Marketplace[] = [
       { q: 'Что если продавец не отправляет иностранцам?', a: 'Это типичная ситуация на Pinduoduo. Мы выкупаем как локальный покупатель в Китае, товар идёт на наш склад в Гуанчжоу, и оттуда — в Россию. Продавец не знает, что товар поедет за границу.' },
       { q: 'Сколько идёт посылка с Pinduoduo?', a: 'От заказа до получения в России — 18-30 дней авто или 8-12 дней авиа. Включает: 1-3 дня на отправку продавцом, 5-10 дней на сборку партии и приёмку у нас, 15-25 дней (авто) или 3-5 дней (авиа) на путь в РФ.' },
     ],
-    relatedArticles: ['taobao-vs-pinduoduo', 'razmernaya-setka-kitayskoy-odezhdy'],
+    relatedArticles: ['kak-zakazat-s-pinduoduo-v-rossiyu', 'taobao-vs-pinduoduo', 'razmernaya-setka-kitayskoy-odezhdy'],
   },
 ];
 
