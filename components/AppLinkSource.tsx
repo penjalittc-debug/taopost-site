@@ -57,12 +57,18 @@ export default function AppLinkSource() {
       // Приватный режим или отключённое хранилище — просто оставим src=site.
     }
 
-    if (!stored) return;
-
     const apply = () => {
       document.querySelectorAll<HTMLAnchorElement>('a[href*="app.taopost.ru"]').forEach((a) => {
         try {
           const url = new URL(a.href);
+          // Отметка «пришёл через сайт» (05.12.2026): по ней приложение даёт
+          // новому клиенту скидку 10 % на доставку. Ставим всегда — источник
+          // ниже может смениться на рекламный канал, а отметка должна дойти.
+          if (url.searchParams.get('via') !== 'site') {
+            url.searchParams.set('via', 'site');
+            a.href = url.toString();
+          }
+          if (!stored) return;
           // 'site' и 'blog' — заглушки «канал неизвестен»: известный канал
           // их заменяет. Любую другую метку в ссылке не трогаем.
           const current = url.searchParams.get('src');

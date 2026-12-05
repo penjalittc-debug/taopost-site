@@ -93,7 +93,7 @@ export default async function ArticlePage({ params }: Props) {
   // Ссылка в приложение с меткой статьи: в разделе «Рост» видно, какая
   // статья даёт регистрации. Если человек пришёл на сайт с рекламной меткой,
   // AppLinkSource подставит её вместо blog — канал важнее страницы.
-  const appHref = `https://app.taopost.ru/?src=blog&utm_campaign=${article.slug}`;
+  const appHref = `https://app.taopost.ru/?src=blog&utm_campaign=${article.slug}&via=site`;
 
   // Блок «Закажем за вас» ставим перед вторым подзаголовком: замер 05.12.2026 —
   // читатель статьи смотрит 1,1–1,5 страницы и до блока внизу не доходит
@@ -161,10 +161,11 @@ export default async function ArticlePage({ params }: Props) {
 
             <aside className={s.inlineCta}>
               <div className={s.inlineCtaText}>
-                <div className={s.inlineCtaTitle}>Не хотите разбираться сами? Закажем за вас</div>
+                <div className={s.inlineCtaTitle}>Скидка 10 % на доставку из Китая новым клиентам</div>
                 <p className={s.inlineCtaLede}>
-                  Пришлите ссылку на товар с Taobao, Poizon, Pinduoduo или 1688 — выкупим,
-                  проверим на складе в Китае и привезём в ваш город. Доставка от 390 ₽/кг.
+                  Зарегистрируйтесь по кнопке ниже — скидка сама появится в счёте за первые
+                  три отправки, оформленные за 30 дней. Выкупим товар с Taobao, Poizon,
+                  Pinduoduo или 1688 и привезём в ваш город.
                 </p>
               </div>
               <div className={s.inlineCtaRow}>
@@ -174,7 +175,7 @@ export default async function ArticlePage({ params }: Props) {
                   data-ym-params={`{"slug":"${article.slug}"}`}
                   className={s.inlineCtaPrimary}
                 >
-                  Оформить заказ →
+                  Получить скидку →
                 </a>
                 <Link
                   href="/#calculator"
@@ -247,7 +248,7 @@ export default async function ArticlePage({ params }: Props) {
           <div className={s.articleCtaInner}>
             <h2 className={s.articleCtaH2}>Заказать доставку из Китая</h2>
             <p className={s.articleCtaLede}>
-              Наши менеджеры помогут с выбором товара, расчётом стоимости и оформлением заказа
+              Новым клиентам — скидка 10 % на первые три отправки, оформленные за 30 дней после регистрации
             </p>
             <div className={s.articleCtaRow}>
               <a
