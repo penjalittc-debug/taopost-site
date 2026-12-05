@@ -53,7 +53,13 @@ export default async function ArticlePage({ params }: Props) {
   const popularCities = CITIES.filter((c) =>
     ['moskva', 'sankt-peterburg', 'ekaterinburg', 'novosibirsk', 'kazan', 'krasnodar', 'rostov-na-donu', 'nizhniy-novgorod'].includes(c.slug),
   );
-  const otherArticles = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
+  // «Читайте также»: сначала статьи той же темы (связка про Poizon), потом остальные.
+  const isPoizon = (slug: string) => slug.includes('poizon');
+  const rest = articles.filter((a) => a.slug !== article.slug);
+  const otherArticles = (isPoizon(article.slug)
+    ? [...rest.filter((a) => isPoizon(a.slug)), ...rest.filter((a) => !isPoizon(a.slug))]
+    : rest
+  ).slice(0, 4);
 
   const jsonLd = {
     '@context': 'https://schema.org',

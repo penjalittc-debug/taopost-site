@@ -127,7 +127,7 @@ export const MARKETPLACES: Marketplace[] = [
       { q: 'Что если кроссовки не подойдут по размеру?', a: 'К сожалению, обмен невозможен — Poizon продаёт через аукционный механизм. Уточняйте размер заранее: наши менеджеры пришлют размерную сетку и помогут выбрать.' },
       { q: 'Можно ли заказать с Poizon одежду, не только кроссовки?', a: 'Да. На Poizon много брендовой одежды: Off-White, Supreme, Stussy, Bape, Palace, Essentials, Carhartt и др. Аутентификация распространяется на всю одежду.' },
     ],
-    relatedArticles: ['kak-zakazat-s-poizon-iz-rossii-2026', 'razmernaya-setka-kitayskoy-odezhdy'],
+    relatedArticles: ['kak-zakazat-s-poizon-iz-rossii-2026', 'poizon-original-ili-poddelka', 'dostavka-s-poizon-v-rossiyu-sroki-i-cena', 'poizon-cherez-posrednika-ili-samomu', 'poizon-otzyvy-pokupateley', 'razmernaya-setka-kitayskoy-odezhdy'],
   },
   {
     slug: '1688',
