@@ -90,6 +90,18 @@ export default async function ArticlePage({ params }: Props) {
     ],
   };
 
+  // Ссылка в приложение с меткой статьи: в разделе «Рост» видно, какая
+  // статья даёт регистрации. Если человек пришёл на сайт с рекламной меткой,
+  // AppLinkSource подставит её вместо blog — канал важнее страницы.
+  const appHref = `https://app.taopost.ru/?src=blog&utm_campaign=${article.slug}`;
+
+  // Блок «Закажем за вас» ставим перед вторым подзаголовком: замер 05.12.2026 —
+  // читатель статьи смотрит 1,1–1,5 страницы и до блока внизу не доходит
+  // (4 193 визита на статьи → 1,6 % переходов в приложение).
+  const secondH2 = article.content.indexOf('<h2', article.content.indexOf('<h2') + 3);
+  const contentTop = secondH2 > 0 ? article.content.slice(0, secondH2) : article.content;
+  const contentRest = secondH2 > 0 ? article.content.slice(secondH2) : '';
+
   const catVar = { ['--cat-color' as string]: article.categoryColor } as React.CSSProperties;
 
   return (
@@ -144,8 +156,43 @@ export default async function ArticlePage({ params }: Props) {
           <div className={s.contentInner}>
             <div
               className={s.articleContent}
-              dangerouslySetInnerHTML={{ __html: article.content }}
+              dangerouslySetInnerHTML={{ __html: contentTop }}
             />
+
+            <aside className={s.inlineCta}>
+              <div className={s.inlineCtaText}>
+                <div className={s.inlineCtaTitle}>Не хотите разбираться сами? Закажем за вас</div>
+                <p className={s.inlineCtaLede}>
+                  Пришлите ссылку на товар с Taobao, Poizon, Pinduoduo или 1688 — выкупим,
+                  проверим на складе в Китае и привезём в ваш город. Доставка от 390 ₽/кг.
+                </p>
+              </div>
+              <div className={s.inlineCtaRow}>
+                <a
+                  href={appHref}
+                  data-ym-goal="article_inline_app"
+                  data-ym-params={`{"slug":"${article.slug}"}`}
+                  className={s.inlineCtaPrimary}
+                >
+                  Оформить заказ →
+                </a>
+                <Link
+                  href="/#calculator"
+                  data-ym-goal="article_inline_calc"
+                  data-ym-params={`{"slug":"${article.slug}"}`}
+                  className={s.inlineCtaGhost}
+                >
+                  Рассчитать стоимость
+                </Link>
+              </div>
+            </aside>
+
+            {contentRest && (
+              <div
+                className={s.articleContent}
+                dangerouslySetInnerHTML={{ __html: contentRest }}
+              />
+            )}
 
             <div className={s.divider} />
 
@@ -203,13 +250,21 @@ export default async function ArticlePage({ params }: Props) {
               Наши менеджеры помогут с выбором товара, расчётом стоимости и оформлением заказа
             </p>
             <div className={s.articleCtaRow}>
+              <a
+                href={appHref}
+                data-ym-goal="article_cta_app"
+                data-ym-params={`{"slug":"${article.slug}"}`}
+                className={s.articleCtaPrimary}
+              >
+                Оформить заказ →
+              </a>
               <Link
                 href="/#calculator"
                 data-ym-goal="article_cta_calc"
                 data-ym-params={`{"slug":"${article.slug}"}`}
-                className={s.articleCtaPrimary}
+                className={s.articleCtaGhost}
               >
-                Рассчитать стоимость →
+                Рассчитать стоимость
               </Link>
               <Link
                 href="/#marketplaces"

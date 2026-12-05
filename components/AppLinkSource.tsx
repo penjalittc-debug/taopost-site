@@ -63,9 +63,14 @@ export default function AppLinkSource() {
       document.querySelectorAll<HTMLAnchorElement>('a[href*="app.taopost.ru"]').forEach((a) => {
         try {
           const url = new URL(a.href);
-          if (url.searchParams.get('src') && url.searchParams.get('src') !== 'site') return;
+          // 'site' и 'blog' — заглушки «канал неизвестен»: известный канал
+          // их заменяет. Любую другую метку в ссылке не трогаем.
+          const current = url.searchParams.get('src');
+          if (current && current !== 'site' && current !== 'blog') return;
           url.searchParams.set('src', stored!.s);
           if (stored!.c) url.searchParams.set('utm_campaign', stored!.c);
+          // Название статьи без её метки blog вводит в заблуждение — убираем.
+          else if (current === 'blog') url.searchParams.delete('utm_campaign');
           a.href = url.toString();
         } catch {
           // Ссылку, которую не удалось разобрать, оставляем как есть.
