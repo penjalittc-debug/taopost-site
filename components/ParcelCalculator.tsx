@@ -128,7 +128,7 @@ export default function ParcelCalculator() {
             Цена под ключ <span className="tp-gradient-text">до вашего города</span>
           </h2>
           <p className="tp-lede">
-            Карго из Китая + получение в России: самовывоз, СДЭК или Почта — сравните и выберите
+            Карго из Китая + получение в России: самовывоз или СДЭК — сравните и выберите
           </p>
           <div className="tp-min-policy">
             <div className="tp-min-policy__item">
@@ -298,7 +298,7 @@ export default function ParcelCalculator() {
                   )}
                   {loading && (
                     <div className="pc__cardLoading">
-                      <Loader2 size={16} className="pc__spin" /> Считаем СДЭК и Почту…
+                      <Loader2 size={16} className="pc__spin" /> Считаем СДЭК…
                     </div>
                   )}
                   {!loading && rates?.pickup && (
@@ -363,7 +363,7 @@ export default function ParcelCalculator() {
 
               <div className="pc__note">
                 Цена приблизительная: точная сумма зависит от фактического веса при упаковке
-                на складе. Почта России принимает посылки до 10 кг. Доставку по РФ
+                на складе. Доставку по РФ
                 оплачиваете при получении.
               </div>
             </div>
