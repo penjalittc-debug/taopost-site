@@ -223,8 +223,8 @@ export default function ExitIntent() {
               value={contact}
               onChange={(e) => setContact(e.target.value)}
               className="ei__input"
-              placeholder="Ник в Telegram или номер WhatsApp / Max (необязательно)"
-              aria-label="Telegram, WhatsApp или Max для отправки гайда"
+              placeholder="Ник в Telegram или номер в Max (необязательно)"
+              aria-label="Telegram или Max для отправки гайда"
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}

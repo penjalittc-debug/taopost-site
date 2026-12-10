@@ -1,11 +1,12 @@
 'use client';
-import { Send, Phone, MessageCircle, MessageSquare, AtSign } from 'lucide-react';
+import { Send, Phone, MessageSquare, AtSign } from 'lucide-react';
 
 // Где клиенту удобнее получить ответ — только мессенджеры. Звонка нет
 // (решение владельца 05.11.2026: звонить клиентам некому, заявки с одним
 // телефоном терялись). Значения совпадают с contactVia в /api/calculator и в
-// админке приложения.
-export type ContactVia = 'telegram' | 'whatsapp' | 'max';
+// админке приложения. WhatsApp из выбора убран 10.12.2026 (решение владельца);
+// сервер значение «whatsapp» по-прежнему принимает — ради страниц, открытых до выкладки.
+export type ContactVia = 'telegram' | 'max';
 
 /**
  * В поле «Ник в Telegram» часто вписывают телефон (06.11.2026: все заявки за
@@ -19,20 +20,18 @@ export function looksLikePhone(v: string): boolean {
 
 export const CONTACT_VIA_NAME: Record<ContactVia, string> = {
   telegram: 'Telegram',
-  whatsapp: 'WhatsApp',
   max: 'Max',
 };
 
 const OPTIONS: Array<{ id: ContactVia; Icon: typeof Send }> = [
   { id: 'telegram', Icon: Send },
-  { id: 'whatsapp', Icon: MessageCircle },
   { id: 'max', Icon: MessageSquare },
 ];
 
 /**
- * Три кнопки «Telegram · WhatsApp · Max» (выбор обязателен, по умолчанию
- * Telegram) и поле под выбранный мессенджер: ник для Telegram, номер для
- * WhatsApp/Max (если не тот же, что телефон).
+ * Две кнопки «Telegram · Max» (выбор обязателен, по умолчанию Telegram) и поле
+ * под выбранный мессенджер: ник для Telegram, номер для Max (если не тот же,
+ * что телефон).
  */
 export default function ContactViaPicker({
   value,
@@ -45,7 +44,7 @@ export default function ContactViaPicker({
   messenger: string;
   onMessengerChange: (v: string) => void;
 }) {
-  const isNumber = value === 'whatsapp' || value === 'max';
+  const isNumber = value === 'max';
   const nickIsPhone = value === 'telegram' && looksLikePhone(messenger);
 
   return (
@@ -89,7 +88,7 @@ export default function ContactViaPicker({
           {nickIsPhone ? (
             <span className="cvp__hint cvp__hint--warn" role="alert">
               Это номер, а нужен ник — вида @ivan. Он есть в Telegram: Настройки → Имя пользователя.
-              Нет ника — оставьте поле пустым или выберите WhatsApp / Max.
+              Нет ника — оставьте поле пустым или выберите Max.
             </span>
           ) : (
             <span className="cvp__hint">
@@ -126,7 +125,7 @@ export default function ContactViaPicker({
         }
         .cvp__label :global(svg) { color: #6B7280; }
         .cvp__opt { font-weight: 500; color: #6B7280; }
-        .cvp__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .cvp__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .cvp__btn {
           display: inline-flex; align-items: center; justify-content: center; gap: 8px;
           padding: 13px 12px; border-radius: 12px; border: 2px solid #E5E7EB;
@@ -135,10 +134,8 @@ export default function ContactViaPicker({
         }
         .cvp__btn :global(svg) { flex-shrink: 0; }
         .cvp__btn--active { border-color: #005C43; background: rgba(0,92,67,0.06); color: #004232; }
-        /* Узкая карточка: три кнопки в ряд не влезают с иконкой сбоку — ставим её над подписью. */
         @media (max-width: 520px) {
           .cvp__grid { gap: 8px; }
-          .cvp__btn { flex-direction: column; gap: 4px; padding: 10px 4px; font-size: 13px; }
         }
         .cvp__input {
           width: 100%; padding: 14px 16px; border-radius: 12px;

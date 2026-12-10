@@ -19,7 +19,7 @@ export default function LeadForm() {
   const [transport, setTransport] = useState<Transport>('auto');
   const [weight, setWeight] = useState('');
   const [contactVia, setContactVia] = useState<ContactVia>('telegram');
-  const [messenger, setMessenger] = useState(''); // ник в Telegram или номер в WhatsApp/Max
+  const [messenger, setMessenger] = useState(''); // ник в Telegram или номер в Max
   const [website, setWebsite] = useState(''); // honeypot — должно остаться пустым
   const [consent, setConsent] = useState(false); // 152-ФЗ: явное согласие на обработку ПДн
   const [status, setStatus] = useState<Status>('idle');
@@ -58,14 +58,14 @@ export default function LeadForm() {
         <div className="lf__copy">
           <span className="lf__eyebrow">
             <span className="lf__dot" />
-            Telegram, WhatsApp или Max
+            Telegram или Max
           </span>
           <h2 className="lf__title">
             Оставьте заявку — <span className="lf__accent">посчитаем доставку</span>
           </h2>
           <p className="lf__lede">
             Укажите город и телефон — посчитаем стоимость и поможем оформить первый заказ.
-            Ответим там, где вам удобно: в Telegram, WhatsApp или Max.
+            Ответим там, где вам удобно: в Telegram или Max.
           </p>
           <ul className="lf__benefits">
             <li><CheckCircle2 size={18} strokeWidth={2.4} /> Без предоплаты и обязательств</li>
@@ -129,7 +129,7 @@ export default function LeadForm() {
               </label>
 
               <label className="lf__field">
-                <span className="lf__label"><Phone size={14} strokeWidth={2.4} /> Телефон (WhatsApp / Max)</span>
+                <span className="lf__label"><Phone size={14} strokeWidth={2.4} /> Телефон</span>
                 <input
                   type="tel"
                   value={phone}

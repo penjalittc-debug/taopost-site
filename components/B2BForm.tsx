@@ -10,7 +10,6 @@ type Status = 'idle' | 'sending' | 'ok' | 'error';
 /** Как менеджер свяжется — для текста после отправки. */
 const VIA_PHRASE: Record<ContactVia, string> = {
   telegram: 'напишет вам в\u00a0Telegram',
-  whatsapp: 'напишет вам в\u00a0WhatsApp',
   max: 'напишет вам в\u00a0Max',
 };
 
@@ -37,7 +36,7 @@ export default function B2BForm({ variant = 'b2b' }: { variant?: 'b2b' | 'opt' }
   const [contact, setContact] = useState('');
   const [phone, setPhone] = useState('');
   const [contactVia, setContactVia] = useState<ContactVia>('telegram');
-  const [messenger, setMessenger] = useState(''); // ник в Telegram или номер в WhatsApp/Max
+  const [messenger, setMessenger] = useState(''); // ник в Telegram или номер в Max
   const [volume, setVolume] = useState('');
   const [category, setCategory] = useState('');
   const [description, setDescription] = useState('');
@@ -155,7 +154,7 @@ export default function B2BForm({ variant = 'b2b' }: { variant?: 'b2b' | 'opt' }
           </div>
 
           <label className="b2bf__field">
-            <span className="b2bf__label"><Phone size={14} strokeWidth={2.4} /> Телефон (WhatsApp / Max)</span>
+            <span className="b2bf__label"><Phone size={14} strokeWidth={2.4} /> Телефон</span>
             <input
               type="tel"
               value={phone}
