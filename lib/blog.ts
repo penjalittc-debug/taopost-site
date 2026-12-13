@@ -15,6 +15,7 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: 'kargo-ili-belaya-dostavka',
+    image: '/blog/kargo-ili-belaya-dostavka.jpg',
     title: 'Карго или белая доставка из Китая: в чём разница и что выбрать',
     description: 'Честное сравнение карго и официального импорта: за что вы платите, какие риски берёте и когда каждый вариант оправдан. Без запугивания и без рекламы.',
     category: 'Сравнения',
@@ -226,6 +227,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'skolko-stoit-dostavka-iz-kitaya-za-kg',
+    image: '/blog/skolko-stoit-dostavka-iz-kitaya-za-kg.jpg',
     title: 'Сколько на самом деле стоит доставка из Китая за килограмм',
     description: 'Разбираем, из чего складывается цена доставки из Китая, почему ставка за кг — это не вся сумма и на каких весах вас могут посчитать иначе. С реальными расчётами.',
     category: 'Сравнения',
@@ -724,6 +726,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'taobao-vs-pinduoduo',
+    image: '/blog/taobao-vs-pinduoduo.jpg',
     title: 'Taobao vs Pinduoduo: где дешевле и что лучше заказывать',
     description: 'Подробное сравнение двух главных китайских маркетплейсов: цены, ассортимент, качество товаров, надёжность продавцов. Что выбрать для конкретного заказа.',
     category: 'Сравнения',
@@ -800,6 +803,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'kak-zakazat-s-poizon-iz-rossii-2026',
+    image: '/blog/kak-zakazat-s-poizon-iz-rossii-2026.jpg',
     // 05.12.2026: центр связки статей про Poizon (org/08-growth/33 в репо taopost).
     // Убраны устаревшие места версии 02.06: «комиссия за выкуп 0 ₽», сроки 12–20
     // дней, «подделка технически невозможна», «перепродадим на Poizon», цены
@@ -891,6 +895,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'poizon-original-ili-poddelka',
+    image: '/blog/poizon-original-ili-poddelka.jpg',
     title: 'Poizon: оригинал или подделка — как устроена проверка и как убедиться самому',
     description: 'Оригинал ли на Poizon: как площадка проверяет товар, что такое сертификат и защитная клипса, чего проверка не гарантирует и как убедиться, что ваш заказ купили именно на Poizon.',
     category: 'Poizon',
@@ -963,6 +968,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'dostavka-s-poizon-v-rossiyu-sroki-i-cena',
+    image: '/blog/dostavka-s-poizon-v-rossiyu-sroki-i-cena.jpg',
     title: 'Доставка с Poizon в Россию: сколько идёт и сколько стоит',
     description: 'Доставка с Poizon в Россию по этапам: выкуп, проверка, склад в Китае, дорога до Москвы и СДЭК. Сроки авто и авиа, цена за килограмм и расчёт на паре кроссовок.',
     category: 'Poizon',
@@ -1036,6 +1042,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'poizon-cherez-posrednika-ili-samomu',
+    image: '/blog/poizon-cherez-posrednika-ili-samomu.jpg',
     title: 'Poizon через посредника или самому: что дешевле и надёжнее',
     description: 'Можно ли заказать с Poizon без посредника: что для этого нужно, где теряются деньги и время, сколько стоит посредник и как его выбрать. Сравнение на одном заказе.',
     category: 'Poizon',
@@ -1121,6 +1128,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'poizon-otzyvy-pokupateley',
+    image: '/blog/poizon-otzyvy-pokupateley.jpg',
     title: 'Poizon: отзывы покупателей — за что хвалят, с чем бывают проблемы',
     description: 'Как читать отзывы о Poizon (Dewu): чем отзывы о площадке отличаются от отзывов о посредниках, за что её ценят, где покупатели чаще всего ошибаются и как этого избежать.',
     category: 'Poizon',
@@ -1194,6 +1202,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'prilozhenie-poizon-kak-skachat-i-polzovatsya',
+    image: '/blog/prilozhenie-poizon-kak-skachat-i-polzovatsya.jpg',
     title: 'Приложение Poizon (Dewu): как скачать, разобраться без китайского и найти товар',
     description: 'Приложение Poizon — это китайское Dewu (得物). Как его найти и установить, есть ли русский язык, как перевести экран, зарегистрироваться, искать товар и скопировать ссылку для заказа.',
     category: 'Poizon',
@@ -1286,6 +1295,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'kak-vybrat-razmer-na-poizon',
+    image: '/blog/kak-vybrat-razmer-na-poizon.jpg',
     title: 'Как выбрать размер на Poizon: обувь и одежда',
     description: 'Как не ошибиться с размером на Poizon: где в приложении таблица размеров, как измерить стопу, как читать сетку кроссовок и одежды и что делать, если вы между двумя размерами.',
     category: 'Poizon',
@@ -1375,6 +1385,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'krossovki-s-poizon-kak-zakazat',
+    image: '/blog/krossovki-s-poizon-kak-zakazat.jpg',
     title: 'Кроссовки с Poizon: как заказать, что означает бирка и как её снять',
     description: 'Как заказать кроссовки с Poizon в Россию: поиск модели, размер, цена с доставкой. Что за бирка-клипса на кроссовках с Poizon, зачем она нужна и когда её можно снимать.',
     category: 'Poizon',
@@ -1457,6 +1468,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'ceny-na-poizon-v-rublyah',
+    image: '/blog/ceny-na-poizon-v-rublyah.jpg',
     title: 'Цены на Poizon: как перевести в рубли и почему у одного товара разные цены',
     description: 'Как читать цены на Poizon: перевод юаней в рубли, почему цена зависит от размера и способа отправки, что добавится к цене в приложении и сколько выйдет итог на трёх примерах.',
     category: 'Poizon',
@@ -1552,6 +1564,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'poizon-chto-eto-dewu',
+    image: '/blog/poizon-chto-eto-dewu.jpg',
     title: 'Poizon (Dewu) — что это за площадка и чем Poizon отличается от Dewu',
     description: 'Что такое Poizon простыми словами: китайская площадка Dewu (得物) с проверкой подлинности. Чем Poizon отличается от Dewu, Taobao и российских сайтов с тем же названием и как оттуда заказывают в Россию.',
     category: 'Poizon',
@@ -1632,6 +1645,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'odezhda-s-poizon-kak-zakazat',
+    image: '/blog/odezhda-s-poizon-kak-zakazat.jpg',
     title: 'Одежда с Poizon: что там есть, как искать и как заказать в Россию',
     description: 'Какую одежду продают на Poizon, как найти вещь по бренду, названию или фото, как не ошибиться с азиатским размером и сколько стоит заказ с доставкой — пример расчёта на худи.',
     category: 'Poizon',
@@ -1721,6 +1735,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'kak-otsledit-zakaz-s-poizon',
+    image: '/blog/kak-otsledit-zakaz-s-poizon.jpg',
     title: 'Как отследить заказ с Poizon: от продавца до пункта выдачи',
     description: 'Где смотреть, что происходит с заказом с Poizon на каждом этапе: выкуп, проверка площадки, склад в Китае, дорога в Россию и СДЭК. Что означают статусы и что делать, если статус не меняется.',
     category: 'Poizon',
@@ -1795,6 +1810,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'kak-zakazat-s-taobao-v-rossiyu',
+    image: '/blog/kak-zakazat-s-taobao-v-rossiyu.jpg',
     title: 'Как заказать с Taobao в Россию в 2026 году: пошаговая инструкция',
     description: 'Как заказать с Taobao в Россию самостоятельно или через посредника: как найти товар, проверить продавца, вписать адрес склада в Китае, оплатить и получить посылку. Пример расчёта.',
     category: 'Инструкции',
@@ -1905,6 +1921,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'kak-zaregistrirovatsya-na-taobao-iz-rossii',
+    image: '/blog/kak-zaregistrirovatsya-na-taobao-iz-rossii.jpg',
     title: 'Как зарегистрироваться на Taobao из России и что делать, если не приходит СМС',
     description: 'Регистрация на Taobao с российским номером по шагам: где выбрать код страны, что делать, если не приходит СМС или аккаунт просит проверку, и нужен ли вообще аккаунт, чтобы заказать.',
     category: 'Инструкции',
@@ -1981,6 +1998,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'posrednik-taobao-kak-vybrat',
+    image: '/blog/posrednik-taobao-kak-vybrat.jpg',
     title: 'Посредник Taobao: когда он нужен, сколько стоит и как выбрать',
     description: 'Что делает посредник Taobao, можно ли заказать без него, сколько стоит выкуп и доставка и по каким признакам выбирать посредника. Сравнение двух путей на одном заказе.',
     category: 'Инструкции',
@@ -2072,6 +2090,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'kak-zakazat-s-pinduoduo-v-rossiyu',
+    image: '/blog/kak-zakazat-s-pinduoduo-v-rossiyu.jpg',
     title: 'Как заказать с Pinduoduo в Россию в 2026 году: пошаговая инструкция',
     description: 'Как заказать с Pinduoduo в Россию: что такое групповая цена, как найти товар и проверить продавца, как вписать адрес склада, оплатить и получить посылку. Пример расчёта.',
     category: 'Инструкции',
@@ -2173,6 +2192,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'kak-zakazat-optom-s-1688-2026',
+    image: '/blog/kak-zakazat-optom-s-1688-2026.jpg',
     // 07.11.2026: статья переписана под запросы «как заказывать с 1688 в Россию»,
     // «как зарегистрироваться на 1688», «как оплатить 1688», «посредник 1688»
     // (≈ 4–5 тыс./мес, org/08-growth/26 §2.1 в репо taopost). Слаг тот же —
