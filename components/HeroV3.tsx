@@ -6,6 +6,8 @@ import { AIR_DAYS_TEXT, AIR_FROM_RUB, RETAIL_BASE_RUB, RETAIL_TIERS } from '@/li
 const AIR_PRICE = AIR_FROM_RUB.toLocaleString('ru-RU');
 import { Calculator as CalcIcon, ShieldCheck, Package, MapPin, Plane, Truck, Sparkles, Star, Boxes, Phone, FileCheck2, Shirt, Footprints, User } from 'lucide-react';
 import AppBadges from './AppBadges';
+import Snow from './winter/Snow';
+import { SnowCap, SnowDrift, SnowForest } from './winter/Decor';
 
 type Segment = {
   id: 'clothing' | 'sneakers' | 'wholesale';
@@ -128,21 +130,25 @@ export default function HeroV3() {
       <>
         <button type="button" onClick={() => setActiveId('clothing')} className={cls('', seg.id === 'clothing')}
           data-ym-goal="hero_segment_click" data-ym-params={`{"segment":"clothing","place":"${v}_tiles"}`}>
+          <SnowCap variant={0} />
           <span>Посылки от 1 штуки</span><b>450 ₽/кг</b>
           {v === 'd' && <small>товары с Taobao, Pinduoduo и Poizon</small>}
         </button>
         <button type="button" onClick={() => setActiveId('sneakers')} className={cls('air', seg.id === 'sneakers')}
           data-ym-goal="hero_segment_click" data-ym-params={`{"segment":"sneakers","place":"${v}_tiles_air"}`}>
+          <SnowCap variant={1} />
           <span>Авиа · {AIR_DAYS_TEXT}</span><b>от {AIR_PRICE} ₽/кг</b>
           {v === 'd' && <small>для срочных и дорогих товаров</small>}
         </button>
         <a href="/kargo-dostavka" className={cls('opt', isCargo)}
           data-ym-goal="opt_open_page" data-ym-params={`{"place":"${v}_tiles_cargo"}`}>
+          <SnowCap variant={2} />
           <span>Карго оптом</span><b>от {CARGO_RATE} $/кг</b>
           {v === 'd' && <small>по плотности груза · документы для WB и Ozon →</small>}
         </a>
         <a href="/sbornye-gruzy" className={cls('cons', false)}
           data-ym-goal="hero_segment_click" data-ym-params={`{"segment":"consolidated","place":"${v}_tiles_cons"}`}>
+          <SnowCap variant={3} />
           <span>Сборные грузы</span><b>{CONS_FIRST} ₽/кг</b>
           {v === 'd' && <small>{CONS_LADDER}</small>}
         </a>
@@ -155,6 +161,9 @@ export default function HeroV3() {
       <div className="hero3__mesh hero3__mesh--green" />
       <div className="hero3__mesh hero3__mesh--coral" />
       <div className="hero3__grid" />
+      <SnowForest />
+      <SnowDrift />
+      <Snow />
 
       <div className="hero3__container">
         <div className="hero3__layout">

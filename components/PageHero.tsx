@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import s from './PageHero.module.css';
+import Snow from './winter/Snow';
 
 type Props = {
   pill?: React.ReactNode;
@@ -14,6 +15,7 @@ type Props = {
 export default function PageHero({ pill, currentCrumb, title, lede, align = 'center' }: Props) {
   return (
     <section className={`${s.hero} ${align === 'left' ? s.leftHero : ''}`}>
+      <Snow />
       <div className={s.inner}>
         <nav aria-label="breadcrumb" className={s.crumbs}>
           <Link href="/">Главная</Link>

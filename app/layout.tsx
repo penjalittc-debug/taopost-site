@@ -4,6 +4,8 @@ import Script from "next/script";
 import { preload } from "react-dom";
 import "./fonts.css";
 import "./globals.css";
+import "@/components/winter/winter.css";
+import { WINTER_SCRIPT } from "@/components/winter/season";
 import MetrikaTracker from "@/components/MetrikaTracker";
 import AppLinkSource from "@/components/AppLinkSource";
 import ExitIntent from "@/components/ExitIntent";
@@ -66,8 +68,9 @@ export default function RootLayout({
 }>) {
   for (const href of RUBIK_PRELOAD) preload(href, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
   return (
-    <html lang="ru">
+    <html lang="ru" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: WINTER_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: `history.scrollRestoration = 'manual'; if (!location.hash) window.scrollTo(0, 0);` }} />
       </head>
       <body className="font-rubik">

@@ -5,6 +5,16 @@
   background: linear-gradient(160deg, #f0fdf9 0%, #ffffff 60%, #fff5f5 100%);
   padding: 120px 24px 60px;
   text-align: center;
+  position: relative;
+  isolation: isolate;
+}
+:global(html.winter) .hero {
+  background: linear-gradient(180deg, #A9CFCD 0%, #CFE4E3 60%, #ffffff 100%);
+}
+:global(html.winter) .hero .crumbs,
+:global(html.winter) .hero .crumbs a,
+:global(html.winter) .hero .lede {
+  color: #2F3B47;
 }
 .inner {
   max-width: 800px;

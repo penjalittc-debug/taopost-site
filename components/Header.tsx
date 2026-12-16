@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Send, Menu, X, User } from 'lucide-react';
+import { Garland } from './winter/Decor';
 
 const NAV_LINKS = [
   { label: 'О компании', href: '/o-kompanii' },
@@ -80,6 +81,8 @@ export default function Header() {
           </button>
         </div>
       </div>
+
+      {!menuOpen && <Garland />}
 
       {menuOpen && (
         <div className="hdr__mobile">

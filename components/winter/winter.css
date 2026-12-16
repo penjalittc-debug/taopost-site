@@ -1,0 +1,57 @@
+/* Новогоднее оформление. Включается классом html.winter (см. season.ts):
+   вне сезона всё скрыто и страница выглядит как обычно. */
+.w-snow, .w-cap, .w-garland, .w-forest, .w-drift { display: none; pointer-events: none; }
+
+html.winter .w-snow {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1;
+}
+
+/* ── Первый экран главной ── */
+html.winter .hero3 { background: linear-gradient(180deg, #A9CFCD 0%, #C6DFDE 42%, #DCECEB 100%); padding-bottom: 96px; overflow: visible; z-index: 1; }
+html.winter .hero3 > .w-drift { top: calc(100% - 1px); }
+html.winter .hero3__grid, html.winter .hero3__mesh { display: none; }
+html.winter .w-forest {
+  display: block; position: absolute; left: 0; bottom: -1px; width: 100%; height: 280px; z-index: -1;
+}
+html.winter .hero3 .hero3__lede,
+html.winter .hero3 .hero3__trustItem { color: #2F3B47; }
+html.winter .hero3 .hero3__trustItem--link { color: #0A0F1C; }
+html.winter .hero3 .hero3__pill { background: rgba(255,255,255,.6); }
+html.winter .hero3 .hero3__stats { background: rgba(255,255,255,.86); position: relative; }
+html.winter .hero3 .hero3__tile { position: relative; }
+html.winter .hero3 .hero3__mPrices { row-gap: 18px; }
+html.winter .hero3 .hero3__dPrices { row-gap: 26px; }
+
+html.winter .w-cap {
+  display: block; position: absolute; left: -5px; top: -11px; width: calc(100% + 10px); height: 30px;
+  overflow: visible; filter: drop-shadow(0 2px 2px rgba(20,70,80,.28));
+  transform-origin: 50% 35%; animation: w-settle 2.6s cubic-bezier(.2,.7,.2,1) both;
+}
+html.winter .hero3__tile--m .w-cap { height: 20px; top: -8px; left: -4px; width: calc(100% + 8px); }
+@keyframes w-settle { from { transform: scaleY(0); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ── Гирлянда под меню ── */
+html.winter .w-garland {
+  display: flex; position: absolute; top: 100%; left: 0; right: 0; height: 40px; overflow: hidden;
+  transition: opacity .25s ease;
+}
+/* При прокрутке прячем: иначе огоньки ложатся на текст страницы. */
+html.winter .hdr--scrolled .w-garland { opacity: 0; }
+.w-garland svg { flex: none; }
+.w-bulb { animation: w-twinkle 3.2s ease-in-out infinite; }
+@keyframes w-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* ── Подвал ── */
+html.winter .w-drift { display: block; position: absolute; top: -1px; left: 0; width: 100%; height: 40px; z-index: 0; }
+html.winter .ftr { padding-top: 96px; }
+html.winter .ftr .w-snow { opacity: .34; z-index: 0; }
+
+/* Телефон: лес ниже и мельче, чтобы ёлки стояли под плашкой с цифрами, а не за ней. */
+@media (max-width: 560px) {
+  html.winter .hero3 { padding-bottom: 124px; }
+  html.winter .w-forest { height: 180px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.winter .w-cap, .w-bulb { animation: none; }
+}

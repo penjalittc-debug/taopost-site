@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { Send, MessageCircle, BookOpen } from 'lucide-react';
 import { SERVICES } from '@/lib/services';
 import AppBadges from './AppBadges';
+import Snow from './winter/Snow';
+import { SnowDrift } from './winter/Decor';
 
 const NAV_LINKS = [
   { label: 'О компании', href: '/o-kompanii' },
@@ -27,6 +29,8 @@ export default function Footer() {
     <footer id="contacts" className="ftr">
       <div className="ftr__orb ftr__orb--tr" />
       <div className="ftr__orb ftr__orb--bl" />
+      <Snow density={0.6} />
+      <SnowDrift />
 
       <div className="ftr__inner">
         <div className="ftr__grid">
