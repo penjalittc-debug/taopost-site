@@ -2,6 +2,8 @@ import Header from '@/components/Header';
 import HeroV3 from '@/components/HeroV3';
 import PriceComparison from '@/components/PriceComparison';
 import PoizonShowcase from '@/components/PoizonShowcase';
+import Marketplaces from '@/components/Marketplaces';
+import PriceSimple from '@/components/PriceSimple';
 import HowItWorks from '@/components/HowItWorks';
 import ParcelCalculator from '@/components/ParcelCalculator';
 import LeadForm from '@/components/LeadForm';
@@ -224,12 +226,14 @@ export default async function Home() {
       ))}
       <Header />
       <main>
-        {/* Главная = 6 блоков (владелец 16.12.2026: «вижу только кучу информации»):
-            кто мы → как заказать → сколько выгода → цена → заявка → вопросы.
-            Опт и карго — на /business, площадки — строкой в первом экране,
-            примеры отзывов сняты: это были образцы, а не реальные отзывы. */}
+        {/* Порядок главной (владелец 16.12.2026: «вижу только кучу информации»):
+            кто мы и чем полезны → что и где купить → как заказать → сколько стоит →
+            товары → калькулятор → заявка → вопросы.
+            Опт и карго — на /business, примеры отзывов сняты: это были образцы, а не реальные отзывы. */}
         <HeroV3 />
+        <FadeIn delay={50}><Marketplaces /></FadeIn>
         <FadeIn delay={50}><HowItWorks /></FadeIn>
+        <FadeIn delay={50}><PriceSimple /></FadeIn>
         <FadeIn delay={50}>{showcase ? <PoizonShowcase data={showcase} /> : <PriceComparison />}</FadeIn>
         <FadeIn delay={50}><ParcelCalculator /></FadeIn>
         {/* Форма сразу после калькулятора: человек только что увидел цену —

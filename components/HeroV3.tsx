@@ -14,14 +14,6 @@ const HELP = [
   { Icon: Truck, title: 'Доставляем вместе со СДЭК', text: 'Везём из Китая в Россию, дальше СДЭК — до вашего города.' },
 ];
 
-const SHOPS = [
-  { name: 'Taobao', href: '/taobao' },
-  { name: 'Poizon', href: '/poizon' },
-  { name: 'Pinduoduo', href: '/pinduoduo' },
-  { name: '1688', href: '/1688' },
-  { name: 'Tmall', href: '/tmall' },
-];
-
 const PHONE_NUMBER = '+7 977 696-77-78';
 const PHONE_HREF = 'tel:+79776967778';
 
@@ -113,15 +105,11 @@ export default function HeroV3() {
               </ul>
             </div>
             <p className="hero3__sum">
-              Доставка из Китая — {RETAIL_BASE_RUB} ₽ за кг, комиссия за покупку — 10 %, минимум 500 ₽.
+              Доставка из Китая — {RETAIL_BASE_RUB} ₽ за кг, комиссия за покупку — 10 %, минимум 500&nbsp;₽.
             </p>
           </div>
         </div>
 
-        <nav id="marketplaces" className="hero3__shops" aria-label="Где покупаем">
-          <span>Покупаем здесь:</span>
-          {SHOPS.map((s) => <a key={s.href} href={s.href}>{s.name}</a>)}
-        </nav>
       </div>
 
       <style jsx>{`
@@ -280,17 +268,6 @@ export default function HeroV3() {
         .hero3__step p { margin: 4px 0 0; font-size: 15.5px; line-height: 1.45; color: #4B5563; }
         .hero3__sum { margin: 14px 4px 0; font-size: 14px; line-height: 1.45; color: #374151; }
 
-        .hero3__shops {
-          margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
-          position: relative; scroll-margin-top: 90px;
-        }
-        .hero3__shops span { font-size: 15px; font-weight: 600; color: #374151; margin-right: 4px; }
-        .hero3__shops a {
-          padding: 10px 18px; border-radius: 999px; background: #fff; border: 1.5px solid #E5E7EB;
-          font-size: 15px; font-weight: 700; color: #0A0F1C; text-decoration: none;
-        }
-        .hero3__shops a:hover { border-color: #005C43; color: #005C43; }
-
         @media (max-width: 960px) {
           .hero3 { padding: 96px 20px 40px; min-height: auto; }
           /* Телефон: что это → кнопка → как работает → цены → доверие и приложения. */
@@ -308,9 +285,6 @@ export default function HeroV3() {
           .hero3__how { padding: 24px 18px; }
           .hero3__steps { gap: 20px; }
           .hero3__step b { font-size: 18px; }
-          .hero3__shops { margin-top: 32px; gap: 8px; }
-          .hero3__shops span { width: 100%; text-align: center; margin: 0; }
-          .hero3__shops a { padding: 9px 15px; }
           .hero3__ctas { flex-direction: column; }
           .hero3__btn { justify-content: center; }
         }
