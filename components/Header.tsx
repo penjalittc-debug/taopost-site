@@ -270,11 +270,15 @@ export default function Header() {
           width: 100%;
         }
 
-        @media (max-width: 900px) {
+        .hdr__navLink { white-space: nowrap; }
+        /* Семь пунктов и две кнопки в строку не помещаются: меню уходит в «бургер», кнопки остаются. */
+        @media (max-width: 1240px) {
           .hdr__nav { display: none; }
+          .hdr__burger { display: inline-flex; }
+        }
+        @media (max-width: 900px) {
           .hdr__cta { display: none; }
           .hdr__login { display: none; }
-          .hdr__burger { display: inline-flex; }
         }
         @media (max-width: 480px) {
           .hdr__inner { padding: 0 16px; height: 64px; }
