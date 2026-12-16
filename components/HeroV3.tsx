@@ -41,8 +41,8 @@ export default function HeroV3() {
               </h1>
 
               <p className="hero3__lede">
-                Пришлите ссылку на товар — купим его и доставим в ваш город.
-                Искать, как оплатить и чем привезти, не придётся.
+                Вставьте ссылку на товар в&nbsp;нашем приложении, в&nbsp;разделе{' '}
+                <b>«Помощь с&nbsp;выкупом»</b>, — купим его и доставим в ваш город.
               </p>
 
               <div className="hero3__ctas">
@@ -204,6 +204,7 @@ export default function HeroV3() {
           margin: 0 0 28px;
         }
 
+        .hero3__lede b { color: #0A0F1C; font-weight: 700; }
         .hero3__ctas {
           display: flex; gap: 12px; flex-wrap: wrap;
           margin-bottom: 28px;
