@@ -22,3 +22,7 @@ export async function getShowcase(): Promise<Showcase | null> {
 
 /** Выбранный на витрине товар → форма заявки на той же странице. */
 export const PICK_EVENT = 'tp:pick-item';
+
+/** «Заказать» → окно «скачайте приложение и зарегистрируйтесь» (components/OrderDialog.tsx). */
+export const ORDER_EVENT = 'tp:order';
+export type OrderPick = { name: string; price: string; /** строка для формы заявки менеджеру */ lead: string };

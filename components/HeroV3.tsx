@@ -1,6 +1,7 @@
 'use client';
 import { RETAIL_BASE_RUB } from '@/lib/retailTariff';
 import { Calculator as CalcIcon, Phone, PiggyBank, ShoppingBag, Truck, Wallet } from 'lucide-react';
+import { ORDER_EVENT } from '@/lib/showcase';
 import AppBadges from './AppBadges';
 import Snow from './winter/Snow';
 import { SnowCap, SnowDrift, SnowForest } from './winter/Decor';
@@ -47,11 +48,12 @@ export default function HeroV3() {
 
               <div className="hero3__ctas">
                 <a
-                  href="https://app.taopost.ru/?src=site"
+                  href="https://app.taopost.ru/auth?mode=register&src=site"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent(ORDER_EVENT)); }}
                   className="hero3__btn hero3__btn--primary"
-                  data-ym-goal="cabinet_click"
+                  data-ym-goal="order_open"
                   data-ym-params='{"place":"hero"}'
                 >
                   <ShoppingBag size={18} strokeWidth={2.5} />

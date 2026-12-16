@@ -1,0 +1,20 @@
+.dialog {
+  width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0;
+  border: 0; border-radius: 24px; background: #fff; color: #0A0F1C; overflow-y: auto;
+}
+.dialog::backdrop { background: rgba(10, 15, 28, .55); }
+.body { position: relative; padding: 30px 26px 26px; text-align: center; }
+.close {
+  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; background: none; color: #4B5563; cursor: pointer;
+}
+.close:hover { background: #F3F4F6; }
+.pick { margin: 0 36px 18px; font-size: 15px; line-height: 1.4; color: #374151; }
+.pick b, .pick span { display: block; }
+.pick b { font-weight: 600; }
+.pick span { margin-top: 2px; font-size: 20px; font-weight: 700; color: #005C43; }
+.body h2 { margin: 0 24px 10px; font-size: 25px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px; }
+.text { margin: 0 0 20px; font-size: 16px; line-height: 1.5; color: #374151; }
+.register { width: 100%; margin: 16px 0 8px; }
+.more { margin: 12px 0 0; font-size: 15px; color: #4B5563; }
+.more a { color: #005C43; font-weight: 700; }

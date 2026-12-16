@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, Send, ShoppingBag } from 'lucide-react';
 import { ymReachGoal } from '@/lib/metrika';
-import { PICK_EVENT, type Showcase, type ShowcaseCard } from '@/lib/showcase';
+import { ORDER_EVENT, type OrderPick, type Showcase, type ShowcaseCard } from '@/lib/showcase';
 import s from './PoizonShowcase.module.css';
 
 const SHOP = 'https://app.taopost.ru/shop';
@@ -30,11 +30,13 @@ export default function PoizonShowcase({ data }: { data: Showcase }) {
   const [tab, setTab] = useState(data.groups[0].key);
   const group = data.groups.find((g) => g.key === tab) ?? data.groups[0];
 
-  const order = (c: ShowcaseCard) => {
+  const order = (e: React.MouseEvent, c: ShowcaseCard) => {
     ymReachGoal('showcase_item_click', { category: group.key, item: c.slug });
     if (data.open) return;
+    e.preventDefault();
     const price = `${c.exact ? '' : 'от '}${rub(c.fromRub)}`;
-    window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: `${c.brand} ${c.title} — ${price} (Poizon, ${c.slug})` }));
+    const name = `${c.brand} ${c.title}`;
+    window.dispatchEvent(new CustomEvent<OrderPick>(ORDER_EVENT, { detail: { name, price, lead: `${name} — ${price} (Poizon, ${c.slug})` } }));
   };
 
   return (
@@ -71,7 +73,7 @@ export default function PoizonShowcase({ data }: { data: Showcase }) {
               key={c.slug}
               href={data.open ? `${SHOP}/item/${encodeURIComponent(c.slug)}?src=site` : '#zayavka'}
               className={s.card}
-              onClick={() => order(c)}
+              onClick={(e) => order(e, c)}
             >
               <Pic card={c} />
               <span className={s.brand}>{c.brand}</span>

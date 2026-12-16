@@ -3,6 +3,7 @@ import HeroV3 from '@/components/HeroV3';
 import PriceComparison from '@/components/PriceComparison';
 import PoizonShowcase from '@/components/PoizonShowcase';
 import Marketplaces from '@/components/Marketplaces';
+import OrderDialog from '@/components/OrderDialog';
 import PriceSimple from '@/components/PriceSimple';
 import HowItWorks from '@/components/HowItWorks';
 import ParcelCalculator from '@/components/ParcelCalculator';
@@ -247,6 +248,7 @@ export default async function Home() {
       </main>
       <Footer />
       <TelegramFloat />
+      <OrderDialog />
     </>
   );
 }
