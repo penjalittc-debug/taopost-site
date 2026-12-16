@@ -1,581 +1,415 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { retailRate } from '@/lib/retailTariff';
+import { ChevronDown, Loader2, MapPin, Plus, Send, User, X, Trash2 } from 'lucide-react';
+import { RETAIL_LADDER_TEXT } from '@/lib/retailTariff';
 import {
-  Loader2, MapPin, Mail, Package, Ruler, Send, Store, Truck, User, Warehouse, X, Footprints,
-} from 'lucide-react';
+  CALC_TYPES, CARGO_DAYS_MAX, CARGO_DAYS_MIN, FEE_LADDER_TEXT, MIN_BUYOUT_CNY,
+  boxFor, computePriceCalc, parseAmount, type CalcTypeId,
+} from '@/lib/priceCalc';
 
-// Калькулятор посылки «как в приложении» (решение владельца 22.08.2026):
-// порт src/components/ParcelCalc.tsx из личного кабинета. Старый калькулятор
-// показывал только цену Китай→Москва — этот считает под ключ до города
-// клиента: карго + получение (самовывоз / СДЭК ПВЗ / СДЭК курьер / Почта).
-// Города и тарифы СДЭК/Почты тянем с публичного API приложения
-// (app.taopost.ru/api/public/calc/*, CORS открыт для taopost.ru).
+// Калькулятор «сколько я заплачу» — тот же, что в приложении
+// (src/components/PriceCalc.tsx, 16.12.2026). Раньше сайт считал только
+// доставку по размеру коробки: цены товара и комиссии в итоге не было.
+// Курс, города и СДЭК — с открытого API приложения (CORS для taopost.ru).
 
-const API_BASE = 'https://app.taopost.ru/api/public/calc';
-
-// ── Тарифное ядро: копия констант src/lib/tariff.ts приложения ──
-// Тариф лесенкой (10.11.2026, lib/retailTariff): 450 / 420 / 390 ₽/кг, вес округляется вверх до 0,5 кг,
-// минимум — 1 кг (17.09.2026), объёмный вес НЕ применяется, упаковка включена.
-const WEIGHT_STEP_KG = 0.5;
-// Ниже килограмма счёт не опускается: посылка на 300 г стоит как килограмм.
-const MIN_BILLABLE_KG = 1;
-const CARGO_DAYS_MIN = 20;
-const CARGO_DAYS_MAX = 25;
-
-function billableKg(actual: number): number {
-  if (!actual || actual <= 0 || !Number.isFinite(actual)) return 0;
-  const precise = Math.round(actual * 1000) / 1000;
-  const stepped = Math.ceil(precise / WEIGHT_STEP_KG) * WEIGHT_STEP_KG;
-  return Math.max(MIN_BILLABLE_KG, stepped);
-}
-
-// Стандартные коробки СДЭК — те же пресеты, что в приложении.
-type BoxPreset = { id: string; name: string; l: number; w: number; h: number; maxKg: number; hint: string };
-const BOX_PRESETS: BoxPreset[] = [
-  { id: 'mini',  name: 'MINI',  l: 23, w: 17, h: 13, maxKg: 0.6, hint: 'Футболка, сумка, ремень' },
-  { id: 'small', name: 'SMALL', l: 36, w: 26, h: 14, maxKg: 1.5, hint: 'Пара обуви в коробке' },
-  { id: 'large', name: 'LARGE', l: 40, w: 29, h: 16, maxKg: 2.5, hint: 'Обувь + несколько вещей' },
-  { id: 'y08',   name: 'Y-08',  l: 37, w: 29, h: 28, maxKg: 3.5, hint: 'Две пары обуви + вещи' },
-];
+const API_BASE = process.env.NEXT_PUBLIC_CALC_API || 'https://app.taopost.ru/api/public/calc';
 
 type City = { code: number; city: string; region: string; fullName: string };
-type Tariff = { sum: number; periodMin: number; periodMax: number; tariffCode: number; tariffName: string };
-type PochtaQuote = { sum: number; periodMin: number; periodMax: number; name: string };
-type RatesResponse = { pickup: Tariff | null; courier: Tariff | null; pochta: PochtaQuote | null };
+type Tariff = { sum: number; periodMin: number; periodMax: number };
+type Rates = { pickup: Tariff | null; courier: Tariff | null };
+type Receive = 'pickup' | 'courier' | 'self';
 
-const fmtRub = (n: number) => `${Math.round(n).toLocaleString('ru-RU')} ₽`;
-const parseNum = (s: string) => parseFloat(s.replace(',', '.')) || 0;
-function etaDate(extraDays: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + CARGO_DAYS_MAX + extraDays);
-  return d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' });
-}
+type Line = { id: number; type: CalcTypeId; price: string; qty: string; weight: string };
+
+const comma = (n: number) => String(n).replace('.', ',');
+const rub = (n: number) => `${Math.round(n).toLocaleString('ru-RU')} ₽`;
+const typeOf = (id: CalcTypeId) => CALC_TYPES.find((t) => t.id === id)!;
+const weightOf = (id: CalcTypeId) => {
+  const w = typeOf(id).weightKg;
+  return w == null ? '' : comma(w);
+};
+const newLine = (id: number): Line => ({ id, type: 'shoes', price: '', qty: '1', weight: weightOf('shoes') });
 
 export default function ParcelCalculator() {
-  const [boxId, setBoxId] = useState<string>('small');
-  const [weightStr, setWeightStr] = useState('');
-  const [dimL, setDimL] = useState('');
-  const [dimW, setDimW] = useState('');
-  const [dimH, setDimH] = useState('');
+  const [rate, setRate] = useState(0);
+  const [rateFailed, setRateFailed] = useState(false);
+  const [buyout, setBuyout] = useState(true);
+  const [lines, setLines] = useState<Line[]>([newLine(1)]);
   const [city, setCity] = useState<City | null>(null);
-  const [rates, setRates] = useState<RatesResponse | null>(null);
+  const [rates, setRates] = useState<Rates | null>(null);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [cdekError, setCdekError] = useState(false);
+  const [receive, setReceive] = useState<Receive>('pickup');
 
-  const manual = boxId === 'manual';
-  const box = BOX_PRESETS.find((b) => b.id === boxId) || null;
-  const weightKg = manual ? parseNum(weightStr) : (box?.maxKg ?? 0);
-  const dims = manual
-    ? { l: parseNum(dimL) || undefined, w: parseNum(dimW) || undefined, h: parseNum(dimH) || undefined }
-    : { l: box?.l, w: box?.w, h: box?.h };
-
-  const billable = billableKg(weightKg);
-  const rateRub = retailRate(billable);
-  const cargoRub = billable * rateRub;
-  const weightG = Math.round(weightKg * 1000);
-  const hasWeight = weightG >= 100;
-  // Потолок стороны — 99 см (реш. владельца 01.09.2026). Крупногабарит
-  // СДЭК-калькулятор считает по минимальному тарифу и цена врёт в меньшую
-  // сторону. Больше 99 см — индивидуальный расчёт через менеджера.
-  const MAX_SIDE_CM = 99;
-  const oversize = manual && [dims.l, dims.w, dims.h].some((v) => (v ?? 0) > MAX_SIDE_CM);
-  const isMoscow = !!city && (city.code === 44 || city.city.trim().toLowerCase() === 'москва');
-
-  // Тарифы СДЭК + Почты на смену города/веса/габаритов, с дебаунсом.
   useEffect(() => {
-    if (!city || weightG < 100 || oversize) { setRates(null); return; }
-    let cancelled = false;
-    setLoading(true); setError(null);
-    const params = new URLSearchParams({ to: String(city.code), weightG: String(weightG) });
-    if (dims.l) params.set('l', String(dims.l));
-    if (dims.w) params.set('w', String(dims.w));
-    if (dims.h) params.set('h', String(dims.h));
-    const timer = setTimeout(() => {
-      fetch(`${API_BASE}/rates?${params.toString()}`)
-        .then((r) => r.json())
-        .then((d: RatesResponse & { error?: string }) => {
-          if (cancelled) return;
-          if (d?.error) { setError(d.error); setRates(null); }
-          else setRates(d);
-        })
-        .catch(() => { if (!cancelled) setError('Не удалось получить тарифы — попробуйте ещё раз'); })
-        .finally(() => { if (!cancelled) setLoading(false); });
-    }, 350);
-    return () => { cancelled = true; clearTimeout(timer); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [city, weightG, dims.l, dims.w, dims.h, oversize]);
+    let alive = true;
+    fetch(`${API_BASE}/rate`)
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((d: { cny?: number }) => {
+        if (!alive) return;
+        if (d?.cny && d.cny > 0) setRate(d.cny); else setRateFailed(true);
+      })
+      .catch(() => { if (alive) setRateFailed(true); });
+    return () => { alive = false; };
+  }, []);
 
+  const parsed = lines.map((l) => ({
+    priceCny: parseAmount(l.price),
+    qty: Math.floor(parseAmount(l.qty)),
+    weightKg: parseAmount(l.weight),
+  }));
+  const weightG = Math.round(parsed.reduce((s, l) => s + l.weightKg * l.qty, 0) * 1000);
+
+  useEffect(() => {
+    setRates(null); setCdekError(false);
+    if (!city || weightG < 100 || weightG > 100_000) { setLoading(false); return; }
+    let cancelled = false;
+    setLoading(true);
+    const box = boxFor(weightG / 1000);
+    const q = new URLSearchParams({
+      to: String(city.code), weightG: String(weightG),
+      l: String(box.length), w: String(box.width), h: String(box.height),
+    });
+    const timer = setTimeout(() => {
+      fetch(`${API_BASE}/rates?${q}`)
+        .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then((d: Rates) => { if (!cancelled) setRates(d); })
+        .catch(() => { if (!cancelled) setCdekError(true); })
+        .finally(() => { if (!cancelled) setLoading(false); });
+    }, 500);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [city, weightG]);
+
+  // Выбранного способа в городе может не быть — тогда берём тот, что есть.
+  const chosen: Receive = receive === 'self' && city?.code === 44 ? 'self'
+    : receive !== 'self' && rates?.[receive] ? receive
+      : rates?.pickup ? 'pickup' : rates?.courier ? 'courier' : 'pickup';
+  const mile = chosen === 'self' ? null : rates?.[chosen] ?? null;
+  const calc = computePriceCalc({ buyout, lines: rate > 0 ? parsed : parsed.map((l) => ({ ...l, priceCny: 0 })), rate, lastMileRub: mile?.sum ?? 0 });
+  const { quote, delivery } = calc;
+  const mileKnown = chosen === 'self' || !!mile;
+  const ready = !!delivery && (!buyout || !!quote);
+
+  const patch = (id: number, p: Partial<Line>) =>
+    setLines((prev) => prev.map((l) => (l.id === id ? { ...l, ...p } : l)));
+
+  function showExample() {
+    setLines([{ ...newLine(1), price: '500' }]);
+  }
+
+  // Самовывоз — только москвичам: остальным не показываем путь груза (реш. 22.08.2026).
+  const isMoscow = !!city && (city.code === 44 || city.city.trim().toLowerCase() === 'москва');
   const ymParams = JSON.stringify({
-    place: 'calculator',
-    weight: billable,
-    city: city?.city ?? null,
-    cargo: Math.round(cargoRub),
+    place: 'calculator', mode: buyout ? 'buyout' : 'self',
+    weight: delivery?.billableWeight ?? null, city: city?.city ?? null, total: ready ? calc.totalRub : null,
   });
+
+  let step = 0;
 
   return (
     <section id="calculator" className="tp-section tp-section--muted">
       <div className="tp-mesh tp-mesh--coral tp-mesh--tl" />
-      <div className="tp-mesh tp-mesh--green tp-mesh--br" />
-
-      <div className="pc__wrap">
-        <div className="tp-section__head">
-          <span className="tp-eyebrow tp-eyebrow--coral">
-            <span className="tp-eyebrow__dot" />
-            Калькулятор
-          </span>
-          <h2 className="tp-h2">
-            Цена под ключ <span className="tp-gradient-text">до вашего города</span>
-          </h2>
-          <p className="tp-lede">
-            Доставка из Китая + получение в России: самовывоз или СДЭК — сравните и выберите
-          </p>
-          <div className="tp-min-policy">
-            <div className="tp-min-policy__item">
-              <span className="tp-min-policy__icon tp-min-policy__icon--coral">
-                <Package size={18} strokeWidth={2.5} />
-              </span>
-              <span>
-                <strong>Любой вес</strong> — порога нет
-                <span className="tp-min-policy__val"> — минимум 450 ₽ (1 кг)</span>
-              </span>
-            </div>
-            <div className="tp-min-policy__sep" />
-            <div className="tp-min-policy__item">
-              <span className="tp-min-policy__icon tp-min-policy__icon--green">
-                <Footprints size={18} strokeWidth={2.5} />
-              </span>
-              <span>
-                <strong>Poizon</strong>
-                <span className="tp-min-policy__val"> — от 1 пары кроссовок</span>
-              </span>
-            </div>
+      <div className="tp-section__head">
+        <span className="tp-eyebrow tp-eyebrow--coral"><span className="tp-eyebrow__dot" />Калькулятор</span>
+        <h2 className="tp-h2">Сколько это выйдет <span className="tp-gradient-text">до вашего города</span></h2>
+        <p className="tp-lede">Товар, комиссия и доставка. Видно, что и когда вы платите</p>
+      </div>
+    <div className="prc">
+      <div className="prc__col">
+        <section className="prc__card">
+          <h2 className="prc__h">Кто покупает товар?</h2>
+          <div className="prc__who" role="radiogroup" aria-label="Кто покупает товар">
+            <button type="button" role="radio" aria-checked={buyout} className={buyout ? 'on' : ''} onClick={() => setBuyout(true)}>
+              <b>TaoPost</b><span>Выкупим за вас</span>
+            </button>
+            <button type="button" role="radio" aria-checked={!buyout} className={!buyout ? 'on' : ''} onClick={() => setBuyout(false)}>
+              <b>Я сам</b><span>Только доставка</span>
+            </button>
           </div>
-        </div>
+        </section>
 
-        <div className="pc__grid">
-          {/* LEFT: параметры */}
-          <div className="tp-card pc__form">
-            <div className="pc__block">
-              <div className="pc__label">Размер посылки</div>
-              <div className="pc__boxes">
-                {BOX_PRESETS.map((b) => {
-                  const active = boxId === b.id;
-                  return (
-                    <button
-                      key={b.id}
-                      type="button"
-                      onClick={() => setBoxId(b.id)}
-                      className={`pc__box${active ? ' pc__box--active' : ''}`}
-                    >
-                      <div className="pc__boxHead">
-                        <span className="pc__boxName">Коробка {b.name}</span>
-                        <span className="pc__boxWeight">до {String(b.maxKg).replace('.', ',')} кг</span>
-                      </div>
-                      <div className="pc__boxDims">{b.l}×{b.w}×{b.h} см</div>
-                      <div className="pc__boxDesc">{b.hint}</div>
-                    </button>
-                  );
-                })}
-                <button
-                  type="button"
-                  onClick={() => setBoxId('manual')}
-                  className={`pc__box pc__box--custom${manual ? ' pc__box--active' : ''}`}
-                >
-                  <div className="pc__boxHead">
-                    <span className="pc__boxName">
-                      <Ruler size={14} strokeWidth={2.4} />
-                      Свои габариты
-                    </span>
-                  </div>
-                  <div className="pc__boxDesc">Укажите вес и размеры вручную</div>
-                </button>
-              </div>
-
-              {manual && (
-                <div className="pc__customRow">
-                  <label className="pc__field">
-                    <span className="pc__fieldLabel">Вес, кг</span>
-                    <input
-                      type="text" inputMode="decimal" value={weightStr}
-                      onChange={(e) => setWeightStr(e.target.value.replace(/[^\d.,]/g, ''))}
-                      placeholder="1.5" className="pc__input"
-                    />
-                  </label>
-                  <label className="pc__field">
-                    <span className="pc__fieldLabel">Длина, см</span>
-                    <input
-                      type="text" inputMode="numeric" value={dimL}
-                      onChange={(e) => setDimL(e.target.value.replace(/[^\d.,]/g, ''))}
-                      placeholder="40" className="pc__input"
-                    />
-                  </label>
-                  <label className="pc__field">
-                    <span className="pc__fieldLabel">Ширина, см</span>
-                    <input
-                      type="text" inputMode="numeric" value={dimW}
-                      onChange={(e) => setDimW(e.target.value.replace(/[^\d.,]/g, ''))}
-                      placeholder="30" className="pc__input"
-                    />
-                  </label>
-                  <label className="pc__field">
-                    <span className="pc__fieldLabel">Высота, см</span>
-                    <input
-                      type="text" inputMode="numeric" value={dimH}
-                      onChange={(e) => setDimH(e.target.value.replace(/[^\d.,]/g, ''))}
-                      placeholder="20" className="pc__input"
-                    />
-                  </label>
+        <section className="prc__card">
+          <h2 className="prc__h">Что везём?</h2>
+          {lines.map((l, i) => (
+            <div key={l.id} className="prc__line">
+              {lines.length > 1 && (
+                <div className="prc__lineHead">
+                  <b>Товар {i + 1}</b>
+                  <button type="button" aria-label={`Удалить товар ${i + 1}`} onClick={() => setLines((p) => p.filter((x) => x.id !== l.id))}>
+                    <Trash2 size={16} strokeWidth={2.2} />
+                  </button>
                 </div>
               )}
-            </div>
-
-            <div className="pc__block">
-              <div className="pc__label">Куда доставить</div>
-              <CityInput city={city} onSelect={setCity} />
-            </div>
-
-            {oversize && (
-              <div className="pc__oversize">
-                📏 Сторона больше {MAX_SIDE_CM} см — это крупногабарит,
-                автоматический расчёт для него не работает. Стоимость посчитает
-                менеджер индивидуально — напишите нам в Telegram.
-                <a
-                  href="https://t.me/Taopostchat_official?start=oversize"
-                  target="_blank" rel="noopener noreferrer"
-                  className="pc__oversizeBtn"
-                >
-                  Написать в Telegram
-                </a>
+              <div className="prc__types">
+                {CALC_TYPES.map((t) => (
+                  <button key={t.id} type="button" aria-pressed={l.type === t.id} className={l.type === t.id ? 'on' : ''}
+                    onClick={() => patch(l.id, { type: t.id, weight: weightOf(t.id) })}>
+                    {t.label}
+                  </button>
+                ))}
               </div>
-            )}
-
-            {hasWeight && !oversize && (
-              <div className="pc__cargo">
-                <div className="pc__cargoRow">
-                  <span>Доставка из Китая</span>
-                  <b>{fmtRub(cargoRub)}</b>
-                </div>
-                <div className="pc__cargoSub">
-                  До распределительного центра в РФ · к оплате{' '}
-                  {String(billable).replace('.', ',')} кг × {rateRub} ₽/кг · срок{' '}
-                  {CARGO_DAYS_MIN}–{CARGO_DAYS_MAX} дней · упаковка включена
-                </div>
+              <div className={`prc__fields${buyout ? '' : ' prc__fields--two'}`}>
+                {buyout && (
+                  <Field label="Цена за 1 шт" suffix="¥" value={l.price} placeholder="500" onChange={(v) => patch(l.id, { price: v })} />
+                )}
+                <Field label="Количество" suffix="шт" value={l.qty} placeholder="1" onChange={(v) => patch(l.id, { qty: v.replace(/[.,]/g, '') })} />
+                <Field label="Вес 1 шт" suffix="кг" value={l.weight} placeholder="1,5" onChange={(v) => patch(l.id, { weight: v })} />
               </div>
-            )}
+            </div>
+          ))}
+          <p className="prc__hint">Вес подставили примерный. Если знаете точный, впишите свой.</p>
+          {lines.length < 10 && (
+            <button type="button" className="prc__add" onClick={() => setLines((p) => [...p, newLine(Math.max(...p.map((x) => x.id)) + 1)])}>
+              <Plus size={16} strokeWidth={2.5} /> Добавить ещё товар
+            </button>
+          )}
+        </section>
+
+        <section className="prc__card">
+          <h2 className="prc__h">Куда доставить?</h2>
+          <CityInput city={city} onSelect={setCity} />
+          <div className="prc__ways" role="radiogroup" aria-label="Как получить посылку">
+            {rates?.pickup && <Way on={chosen === 'pickup'} title="Пункт СДЭК" price={rub(rates.pickup.sum)} onClick={() => setReceive('pickup')} />}
+            {rates?.courier && <Way on={chosen === 'courier'} title="Курьер СДЭК" price={rub(rates.courier.sum)} onClick={() => setReceive('courier')} />}
+            {isMoscow && <Way on={chosen === 'self'} title="Заберу сам" price="0 ₽" onClick={() => setReceive(chosen === 'self' ? 'pickup' : 'self')} />}
           </div>
-
-          {/* RIGHT: получение в России */}
-          <div className="pc__result">
-            <div className="pc__resultCard">
-              <div className="pc__resultLabel">Получение в России</div>
-
-              {!hasWeight && (
-                <div className="pc__hint">Укажите размер или вес посылки — покажем стоимость.</div>
-              )}
-              {hasWeight && !oversize && !city && (
-                <div className="pc__hint">Выберите город — покажем стоимость получения.</div>
-              )}
-              {oversize && (
-                <div className="pc__hint">Крупногабарит — индивидуальный расчёт, напишите менеджеру.</div>
-              )}
-              {error && !loading && <div className="pc__err">{error}</div>}
-
-              {hasWeight && !oversize && city && (
-                <div className="pc__cards">
-                  {/* Самовывоз — только для Москвы: клиентам из регионов не
-                      показываем, что груз идёт через Москву (реш. 22.08.2026). */}
-                  {isMoscow && (
-                    <CarrierCard
-                      icon={<Warehouse size={16} strokeWidth={2.3} />}
-                      name="Самовывоз"
-                      note="РЦ Москва"
-                      rfCost={0}
-                      total={cargoRub}
-                      dateTo={etaDate(0)}
-                      free
-                    />
-                  )}
-                  {loading && (
-                    <div className="pc__cardLoading">
-                      <Loader2 size={16} className="pc__spin" /> Считаем СДЭК…
-                    </div>
-                  )}
-                  {!loading && rates?.pickup && (
-                    <CarrierCard
-                      icon={<Store size={16} strokeWidth={2.3} />}
-                      name="СДЭК — пункт выдачи"
-                      note={`${rates.pickup.periodMin}–${rates.pickup.periodMax} дн. по РФ`}
-                      rfCost={rates.pickup.sum}
-                      total={cargoRub + rates.pickup.sum}
-                      dateTo={etaDate(rates.pickup.periodMax)}
-                    />
-                  )}
-                  {!loading && rates?.courier && (
-                    <CarrierCard
-                      icon={<Truck size={16} strokeWidth={2.3} />}
-                      name="СДЭК — курьер"
-                      note={`до двери · ${rates.courier.periodMin}–${rates.courier.periodMax} дн. по РФ`}
-                      rfCost={rates.courier.sum}
-                      total={cargoRub + rates.courier.sum}
-                      dateTo={etaDate(rates.courier.periodMax)}
-                    />
-                  )}
-                  {!loading && rates?.pochta && (
-                    <CarrierCard
-                      icon={<Mail size={16} strokeWidth={2.3} />}
-                      name="Почта России"
-                      note={`в отделение · ${rates.pochta.periodMin === rates.pochta.periodMax
-                        ? rates.pochta.periodMax
-                        : `${rates.pochta.periodMin}–${rates.pochta.periodMax}`} дн. по РФ`}
-                      rfCost={rates.pochta.sum}
-                      total={cargoRub + rates.pochta.sum}
-                      dateTo={etaDate(rates.pochta.periodMax)}
-                    />
-                  )}
-                </div>
-              )}
-
-              <div className="pc__ctaRow">
-                <a
-                  href="https://app.taopost.ru/?src=site"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="tp-btn tp-btn--primary tp-btn--lg pc__cta"
-                  data-ym-goal="cabinet_click"
-                  data-ym-params={ymParams}
-                >
-                  <User size={18} strokeWidth={2.5} />
-                  Оформить в личном кабинете
-                </a>
-                <a
-                  href="https://t.me/Taopostchat_official"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="tp-btn tp-btn--ghost tp-btn--lg pc__cta pc__cta--secondary"
-                  data-ym-goal="telegram_click"
-                  data-ym-params={ymParams}
-                >
-                  <Send size={18} strokeWidth={2.5} />
-                  Спросить в чате TaoPost
-                </a>
-              </div>
-
-              <div className="pc__note">
-                Цена приблизительная: точная сумма зависит от фактического веса при упаковке
-                на складе. Доставку по РФ
-                оплачиваете при получении.
-              </div>
-            </div>
-          </div>
-        </div>
+          {loading && <p className="prc__hint"><Loader2 size={13} className="prc__spin" /> Считаем СДЭК…</p>}
+          {cdekError && <p className="prc__warn">Не удалось узнать цену СДЭК. Остальное посчитано верно, попробуйте выбрать город ещё раз.</p>}
+        </section>
       </div>
 
-      <style jsx>{`
-        .pc__wrap {
-          max-width: 1080px;
-          margin: 0 auto;
-          position: relative;
+      <div className="prc__col prc__col--result">
+        <section className="prc__card" aria-live="polite">
+          <h2 className="prc__h">Сколько вы заплатите</h2>
+
+          {!ready && (
+            <div className="prc__empty">
+              {buyout && !quote && rateFailed ? 'Курс юаня сейчас не загрузился. Обновите страницу или спросите менеджера в Telegram.' : buyout && !quote ? 'Впишите цену товара в юанях, и мы посчитаем итог.' : 'Укажите вес товара, и мы посчитаем доставку.'}
+              {buyout && !quote && rate > 0 && <button type="button" onClick={showExample}>Показать на примере обуви за 500 ¥</button>}
+            </div>
+          )}
+
+          {quote && (
+            <Pay n={++step} title="Товар и выкуп" when="До выкупа, по счёту" sum={rub(quote.payNowRub)}>
+              <Row k={`Товар: ${comma(quote.goodsCny)} ¥ × ${rate.toFixed(2).replace('.', ',')} ₽`} v={rub(quote.goodsRub)} />
+              <Row k={quote.commissionIsMin ? 'Комиссия за выкуп (минимум)' : `Комиссия за выкуп ${Math.round(quote.commissionPct * 100)}\u00a0%`} v={rub(quote.commissionRub)} />
+              {quote.belowMin && (
+                <p className="prc__warn">Выкупаем заказы от {MIN_BUYOUT_CNY} ¥. Добавьте товаров ещё на {comma(quote.missingCny)} ¥.</p>
+              )}
+              {!quote.belowMin && quote.next && (
+                <p className="prc__tip">
+                  Добавьте товаров на {rub(quote.next.missingRub)}, и комиссия станет {Math.round(quote.next.pct * 100)} % вместо {Math.round(quote.commissionPct * 100)} %.
+                </p>
+              )}
+            </Pay>
+          )}
+
+          {delivery && (!buyout || quote) && (
+            <Pay n={++step} title="Доставка из Китая" when="Через 7 дней после выезда груза" sum={rub(delivery.costRub)}>
+              <Row k={`${comma(delivery.billableWeight)} кг × ${delivery.rateRub} ₽`} v={rub(delivery.costRub)} />
+              <p className="prc__small">
+                {delivery.billableWeight > calc.weightKg && `Вес ${comma(calc.weightKg)} кг округляется до ${comma(delivery.billableWeight)} кг. `}
+                Обычная упаковка уже в цене.
+              </p>
+            </Pay>
+          )}
+
+          {ready && (
+            <Pay n={++step} title={chosen === 'self' ? 'Самовывоз в Москве' : 'Доставка по России'} when={chosen === 'self' ? 'Бесплатно' : 'При получении, в СДЭК'}
+              sum={chosen === 'self' ? '0 ₽' : mile ? rub(mile.sum) : loading ? '…' : '?'}>
+              {!mileKnown && !loading && <p className="prc__small">{cdekError ? 'Цена СДЭК сейчас недоступна.' : 'Выберите город, чтобы узнать цену доставки по России.'}</p>}
+              {mile && <p className="prc__small">{chosen === 'pickup' ? 'Пункт выдачи' : 'Курьер до двери'}, {city?.city}</p>}
+            </Pay>
+          )}
+
+          {ready && (
+            <div className="prc__total">
+              <div>
+                <b>{mileKnown ? 'Итого' : 'Итого без доставки по России'}</b>
+                <span>
+                  Примерно {CARGO_DAYS_MIN}–{CARGO_DAYS_MAX} дней от выезда из Китая до России
+                  {mile ? `, потом СДЭК ${mile.periodMin}–${mile.periodMax} дн.` : ''}
+                </span>
+              </div>
+              <strong>≈ {rub(calc.totalRub)}</strong>
+            </div>
+          )}
+          {ready && calc.missingPrice > 0 && <p className="prc__warn">Не у всех товаров указана цена, итог будет больше.</p>}
+          {ready && calc.missingWeight > 0 && <p className="prc__warn">Не у всех товаров указан вес, доставка выйдет дороже.</p>}
+          {!buyout && ready && <p className="prc__small">Товар вы оплачиваете продавцу сами, комиссии TaoPost нет.</p>}
+
+          <div className="prc__cta">
+            <a href="https://app.taopost.ru/?src=site" target="_blank" rel="noopener noreferrer"
+              className="tp-btn tp-btn--primary tp-btn--lg" data-ym-goal="cabinet_click" data-ym-params={ymParams}>
+              <User size={18} strokeWidth={2.5} /> Оформить в личном кабинете
+            </a>
+            <a href="https://t.me/Taopostchat_official" target="_blank" rel="noopener noreferrer"
+              className="tp-btn tp-btn--ghost tp-btn--lg" data-ym-goal="telegram_click" data-ym-params={ymParams}>
+              <Send size={18} strokeWidth={2.5} /> Не знаю цену или вес, помогите
+            </a>
+          </div>
+        </section>
+
+        <section className="prc__card prc__faq">
+          <Faq q="Где посмотреть цену товара?">
+            <ol>
+              <li>Откройте товар на Taobao, Poizon, 1688 или Pinduoduo.</li>
+              <li>Выберите свой размер и цвет: от них цена меняется.</li>
+              <li>Возьмите число рядом со знаком ¥ и впишите его в поле «Цена».</li>
+            </ol>
+            <p>Не получается? Пришлите ссылку или фото менеджеру в Telegram, поможем бесплатно.</p>
+          </Faq>
+          <Faq q="Из чего складывается итог?">
+            <p><b>Товар.</b> Цена в юанях по курсу TaoPost: курс ЦБ плюс 1,3 ₽.</p>
+            <p><b>Комиссия за выкуп.</b> {FEE_LADDER_TEXT}. Если покупаете сами, комиссии нет.</p>
+            <p><b>Доставка из Китая.</b> {RETAIL_LADDER_TEXT}. Вес округляем вверх до 0,5 кг, минимум 1 кг.</p>
+            <p><b>Доставка по России.</b> Платите СДЭК при получении. В Москве можно забрать самому, это бесплатно.</p>
+          </Faq>
+          <Faq q="Почему счёт может отличаться?">
+            <p>Точный вес узнаём на складе, когда взвесим коробку вместе с упаковкой. Курс берём на день счёта.</p>
+            <p>В расчёт не входит доставка от продавца до нашего склада в Китае, если она платная, и дополнительные услуги. Вещь длиннее 99 см посчитает менеджер.</p>
+          </Faq>
+        </section>
+      </div>
+
+      <style jsx global>{`
+        .prc {
+          --ink: #111827; --text: #374151; --text-faint: #9CA3AF; --surface: #fff; --surface-sunken: #F4F6F5;
+          --border: #E9ECEB; --border-strong: #D9DEDC; --coral-light: #FFF1EC; --coral-dark: #B23A1B;
+          position: relative; max-width: 1080px; margin: 0 auto; text-align: left; color: var(--ink);
+          display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start;
         }
-        .pc__grid {
-          display: grid;
-          grid-template-columns: 1.25fr 1fr;
-          gap: 24px;
-          align-items: start;
+        .prc__cta { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+        .prc__cta .tp-btn { width: 100%; justify-content: center; }
+        .prc__col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+        .prc__card { padding: 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); }
+        .prc__h { margin: 0 0 12px; font-size: 16px; font-weight: 800; line-height: 1.25; }
+        .prc button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .prc button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+        .prc__who { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .prc__who button {
+          text-align: left; padding: 12px; border-radius: 12px;
+          border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink);
         }
-        .pc__form { padding: 28px; }
-        .pc__block { margin-bottom: 22px; }
-        .pc__block:last-child { margin-bottom: 0; }
-        .pc__label {
-          font-size: 13px;
-          font-weight: 700;
-          color: #374151;
-          margin-bottom: 10px;
+        .prc__who b { display: block; font-size: 15px; font-weight: 800; }
+        .prc__who span { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: var(--text-muted); line-height: 1.3; }
+        .prc__who .on, .prc__types .on, .prc__ways .on { border-color: var(--green); background: var(--green-light); }
+
+        .prc__line + .prc__line { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+        .prc__lineHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; }
+        .prc__lineHead button { width: 40px; height: 40px; margin: -8px; border: none; background: none; color: var(--text-muted); display: grid; place-items: center; }
+        .prc__types { display: flex; flex-wrap: wrap; gap: 6px; }
+        .prc__types button {
+          padding: 9px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+          border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink);
+        }
+        .prc__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+        .prc__fields--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .prc__field span { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+        .prc__field div { display: flex; align-items: center; gap: 4px; padding: 0 11px; height: 46px; border-radius: 12px; border: 1.5px solid var(--border-strong); background: var(--surface); }
+        .prc__field div:focus-within { border-color: var(--green); }
+        .prc__field input { flex: 1; width: 100%; min-width: 0; border: none; outline: none; background: none; padding: 0; font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); }
+        .prc__field input::placeholder { color: var(--text-faint); font-weight: 500; opacity: .7; }
+        .prc__field i { font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--text-muted); }
+        .prc__hint { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--text-muted); }
+        .prc__spin { display: inline-block; vertical-align: -2px; animation: prcSpin .9s linear infinite; }
+        @keyframes prcSpin { to { transform: rotate(360deg); } }
+        .prc__add {
+          width: 100%; margin-top: 12px; padding: 12px; border-radius: 12px; border: 1.5px dashed var(--border-strong);
+          background: none; color: var(--green-dark); font-size: 14px; font-weight: 700;
+          display: flex; align-items: center; justify-content: center; gap: 6px;
         }
 
-        .pc__boxes {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 10px;
-        }
-        .pc__box {
-          text-align: left;
-          padding: 12px 14px;
-          border: 1.5px solid #E5E7EB;
-          border-radius: 14px;
-          background: #fff;
-          font-family: inherit;
-          cursor: pointer;
-          transition: border-color .14s, background .14s, box-shadow .14s;
-        }
-        .pc__box:hover { border-color: #c9d2cd; }
-        .pc__box--active {
-          border-color: var(--green);
-          background: var(--green-light);
-          box-shadow: 0 6px 18px -10px rgba(0,92,67,0.35);
-        }
-        .pc__box--custom { grid-column: 1 / -1; }
-        .pc__boxHead {
-          display: flex;
-          justify-content: space-between;
-          align-items: baseline;
-          gap: 8px;
-        }
-        .pc__boxName {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          font-weight: 800;
-          font-size: 14px;
-          color: var(--text-dark);
-        }
-        .pc__boxWeight {
-          font-size: 12px;
-          font-weight: 700;
-          color: var(--green);
-          white-space: nowrap;
-        }
-        .pc__boxDims {
-          font-size: 12px;
-          font-weight: 600;
-          color: var(--text-muted);
-          margin-top: 3px;
-        }
-        .pc__boxDesc {
-          font-size: 12px;
-          color: var(--text-muted);
-          margin-top: 2px;
-        }
+        .prc__ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-top: 10px; }
+        .prc__ways button { text-align: left; padding: 10px 11px; border-radius: 12px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink); }
+        .prc__ways span { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-muted); line-height: 1.25; }
+        .prc__ways b { display: block; margin-top: 3px; font-size: 15px; font-weight: 800; }
 
-        .pc__customRow {
-          margin-top: 12px;
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 10px;
-        }
-        .pc__field { display: flex; flex-direction: column; gap: 5px; }
-        .pc__fieldLabel {
-          font-size: 11.5px;
-          font-weight: 600;
-          color: var(--text-muted);
-        }
-        .pc__input {
-          width: 100%;
-          padding: 10px 12px;
-          border: 1.5px solid #E5E7EB;
-          border-radius: 10px;
-          font-size: 14px;
-          font-weight: 600;
-          font-family: inherit;
-          color: var(--text-dark);
-          outline: none;
-          transition: border-color .12s;
-        }
-        .pc__input:focus { border-color: var(--green); }
+        .prc__empty { margin-bottom: 14px; padding: 14px; border-radius: 12px; background: var(--surface-sunken); font-size: 14px; line-height: 1.45; color: var(--text); }
+        .prc__empty button { display: block; margin-top: 8px; padding: 6px 0; border: none; background: none; text-align: left; color: var(--green-dark); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
-        .pc__cargo {
-          background: var(--gray-bg);
-          border: 1px solid #E5E7EB;
-          border-radius: 12px;
-          padding: 12px 16px;
-        }
-        .pc__cargoRow {
-          display: flex;
-          justify-content: space-between;
-          align-items: baseline;
-          font-size: 14px;
-          color: var(--text-dark);
-        }
-        .pc__cargoSub {
-          margin-top: 3px;
-          font-size: 12px;
-          font-weight: 500;
-          color: var(--text-muted);
-          line-height: 1.5;
-        }
+        .prc__pay { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding-bottom: 14px; }
+        .prc__n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--green-light); color: var(--green-dark); font-size: 13px; font-weight: 800; }
+        .prc__payHead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-top: 3px; font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+        .prc__payHead span:last-child { white-space: nowrap; font-size: 16px; }
+        .prc__when { margin-top: 1px; font-size: 13px; font-weight: 600; color: var(--green-dark); }
+        .prc__row { display: flex; justify-content: space-between; gap: 10px; margin-top: 5px; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+        .prc__row span:last-child { white-space: nowrap; }
+        .prc__small { margin: 5px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--text-muted); }
+        .prc__tip, .prc__warn { margin: 8px 0 0; padding: 9px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 600; line-height: 1.45; }
+        .prc__tip { background: var(--green-light); color: var(--green-dark); }
+        .prc__warn { background: var(--coral-light); color: var(--coral-dark); }
 
-        .pc__resultCard {
-          background: #fff;
-          border: 1px solid #ECEEF1;
-          border-radius: 20px;
-          padding: 24px;
-          box-shadow: 0 18px 40px -24px rgba(11,15,26,0.18);
-        }
-        .pc__resultLabel {
-          font-size: 12px;
-          font-weight: 800;
-          letter-spacing: 0.7px;
-          text-transform: uppercase;
-          color: var(--text-muted);
-          margin-bottom: 12px;
-        }
-        .pc__hint {
-          font-size: 13px;
-          font-weight: 500;
-          color: var(--text-muted);
-          margin-bottom: 10px;
-        }
-        .pc__err {
-          font-size: 12.5px;
-          font-weight: 600;
-          color: var(--coral-dark);
-          background: var(--coral-light);
-          border-radius: 10px;
-          padding: 8px 12px;
-          margin-bottom: 10px;
-        }
-        .pc__oversize {
-          background: #FFF7ED; border: 1px solid #FDBA74; color: #9A3412;
-          border-radius: 14px; padding: 14px 16px; font-size: 14px;
-          line-height: 1.5; font-weight: 600;
-        }
-        .pc__oversizeBtn {
-          display: inline-block; margin-top: 10px; text-decoration: none;
-          background: #EA580C; color: #fff; border-radius: 10px;
-          padding: 9px 16px; font-size: 13.5px; font-weight: 800;
-        }
-        .pc__cards {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 10px;
-        }
-        .pc__cardLoading {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          border: 1.5px dashed #E5E7EB;
-          border-radius: 12px;
-          padding: 16px;
-          font-size: 12.5px;
-          font-weight: 600;
-          color: var(--text-muted);
-        }
-        :global(.pc__spin) { animation: pcSpin 0.9s linear infinite; }
-        @keyframes pcSpin { to { transform: rotate(360deg); } }
+        .prc__total { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border-strong); }
+        .prc__total b { display: block; font-size: 15px; font-weight: 800; }
+        .prc__total span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
+        .prc__total strong { font-size: 25px; font-weight: 900; letter-spacing: -.5px; white-space: nowrap; }
 
-        .pc__ctaRow {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          margin-top: 16px;
-        }
-        .pc__cta { width: 100%; justify-content: center; }
-        .pc__note {
-          margin-top: 14px;
-          font-size: 12px;
-          color: var(--text-muted);
-          line-height: 1.55;
-        }
-
-        @media (max-width: 900px) {
-          .pc__grid { grid-template-columns: 1fr; gap: 16px; }
-          .pc__form { padding: 20px; }
-          .pc__customRow { grid-template-columns: 1fr 1fr; }
-          .pc__resultCard { padding: 20px; }
-        }
+        .prc__card.prc__faq { padding-top: 4px; padding-bottom: 4px; }
+        .prc__faq details + details { border-top: 1px solid var(--border); }
+        .prc__faq summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 0; font-size: 14.5px; font-weight: 700; cursor: pointer; list-style: none; }
+        .prc__faq summary::-webkit-details-marker { display: none; }
+        .prc__faq summary svg { flex-shrink: 0; color: var(--text-muted); transition: transform .15s; }
+        .prc__faq details[open] summary svg { transform: rotate(180deg); }
+        .prc__faqBody { padding-bottom: 14px; font-size: 13.5px; line-height: 1.5; color: var(--text); }
+        .prc__faqBody p { margin: 0 0 8px; }
+        .prc__faqBody ol { margin: 0 0 8px; padding-left: 20px; list-style: decimal; }
+        .prc__faqBody li { margin-bottom: 4px; }
+        @media (max-width: 900px) { .prc { grid-template-columns: minmax(0, 1fr); gap: 14px; } .prc__card { padding: 16px; } }
+        @media (prefers-reduced-motion: reduce) { .prc__spin { animation: none; } .prc__faq summary svg { transition: none; } }
       `}</style>
+    </div>
     </section>
+  );
+}
+
+function Field({ label, suffix, value, placeholder, onChange }: {
+  label: string; suffix: string; value: string; placeholder: string; onChange: (v: string) => void;
+}) {
+  return (
+    <label className="prc__field">
+      <span>{label}</span>
+      <div>
+        <input type="text" inputMode="decimal" value={value} placeholder={placeholder}
+          onChange={(e) => onChange(e.target.value.replace(/[^\d.,]/g, '').slice(0, 9))} />
+        <i>{suffix}</i>
+      </div>
+    </label>
+  );
+}
+
+function Way({ on, title, price, onClick }: { on: boolean; title: string; price: string; onClick: () => void }) {
+  return (
+    <button type="button" role="radio" aria-checked={on} className={on ? 'on' : ''} onClick={onClick}>
+      <span>{title}</span><b>{price}</b>
+    </button>
+  );
+}
+
+function Pay({ n, title, when, sum, children }: { n: number; title: string; when: string; sum: string; children?: React.ReactNode }) {
+  return (
+    <div className="prc__pay">
+      <span className="prc__n">{n}</span>
+      <div>
+        <div className="prc__payHead"><span>{title}</span><span>{sum}</span></div>
+        <div className="prc__when">{when}</div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function Row({ k, v }: { k: string; v: string }) {
+  return <div className="prc__row"><span>{k}</span><span>{v}</span></div>;
+}
+
+function Faq({ q, children }: { q: string; children: React.ReactNode }) {
+  return (
+    <details>
+      <summary>{q}<ChevronDown size={17} strokeWidth={2.4} /></summary>
+      <div className="prc__faqBody">{children}</div>
+    </details>
   );
 }
 
@@ -669,7 +503,7 @@ function CityInput({ city, onSelect }: { city: City | null; onSelect: (c: City |
         onFocus={() => { setOpen(true); void loadPopular(); }}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
       />
-      {loading && <Loader2 size={15} className="pc__spin ci__spin" />}
+      {loading && <Loader2 size={15} className="prc__spin ci__spin" />}
       {city && !loading && (
         <button type="button" onClick={clear} className="ci__clear" aria-label="Очистить">
           <X size={13} strokeWidth={2.3} />
@@ -776,85 +610,6 @@ function CityInput({ city, onSelect }: { city: City | null; onSelect: (c: City |
         .ci__item:hover { background: var(--gray-bg); }
         .ci__city { font-weight: 700; font-size: 13.5px; color: var(--text-dark); }
         .ci__region { font-size: 11.5px; color: var(--text-muted); }
-      `}</style>
-    </div>
-  );
-}
-
-// ── Карточка способа получения ──
-function CarrierCard({
-  icon, name, note, rfCost, total, dateTo, free,
-}: {
-  icon: React.ReactNode;
-  name: string;
-  note: string;
-  rfCost: number;
-  total: number;
-  dateTo: string;
-  free?: boolean;
-}) {
-  return (
-    <div className="cc">
-      <div className="cc__left">
-        <div className="cc__head">
-          <span className="cc__icon">{icon}</span>
-          <span className="cc__name">{name}</span>
-        </div>
-        <div className="cc__note">{note}</div>
-        <div className="cc__breakdown">
-          {free
-            ? <span className="cc__free">получение бесплатно</span>
-            : <span>+ {fmtRub(rfCost)} по РФ при получении</span>}
-          {' · '}примерно до {dateTo}
-        </div>
-      </div>
-      <div className="cc__right">
-        <div className="cc__total">{fmtRub(total)}</div>
-        <div className="cc__totalLbl">под ключ</div>
-      </div>
-      <style jsx>{`
-        .cc {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          gap: 12px;
-          border: 1.5px solid #E5E7EB;
-          border-radius: 14px;
-          padding: 12px 14px;
-          background: #fff;
-        }
-        .cc__left { min-width: 0; }
-        .cc__head { display: flex; align-items: center; gap: 7px; }
-        .cc__icon { display: flex; color: var(--green); }
-        .cc__name { font-weight: 800; font-size: 13.5px; color: var(--text-dark); }
-        .cc__note {
-          font-size: 11.5px;
-          font-weight: 500;
-          color: var(--text-muted);
-          margin-top: 2px;
-        }
-        .cc__breakdown {
-          font-size: 11px;
-          font-weight: 500;
-          color: var(--text-muted);
-          margin-top: 3px;
-          line-height: 1.45;
-        }
-        .cc__free { color: var(--green); font-weight: 700; }
-        .cc__right { text-align: right; flex-shrink: 0; }
-        .cc__total {
-          font-weight: 900;
-          font-size: 16.5px;
-          color: var(--text-dark);
-          white-space: nowrap;
-        }
-        .cc__totalLbl {
-          font-size: 10px;
-          font-weight: 700;
-          color: var(--text-muted);
-          text-transform: uppercase;
-          letter-spacing: 0.4px;
-        }
       `}</style>
     </div>
   );
