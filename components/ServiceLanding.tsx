@@ -3,10 +3,13 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import LeadForm from '@/components/LeadForm';
+import Steps from '@/components/Steps';
 import PageCta from '@/components/PageCta';
 import FadeIn from '@/components/FadeIn';
 import type { ServiceLanding as Service } from '@/lib/services';
 import s from './ServiceLanding.module.css';
+
+const SERVICE_IMAGE: Record<string, string> = { 'vykup-tovarov': 'jordan', aviadostavka: 'tobi-hello', 'sbornye-gruzy': 'tobi-success' };
 
 /**
  * Шаблон страницы услуги (карго, авиа, выкуп, сборный груз).
@@ -23,15 +26,13 @@ export default function ServiceLanding({ service }: { service: Service }) {
       <main>
         <PageHero
           currentCrumb={service.name}
-          pill={service.pill}
-          title={
-            <>
-              {service.h1}
-              {' — '}
-              <span style={{ color: '#005C43' }}>{service.hAccent}</span>
-            </>
-          }
+          title={<>{service.h1}: {service.hAccent}</>}
           lede={service.lede}
+          image={SERVICE_IMAGE[service.slug]}
+          actions={[
+            { label: 'Оставить заявку', href: '#zayavka' },
+            { label: 'Рассчитать стоимость', href: '/#calculator', ghost: true },
+          ]}
         />
 
         <FadeIn delay={50}>
@@ -51,7 +52,6 @@ export default function ServiceLanding({ service }: { service: Service }) {
               <div className={s.hlGrid}>
                 {service.highlights.map((h) => (
                   <article key={h.title} className={s.hlCard}>
-                    <span className={s.hlEmoji} aria-hidden="true">{h.emoji}</span>
                     <h3 className={s.hlTitle}>{h.title}</h3>
                     <p className={s.hlText}>{h.text}</p>
                   </article>
@@ -61,24 +61,7 @@ export default function ServiceLanding({ service }: { service: Service }) {
           </section>
         </FadeIn>
 
-        <FadeIn delay={50}>
-          <section className={s.steps}>
-            <div className={s.stepsInner}>
-              <h2 className={s.h2}>Как это работает</h2>
-              <ol className={s.stepsList}>
-                {service.steps.map((step, i) => (
-                  <li key={step.title} className={s.step}>
-                    <span className={s.stepNum}>{i + 1}</span>
-                    <div>
-                      <h3 className={s.stepTitle}>{step.title}</h3>
-                      <p className={s.stepText}>{step.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </section>
-        </FadeIn>
+        <FadeIn delay={50}><Steps title="Как это работает" steps={service.steps} /></FadeIn>
 
         <FadeIn delay={50}>
           <section className={s.price}>

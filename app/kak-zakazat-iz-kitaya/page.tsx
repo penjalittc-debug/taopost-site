@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
+import HowItWorks from '@/components/HowItWorks';
 import PageCta from '@/components/PageCta';
 import { CITIES } from '@/lib/cities';
 import s from './guide.module.css';
@@ -175,24 +176,13 @@ export default function GuidePage() {
       <main>
         <PageHero
           currentCrumb="Как заказать из Китая"
-          pill="📚 Обучающие материалы"
-          title={<>Как заказать товары<br /><span className={s.titleAccent}>из Китая</span></>}
-          lede={
-            <>
-              Видео-инструкции, пошаговые гайды и полезные материалы для тех,
-              кто заказывает из Китая впервые и для опытных покупателей
-              <br />
-              <a
-                href="https://t.me/Taopostchat_official"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={s.heroCta}
-              >
-                Начать первый заказ →
-              </a>
-            </>
-          }
+          title={<>Как заказать товары из&nbsp;Китая</>}
+          lede="Пошаговые инструкции по каждой площадке. Подойдут, даже если заказываете впервые"
+          image="tobi-explain"
+          actions={[{ label: 'Начать первый заказ', href: 'https://t.me/Taopostchat_official', external: true }]}
         />
+
+        <HowItWorks />
 
         <section className={s.guides}>
           <div className={s.guidesInner}>
@@ -213,7 +203,6 @@ export default function GuidePage() {
             <div className={s.materialsGrid}>
               {MATERIALS.map((mat, i) => (
                 <Link key={i} href={mat.href} className={s.material}>
-                  <div className={s.matEmoji}>{mat.emoji}</div>
                   <h3 className={s.matTitle}>{mat.title}</h3>
                   <p className={s.matDesc}>{mat.desc}</p>
                   <div className={s.matMore}>Читать →</div>

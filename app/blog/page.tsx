@@ -3,6 +3,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import PageHero from '@/components/PageHero';
+import PageCta from '@/components/PageCta';
 import { articles } from '@/lib/blog';
 import s from './blog.module.css';
 
@@ -34,17 +36,7 @@ export default function BlogPage() {
     <>
       <Header />
       <main>
-        <section className={s.hero}>
-          <div className={s.heroInner}>
-            <div className={s.pill}>📖 Полезные материалы</div>
-            <h1 className={s.h1}>
-              Блог Tao<span className={s.h1Accent}>Post</span>
-            </h1>
-            <p className={s.lede}>
-              Гайды, инструкции и советы — всё что нужно знать о доставке товаров из Китая в Россию
-            </p>
-          </div>
-        </section>
+        <PageHero currentCrumb="Блог" title="Блог TaoPost" lede="Как выбирать, заказывать и получать вещи из Китая" image="tobi-curious" />
 
         <section className={s.grid}>
           <div className={s.gridInner}>
@@ -90,22 +82,11 @@ export default function BlogPage() {
           </div>
         </section>
 
-        <section className={s.ctaSection}>
-          <div className={s.ctaInner}>
-            <h2 className={s.ctaH2}>Готовы сделать заказ?</h2>
-            <p className={s.ctaLede}>
-              Менеджеры TaoPost помогут с любым вопросом и оформят доставку из Китая
-            </p>
-            <a
-              href="https://t.me/Taopostchat_official"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={s.ctaLink}
-            >
-              Написать в Telegram →
-            </a>
-          </div>
-        </section>
+        <PageCta
+          title="Готовы сделать заказ?"
+          lede="Ответим на вопросы и поможем оформить доставку из Китая"
+          actions={[{ label: 'Написать в Telegram', href: 'https://t.me/Taopostchat_official', external: true }]}
+        />
       </main>
       <Footer />
     </>

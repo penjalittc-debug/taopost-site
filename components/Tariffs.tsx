@@ -30,15 +30,9 @@ const SERVICES: Service[] = [
 export default function Tariffs() {
   return (
     <section id="tariffs" className="tp-section">
-      <div className="tp-mesh tp-mesh--green tp-mesh--tr" />
-      <div className="tp-mesh tp-mesh--coral tp-mesh--bl" />
 
       <div className="tp-container">
         <div className="tp-section__head">
-          <span className="tp-eyebrow">
-            <span className="tp-eyebrow__dot" />
-            Тарифы
-          </span>
           <h2 className="tp-h2">
             Стоимость <span className="tp-gradient-text">доставки</span>
           </h2>

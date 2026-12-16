@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import s from './PageCta.module.css';
 
 export type CtaAction = {
@@ -15,28 +16,30 @@ type Props = {
   actions: CtaAction[];
 };
 
-// Тёмно-зелёный CTA-блок в конце сервисных страниц. Одинаковый паттерн
-// повторялся с небольшими вариациями на 5+ страницах — унифицируем.
+// Последний призыв на странице: светлая карточка с Тоби (за ней сразу тёмный подвал).
 export default function PageCta({ title, lede, actions }: Props) {
   return (
     <section className={s.cta}>
       <div className={s.inner}>
-        <h2 className={s.h2}>{title}</h2>
-        <p className={s.lede}>{lede}</p>
-        <div className={s.row}>
-          {actions.map((a, i) => (
-            <a
-              key={i}
-              href={a.href}
-              className={a.variant === 'ghost' ? s.ghost : s.primary}
-              {...(a.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              {...(a.ymGoal ? { 'data-ym-goal': a.ymGoal } : {})}
-              {...(a.ymParams ? { 'data-ym-params': a.ymParams } : {})}
-            >
-              {a.label}
-            </a>
-          ))}
+        <div>
+          <h2 className={s.h2}>{title}</h2>
+          <p className={s.lede}>{lede}</p>
+          <div className={s.row}>
+            {actions.map((a, i) => (
+              <a
+                key={i}
+                href={a.href}
+                className={a.variant === 'ghost' ? s.ghost : s.primary}
+                {...(a.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                {...(a.ymGoal ? { 'data-ym-goal': a.ymGoal } : {})}
+                {...(a.ymParams ? { 'data-ym-params': a.ymParams } : {})}
+              >
+                {a.label}
+              </a>
+            ))}
+          </div>
         </div>
+        <Image className={s.tobi} src="/goods/tobi-win.webp" alt="" width={532} height={584} sizes="300px" />
       </div>
     </section>
   );

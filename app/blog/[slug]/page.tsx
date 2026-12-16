@@ -110,7 +110,6 @@ export default async function ArticlePage({ params }: Props) {
   const contentTop = secondH2 > 0 ? article.content.slice(0, secondH2) : article.content;
   const contentRest = secondH2 > 0 ? article.content.slice(secondH2) : '';
 
-  const catVar = { ['--cat-color' as string]: article.categoryColor } as React.CSSProperties;
 
   return (
     <>
@@ -122,24 +121,18 @@ export default async function ArticlePage({ params }: Props) {
           <div className={s.articleHeroInner}>
             <nav className={s.crumbs}>
               <Link href="/">Главная</Link>
-              <span>→</span>
+              <span>›</span>
               <Link href="/blog">Блог</Link>
-              <span>→</span>
-              <span className={s.crumbCurrent}>{article.category}</span>
+              <span>›</span>
+              <span>{article.category}</span>
             </nav>
 
-            <div className={s.articleCategory}>
-              <span className={s.articleCategoryBadge} style={catVar}>
-                {article.category}
-              </span>
-            </div>
 
             <h1 className={s.articleH1}>{article.title}</h1>
 
             <div className={s.articleMeta}>
-              <span>📅 {article.date}</span>
-              <span>⏱ {article.readTime} чтения</span>
-              <span>✍️ TaoPost</span>
+              <span>{article.date}</span>
+              <span>{article.readTime} чтения</span>
             </div>
           </div>
         </section>

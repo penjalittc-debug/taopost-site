@@ -112,9 +112,9 @@ export default function GarantiiPage() {
       <main>
         <PageHero
           currentCrumb="Гарантии"
-          pill="🛡 Что мы обещаем"
-          title={<>Гарантии <span style={{ color: '#005C43' }}>TaoPost</span></>}
-          lede="Конкретные обязательства — со сроками, обстоятельствами и компенсацией. Без размытых формулировок и юридического тумана."
+          title="Гарантии TaoPost"
+          lede="За что отвечаем, в какие сроки и как получить компенсацию"
+          image="tobi-success"
         />
 
         <section className={s.grid}>

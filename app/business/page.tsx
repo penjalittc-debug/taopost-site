@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import PageHero from '@/components/PageHero';
 import B2BForm from '@/components/B2BForm';
 import CargoCalc from '@/components/CargoCalc';
 import TariffTabs from '@/components/TariffTabs';
@@ -90,26 +91,20 @@ export default function BusinessPage() {
       />
       <Header />
       <main className={s.wrap}>
-        <section className={s.hero}>
-          <div className={s.heroInner}>
-            <span className={s.eyebrow}>
-              <span className={s.eyebrowDot} />
-              TaoPost для бизнеса
-            </span>
-            <h1 className={s.title}>
-              Товары из Китая оптом <span className={s.accent}>— закупка и доставка под ключ</span>
-            </h1>
-            <p className={s.lede}>
-              Покупаем оптом напрямую у производителя: ищем фабрику на 1688, договариваемся о цене,
-              выкупаем с комиссией 3–8 %, проверяем партию на нашем складе в Гуанчжоу и везём{' '}
-              <Link href="#cargo" className={s.accent}>карго от 1,6 $/кг</Link>, груз — от 50 кг. Работаем с ИП, ООО и самозанятыми, помогаем выйти на Wildberries и Ozon.
-            </p>
-            <div className={s.heroBtns}>
-              <a href="#opt-form" className={s.btnPrimary}>Оставить заявку</a>
-              <a href="#cargo" className={s.btnGhost}>Рассчитать карго</a>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          currentCrumb="Для бизнеса"
+          title={<>Товары из&nbsp;Китая оптом, под&nbsp;ключ</>}
+          lede={<>Найдём фабрику на 1688, договоримся о&nbsp;цене, выкупим, проверим партию на&nbsp;складе и&nbsp;привезём. Работаем с&nbsp;ИП, ООО и&nbsp;самозанятыми</>}
+          facts={[
+            { value: '3–8 %', label: 'комиссия' },
+            { value: 'от 1,6 $', label: 'карго за кг' },
+            { value: 'от 50 кг', label: 'груз' },
+          ]}
+          actions={[
+            { label: 'Оставить заявку', href: '#opt-form' },
+            { label: 'Рассчитать карго', href: '#cargo', ghost: true },
+          ]}
+        />
 
         {/* Опт и карго собраны здесь (владелец 16.12.2026): с главной и из меню убраны. */}
         <section id="cargo" className={`${s.section} ${s.anchor}`}>

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import PageHero from '@/components/PageHero';
+import PageCta from '@/components/PageCta';
 import FAQ from '@/components/FAQ';
 import FadeIn from '@/components/FadeIn';
 import { FAQS } from '@/lib/faq';
@@ -52,88 +53,17 @@ export default function FaqPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Header />
       <main>
-        <section
-          style={{
-            background: 'linear-gradient(160deg, #f0fdf9 0%, #ffffff 60%, #fff5f5 100%)',
-            padding: '120px 24px 40px',
-            textAlign: 'center',
-          }}
-        >
-          <div style={{ maxWidth: '820px', margin: '0 auto' }}>
-            <nav
-              aria-label="breadcrumb"
-              style={{
-                fontSize: '13px',
-                color: '#9CA3AF',
-                marginBottom: '20px',
-                display: 'flex',
-                gap: '8px',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-            >
-              <Link href="/" style={{ color: '#9CA3AF', textDecoration: 'none' }}>
-                Главная
-              </Link>
-              <span>›</span>
-              <span style={{ color: '#374151' }}>Частые вопросы</span>
-            </nav>
-          </div>
-        </section>
+        <PageHero currentCrumb="Частые вопросы" title="Частые вопросы" lede="Про сроки, цены, таможню и возврат" image="tobi-curious" />
 
         <FadeIn>
           <FAQ />
         </FadeIn>
 
-        <section
-          style={{
-            padding: '80px 24px',
-            background: 'linear-gradient(135deg, #005C43 0%, #004232 100%)',
-            textAlign: 'center',
-          }}
-        >
-          <div style={{ maxWidth: '600px', margin: '0 auto' }}>
-            <h2
-              style={{
-                fontSize: 'clamp(26px, 4vw, 38px)',
-                fontWeight: 900,
-                color: '#fff',
-                marginBottom: '16px',
-              }}
-            >
-              Не нашли ответ?
-            </h2>
-            <p
-              style={{
-                color: 'rgba(255,255,255,0.85)',
-                fontSize: '17px',
-                marginBottom: '32px',
-                lineHeight: 1.6,
-              }}
-            >
-              Напишите менеджеру в Telegram — ответим за несколько минут
-            </p>
-            <a
-              href="https://t.me/Taopostchat_official"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-ym-goal="telegram_click"
-              data-ym-params='{"place":"faq_cta"}'
-              style={{
-                padding: '16px 36px',
-                background: '#fff',
-                color: '#005C43',
-                fontWeight: 800,
-                fontSize: '16px',
-                borderRadius: '50px',
-                textDecoration: 'none',
-                display: 'inline-block',
-              }}
-            >
-              Написать в Telegram →
-            </a>
-          </div>
-        </section>
+        <PageCta
+          title="Не нашли ответ?"
+          lede="Напишите менеджеру в Telegram, ответим за несколько минут"
+          actions={[{ label: 'Написать в Telegram', href: 'https://t.me/Taopostchat_official', external: true, ymGoal: 'telegram_click', ymParams: '{"place":"faq_cta"}' }]}
+        />
       </main>
       <Footer />
     </>

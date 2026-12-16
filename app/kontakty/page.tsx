@@ -99,8 +99,9 @@ export default function KontaktyPage() {
       <main>
         <PageHero
           currentCrumb="Контакты"
-          title={<>Контакты <span style={{ color: '#005C43' }}>TaoPost</span></>}
-          lede="Напишите менеджеру — ответим в среднем за 5 минут, ежедневно с 9:00 до 22:00 МСК. Telegram, телефон, email и форма заявки ниже."
+          title="Контакты TaoPost"
+          lede="Отвечаем в среднем за 5 минут, ежедневно с 9:00 до 22:00 по Москве"
+          image="tobi-hello"
         />
 
         <section className={s.channels}>

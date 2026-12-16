@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import PageHero from '@/components/PageHero';
 import PageCta from '@/components/PageCta';
 import { CITIES, getCityBySlug } from '@/lib/cities';
 import { articles } from '@/lib/blog';
@@ -191,51 +192,18 @@ export default async function CityGuidePage({ params }: { params: Promise<Params
       <main>
 
         {/* Hero */}
-        <section className={s.hero}>
-          <div className={s.heroInner}>
-            <nav aria-label="breadcrumb" className={s.crumbs}>
-              <Link href="/">Главная</Link>
-              <span>›</span>
-              <Link href="/kak-zakazat-iz-kitaya">Как заказать из Китая</Link>
-              <span>›</span>
-              <span className={s.crumbCurrent}>{city.nameIn}</span>
-            </nav>
-            <div className={s.pill}>📦 Доставка {city.nameIn}</div>
-            <h1 className={s.h1}>
-              Как заказать из Китая<br />
-              <span className={s.h1Accent}>{city.nameIn}</span>
-            </h1>
-            <p className={s.lede}>
-              Выкуп и доставка товаров с Taobao, Poizon, 1688, Pinduoduo {city.nameIn} —
-              срок {city.deliveryDays} (авто) или {city.deliveryDaysAvia} (авиа).
-              Полное сопровождение, гарантия сохранности и проверка качества.
-            </p>
-
-            <div className={s.statsGrid}>
-              <div className={s.statCard}>
-                <div className={s.statValue}>{city.deliveryDays}</div>
-                <div className={s.statLabel}>Авто-доставка</div>
-              </div>
-              <div className={s.statCard}>
-                <div className={s.statValue}>от 390 ₽/кг</div>
-                <div className={s.statLabel}>Цена за кг</div>
-              </div>
-              <div className={s.statCard}>
-                <div className={s.statValue}>10%</div>
-                <div className={s.statLabel}>Комиссия выкупа (от 15 000 ₽ — 7%, от 35 000 ₽ — 5%)</div>
-              </div>
-            </div>
-
-            <a
-              href="https://t.me/Taopostchat_official"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={s.heroCta}
-            >
-              Заказать {city.nameIn} →
-            </a>
-          </div>
-        </section>
+        <PageHero
+          parent={{ label: 'Как заказать из Китая', href: '/kak-zakazat-iz-kitaya' }}
+          currentCrumb={city.nameIn}
+          title={<>Как заказать из&nbsp;Китая {city.nameIn}</>}
+          lede={<>Выкуп и доставка товаров с Taobao, Poizon, 1688 и Pinduoduo {city.nameIn}. Авиа — {city.deliveryDaysAvia}</>}
+          facts={[
+            { value: city.deliveryDays, label: 'авто' },
+            { value: 'от 390 ₽', label: 'за кг' },
+            { value: '10 %', label: 'комиссия, мин. 500 ₽' },
+          ]}
+          actions={[{ label: `Заказать ${city.nameIn}`, href: 'https://t.me/Taopostchat_official', external: true }]}
+        />
 
         {/* Local context block — uniqueness for SEO */}
         {city.localText && (

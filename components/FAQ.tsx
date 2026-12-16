@@ -8,22 +8,8 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="tp-section">
-      <div className="tp-mesh tp-mesh--green tp-mesh--tl" />
-      <div className="tp-mesh tp-mesh--coral tp-mesh--br" />
 
       <div className="faq__wrap">
-        <div className="tp-section__head">
-          <span className="tp-eyebrow">
-            <span className="tp-eyebrow__dot" />
-            FAQ
-          </span>
-          <h2 className="tp-h2">
-            Частые <span className="tp-gradient-text">вопросы</span>
-          </h2>
-          <p className="tp-lede">
-            Не нашли ответ? Напишите нам в Telegram — ответим за несколько минут
-          </p>
-        </div>
 
         <div className="faq__list">
           {FAQS.map((faq, idx) => {

@@ -2,10 +2,15 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Header from './Header';
 import Footer from './Footer';
+import PageHero from './PageHero';
+import PageCta from './PageCta';
+import Steps from './Steps';
 import { Marketplace, MARKETPLACES } from '@/lib/marketplaces';
 import { CITIES } from '@/lib/cities';
 import { articles } from '@/lib/blog';
 import s from './MarketplaceLanding.module.css';
+
+const HERO_IMAGE: Record<string, string> = { poizon: 'jordan', taobao: 'hoodie', tmall: 'bag', '1688': 'watch', pinduoduo: 'tobi-explain' };
 
 type Props = {
   mp: Marketplace;
@@ -97,74 +102,21 @@ export default function MarketplaceLanding({ mp, calculator }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToLd) }} />
       <Header />
       <main>
-        <section className={s.hero}>
-          <div className={s.container}>
-            <nav aria-label="breadcrumb" className={s.breadcrumb}>
-              <Link href="/">Главная</Link>
-              <span>›</span>
-              <span className={s.breadcrumbCurrent}>{mp.name}</span>
-            </nav>
-
-            <div className={s.heroLayout}>
-              <div>
-                <div className={s.pill}>
-                  <span className={s.pillLogo}>
-                    <Image src={mp.logo} alt={mp.name} width={26} height={26} style={{ objectFit: 'cover' }} />
-                  </span>
-                  <span className={s.pillText}>{mp.pill}</span>
-                </div>
-
-                <h1 className={s.h1}>{mp.h1}</h1>
-                <p className={s.subtitle}>{mp.hSubtitle}</p>
-
-                <div className={s.ctaRow}>
-                  <a
-                    href="https://t.me/Taopostchat_official"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-ym-goal="telegram_click"
-                    data-ym-params={`{"place":"marketplace_${mp.slug}_hero"}`}
-                    className={s.ctaPrimary}
-                  >
-                    Заказать с {mp.name} →
-                  </a>
-                  <a
-                    href="tel:+79776967778"
-                    data-ym-goal="phone_click"
-                    data-ym-params={`{"place":"marketplace_${mp.slug}_hero"}`}
-                    className={s.ctaGhost}
-                  >
-                    Позвонить
-                  </a>
-                </div>
-              </div>
-
-              <div className={s.factCard}>
-                <div className={s.factLabel}>Что важно знать</div>
-                <div className={s.factList}>
-                  <div className={s.factRow}>
-                    <span className={s.factKey}>Минимальный заказ</span>
-                    <span className={s.factVal}>{mp.minOrder.split('—')[0]?.trim() || mp.minOrder}</span>
-                  </div>
-                  <div className={s.factRow}>
-                    <span className={s.factKey}>Срок доставки</span>
-                    <span className={s.factVal}>15-25 дней (авто)</span>
-                  </div>
-                  <div className={s.factRow}>
-                    <span className={s.factKey}>Тариф</span>
-                    <span className={s.factVal}>{mp.factTariff ?? 'от 390 ₽/кг'}</span>
-                  </div>
-                  <div className={s.factRow}>
-                    <span className={s.factKey}>Комиссия выкупа</span>
-                    {/* 07.11.2026: было «5 % · мин. 1 000 ₽» — устарело с 22.08.2026
-                        (комиссия 10 %, мин. 500 ₽, от 15 000 ₽ — 7 %, от 35 000 ₽ — 5 %; опт 1688 — от 3 %). */}
-                    <span className={`${s.factVal} ${s.factValAccent}`}>{mp.factCommission ?? '10 % → 7 % → 5 % от суммы'}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          currentCrumb={mp.name}
+          title={mp.h1}
+          lede={mp.hSubtitle}
+          image={HERO_IMAGE[mp.slug]}
+          facts={[
+            mp.slug === '1688' ? { value: 'от 1,6 $', label: 'за кг, груз от 50 кг' } : { value: 'от 390 ₽', label: 'за кг' },
+            { value: '15–25 дней', label: 'авто' },
+            { value: mp.slug === '1688' ? 'от 3 %' : '10 %', label: mp.slug === '1688' ? 'комиссия опт' : 'комиссия, мин. 500 ₽' },
+          ]}
+          actions={[
+            { label: `Заказать с ${mp.name}`, href: 'https://t.me/Taopostchat_official', external: true, ymGoal: 'telegram_click', ymParams: `{"place":"marketplace_${mp.slug}_hero"}` },
+            { label: 'Рассчитать стоимость', href: '/#calculator', ghost: true },
+          ]}
+        />
 
         <section className={s.section}>
           <div className={s.narrow}>
@@ -180,7 +132,6 @@ export default function MarketplaceLanding({ mp, calculator }: Props) {
             <div className={s.catGrid}>
               {mp.categories.map((c, i) => (
                 <div key={i} className={s.catCard}>
-                  <div className={s.catEmoji}>{c.emoji}</div>
                   <h3 className={s.catTitle}>{c.name}</h3>
                   {c.note && <p className={s.catNote}>{c.note}</p>}
                 </div>
@@ -203,27 +154,13 @@ export default function MarketplaceLanding({ mp, calculator }: Props) {
           </div>
         </section>
 
-        <section className={s.sectionSteps}>
-          <div className={s.wide}>
-            <h2 className={s.h2Steps}>Как заказать с {mp.name}</h2>
-            <p className={s.subHint}>Пошаговый процесс — от поиска товара до получения в России</p>
-            <div className={s.stepsGrid}>
-              {mp.steps.map((step, i) => (
-                <div key={i} className={s.stepCard}>
-                  <div className={s.stepNum}>{i + 1}</div>
-                  <h3 className={s.stepTitle}>{step.title}</h3>
-                  <p className={s.stepText}>{step.text}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className={s.priceNote}>
-              <div className={s.priceNoteLabel}>Как считается итог</div>
-              <div className={s.priceNoteText}>{mp.priceNote}</div>
-              <div className={s.priceNoteMin}>{mp.minOrder}</div>
-            </div>
+        <Steps title={`Как заказать с ${mp.name}`} steps={mp.steps} anchors>
+          <div className={s.priceNote}>
+            <h3>Как считается итог</h3>
+            <p>{mp.priceNote}</p>
+            <p>{mp.minOrder}</p>
           </div>
-        </section>
+        </Steps>
 
         {calculator}
 
@@ -336,34 +273,14 @@ export default function MarketplaceLanding({ mp, calculator }: Props) {
           </div>
         </section>
 
-        <section className={s.sectionCtaFinal}>
-          <div className={s.ctaFinalNarrow}>
-            <h2 className={s.h2CtaFinal}>Заказать с {mp.name}</h2>
-            <p className={s.subHintCtaFinal}>
-              Менеджер свяжется в течение 5 минут — посчитаем стоимость, поможем с поиском товара и оформим заказ
-            </p>
-            <div className={s.ctaFinalRow}>
-              <a
-                href="https://t.me/Taopostchat_official"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-ym-goal="telegram_click"
-                data-ym-params={`{"place":"marketplace_${mp.slug}_final"}`}
-                className={s.ctaFinalPrimary}
-              >
-                Начать заказ →
-              </a>
-              <a
-                href="tel:+79776967778"
-                data-ym-goal="phone_click"
-                data-ym-params={`{"place":"marketplace_${mp.slug}_final"}`}
-                className={s.ctaFinalGhost}
-              >
-                Позвонить
-              </a>
-            </div>
-          </div>
-        </section>
+        <PageCta
+          title={`Нашли вещь на ${mp.name}?`}
+          lede="Посчитаем стоимость, поможем с поиском и оформим заказ"
+          actions={[
+            { label: 'Начать заказ', href: 'https://t.me/Taopostchat_official', external: true, ymGoal: 'telegram_click', ymParams: `{"place":"marketplace_${mp.slug}_final"}` },
+            { label: 'Позвонить', href: 'tel:+79776967778', variant: 'ghost', ymGoal: 'phone_click', ymParams: `{"place":"marketplace_${mp.slug}_final"}` },
+          ]}
+        />
       </main>
       <Footer />
     </div>

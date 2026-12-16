@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useRef } from 'react';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, Camera, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
 
 type Slide =
   | { type: 'image'; src: string; caption: string }
@@ -48,15 +48,9 @@ export default function WarehouseGallery() {
 
   return (
     <section className="tp-section wg__section">
-      <div className="tp-mesh tp-mesh--coral tp-mesh--tr" />
-      <div className="tp-mesh tp-mesh--green tp-mesh--bl" />
 
       <div className="tp-container wg__head">
         <div>
-          <span className="tp-eyebrow tp-eyebrow--coral">
-            <Camera size={14} strokeWidth={2.3} />
-            Наш склад
-          </span>
           <h2 className="tp-h2 wg__title">
             Как проходит процесс<br />
             <span className="tp-gradient-text">на складе</span>
