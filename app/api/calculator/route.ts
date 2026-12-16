@@ -67,6 +67,7 @@ type Payload = {
   contactVia?: string;
   messenger?: string;
   tg?: string;
+  item?: string; // товар, выбранный на витрине Poizon (главная, с 16.12.2026)
   page?: string; // путь страницы, с которой отправлена заявка
   // ExitIntent (с 05.11.2026 — отдельная ветка, раньше ник в Telegram отсекался как «неверный телефон»)
   exit?: boolean;
@@ -256,6 +257,7 @@ export async function POST(req: NextRequest) {
   // Старые формы поле не шлют — тогда строку «Ответ» не показываем.
   const ci = contactInfo(data.contactVia, data.messenger ?? data.tg, phone);
   const page = cutStr(data.page, 300);
+  const item = cutStr(data.item, 300);
 
   // Обязательны только город получения и телефон — минимум трения для лида.
   if (!toCity || !phone) {
@@ -277,7 +279,10 @@ export async function POST(req: NextRequest) {
     transport,
     weight: data.weight ? weight : undefined,
     volume,
-    details: data.fromCity ? { 'Откуда': fromCity } : undefined,
+    details: {
+      ...(data.fromCity ? { 'Откуда': fromCity } : {}),
+      ...(item ? { 'Товар': item } : {}),
+    },
     traffic: data.traffic,
     page,
   });
@@ -298,6 +303,7 @@ export async function POST(req: NextRequest) {
     `Транспорт: ${transportLabel}`,
     `Вес: ${weight} кг`,
     volume ? `Объём: ${volume} м³` : null,
+    item ? `Товар: ${item}` : null,
     `Телефон: ${phone}`,
     ...contactText(ci),
     '',
@@ -324,6 +330,7 @@ export async function POST(req: NextRequest) {
             <td style="padding:14px 26px;border-bottom:1px solid #f3f4f6;font-weight:600">${esc(volume)} м³</td></tr>` : ''}
         <tr><td style="padding:14px 26px;color:#6b7280;font-size:12px;text-transform:uppercase;letter-spacing:.5px">Телефон</td>
             <td style="padding:14px 26px;font-weight:700;font-size:16px;color:#005C43"><a href="tel:${esc(phone)}" style="color:#005C43;text-decoration:none">${esc(phone)}</a></td></tr>
+        ${item ? `<tr><td style="${ROW_LABEL_TD}">Товар</td><td style="${ROW_VALUE_TD};font-weight:600">${esc(item)}</td></tr>` : ''}
         ${contactHtml(ci)}
         ${formatTrafficHtml(data.traffic)}
       </tbody>
@@ -342,6 +349,7 @@ export async function POST(req: NextRequest) {
     `<b>Транспорт:</b> ${transportLabel}`,
     `<b>Вес:</b> ${esc(weight)} кг`,
     volume ? `<b>Объём:</b> ${esc(volume)} м³` : null,
+    item ? `<b>Товар:</b> ${esc(item)}` : null,
     `<b>Телефон:</b> <a href="tel:${esc(phone)}">${esc(phone)}</a>`,
     ...contactTg(ci),
     '',

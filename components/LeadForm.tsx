@@ -1,8 +1,9 @@
 'use client';
-import { useState } from 'react';
-import { Send, CheckCircle2, Phone, MapPin, Truck, Plane } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Send, CheckCircle2, Phone, MapPin, Truck, Plane, ShoppingBag, X } from 'lucide-react';
 import { ymReachGoal } from '@/lib/metrika';
 import { collectTraffic } from '@/lib/traffic';
+import { PICK_EVENT } from '@/lib/showcase';
 import ContactViaPicker, { CONTACT_VIA_NAME, looksLikePhone, type ContactVia } from './ContactViaPicker';
 
 type Transport = 'auto' | 'air';
@@ -23,6 +24,16 @@ export default function LeadForm() {
   const [website, setWebsite] = useState(''); // honeypot — должно остаться пустым
   const [consent, setConsent] = useState(false); // 152-ФЗ: явное согласие на обработку ПДн
   const [status, setStatus] = useState<Status>('idle');
+  const [item, setItem] = useState(''); // товар, выбранный на витрине Poizon
+
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      setItem(String((e as CustomEvent).detail ?? ''));
+      setStatus('idle'); // выбрали ещё одну вещь после отправленной заявки
+    };
+    window.addEventListener(PICK_EVENT, onPick);
+    return () => window.removeEventListener(PICK_EVENT, onPick);
+  }, []);
 
   const canSend =
     toCity.trim().length > 1 &&
@@ -40,6 +51,7 @@ export default function LeadForm() {
         body: JSON.stringify({
           toCity, phone, transport, weight, website, contactVia,
           messenger,
+          item: item || undefined,
           traffic: collectTraffic(),
           page: window.location.pathname,
         }),
@@ -116,6 +128,14 @@ export default function LeadForm() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="lf__form" noValidate>
+              {item && (
+                <div className="lf__item">
+                  <ShoppingBag size={18} strokeWidth={2.3} />
+                  <span><b>Ваш товар</b>{item.replace(/ \(Poizon, [^)]*\)$/, '')}</span>
+                  <button type="button" onClick={() => setItem('')} aria-label="Убрать товар"><X size={18} /></button>
+                </div>
+              )}
+
               <label className="lf__field">
                 <span className="lf__label"><MapPin size={14} strokeWidth={2.4} /> Город получения</span>
                 <input
@@ -269,6 +289,14 @@ export default function LeadForm() {
           box-shadow: 0 24px 60px -24px rgba(10,15,28,0.18);
         }
         .lf__form { display: flex; flex-direction: column; gap: 18px; }
+        .lf__item {
+          display: flex; align-items: flex-start; gap: 10px; padding: 12px 8px 12px 14px; border-radius: 12px;
+          background: rgba(0,92,67,0.07); color: #0A0F1C; font-size: 14px; line-height: 1.45;
+        }
+        .lf__item :global(svg) { flex-shrink: 0; color: #005C43; margin-top: 2px; }
+        .lf__item span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        .lf__item b { display: block; font-size: 12px; color: #004232; }
+        .lf__item button { border: none; background: none; padding: 6px; cursor: pointer; line-height: 0; }
         .lf__field { display: flex; flex-direction: column; gap: 8px; }
         .lf__label {
           display: inline-flex; align-items: center; gap: 7px;

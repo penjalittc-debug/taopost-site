@@ -1,6 +1,7 @@
 import Header from '@/components/Header';
 import HeroV3 from '@/components/HeroV3';
 import PriceComparison from '@/components/PriceComparison';
+import PoizonShowcase from '@/components/PoizonShowcase';
 import Marketplaces from '@/components/Marketplaces';
 import HowItWorks from '@/components/HowItWorks';
 import ParcelCalculator from '@/components/ParcelCalculator';
@@ -12,6 +13,10 @@ import Footer from '@/components/Footer';
 import FadeIn from '@/components/FadeIn';
 import OptBand from '@/components/OptBand';
 import { PRODUCTS } from '@/lib/products';
+import { getShowcase } from '@/lib/showcase';
+
+// Цены витрины обновляются без выкладки — раз в 10 минут.
+export const revalidate = 600;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -197,7 +202,8 @@ function TelegramFloat() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const showcase = await getShowcase();
   return (
     <>
       <script
@@ -212,7 +218,8 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
-      {productsJsonLd.map((p, i) => (
+      {/* Разметка описывает карточки сравнения — только когда они на странице. */}
+      {!showcase && productsJsonLd.map((p, i) => (
         <script
           key={i}
           type="application/ld+json"
@@ -226,7 +233,7 @@ export default function Home() {
             чек-лист на /tarify, B2B на /business, о компании и склад на
             /o-kompanii, города и блог — в футере. */}
         <HeroV3 />
-        <FadeIn delay={50}><PriceComparison /></FadeIn>
+        <FadeIn delay={50}>{showcase ? <PoizonShowcase data={showcase} /> : <PriceComparison />}</FadeIn>
         <FadeIn delay={50}><HowItWorks /></FadeIn>
         <FadeIn delay={50}><ParcelCalculator /></FadeIn>
         <FadeIn delay={50}><OptBand place="home" /></FadeIn>

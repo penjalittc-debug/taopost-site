@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
+    // Фото витрины Poizon: их сервер отдаёт картинку 2–9 секунд, поэтому
+    // сжимаем и храним у себя.
+    remotePatterns: [{ protocol: "https", hostname: "cdn.poizon.com" }],
   },
   compress: true,
   poweredByHeader: false,
