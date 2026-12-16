@@ -108,9 +108,9 @@ export default function TarifyPage() {
               Минимальный счёт за автодоставку — 450 ₽ (1 кг). Калькулятор ниже.
               <br />
               <span style={{ display: 'inline-block', marginTop: 10 }}>
-                Груз от 50 кг?{' '}
-                <a href="/kargo-dostavka" style={{ color: '#005C43', fontWeight: 700 }}>
-                  Карго оптом — от 1,6 $/кг по плотности груза →
+                Везёте партию на продажу?{' '}
+                <a href="/business" style={{ color: '#005C43', fontWeight: 700 }}>
+                  Условия — в разделе «Для бизнеса» →
                 </a>
               </span>
             </>

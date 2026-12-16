@@ -5,15 +5,15 @@ import Link from 'next/link';
 import { Send, Menu, X, User } from 'lucide-react';
 import { Garland } from './winter/Decor';
 
+// Опт и карго — только внутри «Для бизнеса» (владелец 16.12.2026): в общем меню они путали покупателей.
 const NAV_LINKS = [
-  { label: 'О компании', href: '/o-kompanii' },
+  { label: 'Как заказать', href: '/kak-zakazat-iz-kitaya' },
   { label: 'Тарифы', href: '/tarify' },
-  { label: 'Опт и карго', href: '/kargo-dostavka' },
-  { label: 'Маркетплейсы', href: '/#marketplaces' },
-  { label: 'Для бизнеса', href: '/business' },
   { label: 'Гарантии', href: '/garantii' },
+  { label: 'О компании', href: '/o-kompanii' },
   { label: 'Блог', href: '/blog' },
   { label: 'Контакты', href: '/kontakty' },
+  { label: 'Для бизнеса', href: '/business' },
 ];
 
 export default function Header() {

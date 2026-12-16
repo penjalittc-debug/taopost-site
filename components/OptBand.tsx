@@ -14,7 +14,7 @@ export default function OptBand({ place }: { place: string }) {
           </p>
         </div>
         <Link
-          href="/kargo-dostavka"
+          href="/business#cargo"
           className={s.optBtn}
           data-ym-goal="opt_open_page"
           data-ym-params={`{"place":"${place}"}`}

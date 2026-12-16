@@ -17,17 +17,12 @@ html.winter .hero3 .hero3__lede,
 html.winter .hero3 .hero3__trustItem { color: #2F3B47; }
 html.winter .hero3 .hero3__trustItem--link { color: #0A0F1C; }
 html.winter .hero3 .hero3__pill { background: rgba(255,255,255,.6); }
-html.winter .hero3 .hero3__stats { background: rgba(255,255,255,.86); position: relative; }
-html.winter .hero3 .hero3__tile { position: relative; }
-html.winter .hero3 .hero3__mPrices { row-gap: 18px; }
-html.winter .hero3 .hero3__dPrices { row-gap: 26px; }
 
 html.winter .w-cap {
   display: block; position: absolute; left: -5px; top: -11px; width: calc(100% + 10px); height: 30px;
   overflow: visible; filter: drop-shadow(0 2px 2px rgba(20,70,80,.28));
   transform-origin: 50% 35%; animation: w-settle 2.6s cubic-bezier(.2,.7,.2,1) both;
 }
-html.winter .hero3__tile--m .w-cap { height: 20px; top: -8px; left: -4px; width: calc(100% + 8px); }
 @keyframes w-settle { from { transform: scaleY(0); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* ── Гирлянда под меню ── */

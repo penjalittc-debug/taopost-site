@@ -23,6 +23,14 @@ const MARKETPLACE_LINKS = [
   { label: 'Pinduoduo', href: '/pinduoduo' },
 ];
 
+// Опт отдельно от услуг для покупателей (владелец 16.12.2026).
+const BUSINESS_SLUGS = ['kargo-dostavka', 'sbornye-gruzy', 'markirovka-chestnyj-znak'];
+const RETAIL_SERVICES = SERVICES.filter((s) => !BUSINESS_SLUGS.includes(s.slug));
+const BUSINESS_LINKS = [
+  { label: 'Опт и закупки', href: '/business' },
+  ...SERVICES.filter((s) => BUSINESS_SLUGS.includes(s.slug)).map((s) => ({ label: s.name, href: `/${s.slug}` })),
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
@@ -42,7 +50,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="ftr__about">
-              Официальная доставка товаров из Китая в Россию. Работаем с крупнейшими китайскими маркетплейсами.
+              Покупаем для вас товары в Китае и привозим в Россию. Taobao, Poizon, Pinduoduo, 1688, Tmall.
             </p>
             <div className="ftr__socials">
               <a
@@ -103,9 +111,17 @@ export default function Footer() {
           <div>
             <h4 className="ftr__colTitle">Услуги</h4>
             <div className="ftr__links">
-              {SERVICES.map((s) => (
+              {RETAIL_SERVICES.map((s) => (
                 <a key={s.slug} href={`/${s.slug}`} className="ftr__link">
                   {s.name}
+                </a>
+              ))}
+            </div>
+            <h4 className="ftr__colTitle" style={{ marginTop: 24 }}>Для бизнеса</h4>
+            <div className="ftr__links">
+              {BUSINESS_LINKS.map((l) => (
+                <a key={l.href} href={l.href} className="ftr__link">
+                  {l.label}
                 </a>
               ))}
             </div>

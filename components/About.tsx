@@ -22,7 +22,7 @@ export default function About() {
             <span className="abt__accent">в торговле с Китаем</span>
           </h2>
           <p className="abt__lede">
-            Мы карго-компания по доставке товаров из Китая в Россию. Команда
+            Покупаем для вас товары в Китае и доставляем в Россию. Команда
             работает с&nbsp;2019&nbsp;года, а для полностью легальной работы в&nbsp;КНР
             в&nbsp;2025 зарегистрировано юридическое лицо&nbsp;— 广州亚世名进出口有限公司
             (Guangzhou Yashiming Import &amp; Export Co., Ltd.). Собственный

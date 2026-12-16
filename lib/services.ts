@@ -149,7 +149,6 @@ export const SERVICES: ServiceLanding[] = [
   },
   {
     slug: 'vykup-tovarov',
-    optCta: true,
     name: 'Выкуп товаров',
     titleSeo: 'Выкуп товаров из Китая — комиссия от 5 %, минимум 500 ₽ | TaoPost',
     descriptionSeo:

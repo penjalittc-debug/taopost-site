@@ -146,7 +146,8 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://taopost.ru' },
-    { '@type': 'ListItem', position: 2, name: 'Карго доставка', item: 'https://taopost.ru/kargo-dostavka' },
+    { '@type': 'ListItem', position: 2, name: 'Для бизнеса', item: 'https://taopost.ru/business' },
+    { '@type': 'ListItem', position: 3, name: 'Карго доставка', item: 'https://taopost.ru/kargo-dostavka' },
   ],
 };
 
@@ -174,6 +175,8 @@ export default function KargoPage() {
             <div className={s.heroText}>
               <nav aria-label="breadcrumb" className={s.crumbs}>
                 <Link href="/">Главная</Link>
+                <span>›</span>
+                <Link href="/business">Для бизнеса</Link>
                 <span>›</span>
                 <span>Карго доставка</span>
               </nav>

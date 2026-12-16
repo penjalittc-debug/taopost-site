@@ -2,16 +2,12 @@ import Header from '@/components/Header';
 import HeroV3 from '@/components/HeroV3';
 import PriceComparison from '@/components/PriceComparison';
 import PoizonShowcase from '@/components/PoizonShowcase';
-import Marketplaces from '@/components/Marketplaces';
 import HowItWorks from '@/components/HowItWorks';
 import ParcelCalculator from '@/components/ParcelCalculator';
 import LeadForm from '@/components/LeadForm';
-import Reviews from '@/components/Reviews';
 import FAQTeaser from '@/components/FAQTeaser';
-import CTAV2 from '@/components/CTAV2';
 import Footer from '@/components/Footer';
 import FadeIn from '@/components/FadeIn';
-import OptBand from '@/components/OptBand';
 import { PRODUCTS } from '@/lib/products';
 import { getShowcase } from '@/lib/showcase';
 
@@ -27,7 +23,7 @@ const jsonLd = {
   "url": "https://taopost.ru",
   "logo": "https://taopost.ru/logo.png",
   "image": "https://taopost.ru/og-image.png",
-  "description": "Карго доставка товаров из Китая в Россию. Выкуп и доставка с Taobao, Poizon, Pinduoduo, 1688, Goofish. Бренд работает с 2019 года; в 2025 году зарегистрировано официальное юр.лицо в КНР с бизнес-лицензией.",
+  "description": "Покупаем товары в Китае по ссылке клиента и доставляем в Россию. Выкуп и доставка с Taobao, Poizon, Pinduoduo, 1688, Goofish. Бренд работает с 2019 года; в 2025 году зарегистрировано официальное юр.лицо в КНР с бизнес-лицензией.",
   "telephone": "+7 977 696-77-78",
   "email": "support@taopost.ru",
   // Год основания бренда/начала операционной деятельности (см. Timeline на /o-kompanii).
@@ -228,15 +224,14 @@ export default async function Home() {
       ))}
       <Header />
       <main>
-        {/* Главная = 8 блоков (реш. владельца 21.08.2026): понять цену →
-            написать в Telegram. Остальное — на своих страницах: тарифы и
-            чек-лист на /tarify, B2B на /business, о компании и склад на
-            /o-kompanii, города и блог — в футере. */}
+        {/* Главная = 6 блоков (владелец 16.12.2026: «вижу только кучу информации»):
+            кто мы → как заказать → сколько выгода → цена → заявка → вопросы.
+            Опт и карго — на /business, площадки — строкой в первом экране,
+            примеры отзывов сняты: это были образцы, а не реальные отзывы. */}
         <HeroV3 />
-        <FadeIn delay={50}>{showcase ? <PoizonShowcase data={showcase} /> : <PriceComparison />}</FadeIn>
         <FadeIn delay={50}><HowItWorks /></FadeIn>
+        <FadeIn delay={50}>{showcase ? <PoizonShowcase data={showcase} /> : <PriceComparison />}</FadeIn>
         <FadeIn delay={50}><ParcelCalculator /></FadeIn>
-        <FadeIn delay={50}><OptBand place="home" /></FadeIn>
         {/* Форма сразу после калькулятора: человек только что увидел цену —
             это пик готовности действовать. До 18.09.2026 на главной не было
             ни одной формы, все 11 кнопок вели в Telegram, и посетитель, не
@@ -244,10 +239,7 @@ export default async function Home() {
             (org/08-growth/13-website-comparison.md) показал, что это главная
             дыра перед платным трафиком. */}
         <FadeIn delay={50}><LeadForm /></FadeIn>
-        <FadeIn delay={50}><Marketplaces /></FadeIn>
-        <FadeIn delay={50}><Reviews /></FadeIn>
         <FadeIn delay={50}><FAQTeaser /></FadeIn>
-        <FadeIn delay={50}><CTAV2 /></FadeIn>
       </main>
       <Footer />
       <TelegramFloat />

@@ -128,7 +128,7 @@ export default function ParcelCalculator() {
             Цена под ключ <span className="tp-gradient-text">до вашего города</span>
           </h2>
           <p className="tp-lede">
-            Карго из Китая + получение в России: самовывоз или СДЭК — сравните и выберите
+            Доставка из Китая + получение в России: самовывоз или СДЭК — сравните и выберите
           </p>
           <div className="tp-min-policy">
             <div className="tp-min-policy__item">
