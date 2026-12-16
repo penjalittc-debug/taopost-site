@@ -6,6 +6,7 @@ import "./fonts.css";
 import "./globals.css";
 import "@/components/winter/winter.css";
 import { WINTER_SCRIPT } from "@/components/winter/season";
+import Santa from "@/components/winter/Santa";
 import MetrikaTracker from "@/components/MetrikaTracker";
 import AppLinkSource from "@/components/AppLinkSource";
 import ExitIntent from "@/components/ExitIntent";
@@ -94,6 +95,7 @@ export default function RootLayout({
             приложение — иначе в регистрациях все сливаются в «сайт». */}
         <AppLinkSource />
         {children}
+        <Santa />
         <StickyMobileCTA />
         <ExitIntent />
         <CookieNotice />
