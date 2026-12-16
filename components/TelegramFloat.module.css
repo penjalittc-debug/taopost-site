@@ -1,0 +1,6 @@
+.float {
+  position: fixed; right: 24px; bottom: 24px; z-index: 999; width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: #0088cc;
+  box-shadow: 0 4px 16px rgba(0, 60, 90, .3);
+}
+@media (max-width: 767px) { .float { display: none; } }

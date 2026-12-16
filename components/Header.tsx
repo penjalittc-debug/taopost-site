@@ -29,7 +29,8 @@ export default function Header() {
   return (
     <header className={`hdr${scrolled ? ' hdr--scrolled' : ''}`}>
       <div className="hdr__inner">
-        <Link href="/" className="hdr__logo">
+        {/* Стили строкой: styled-jsx не доходит до <Link>, и логотип вставал над названием. */}
+        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
           <Image src="/logo.png" alt="TaoPost" width={40} height={40} style={{ objectFit: 'contain', flexShrink: 0 }} priority />
           <span className="hdr__brand">
             Tao<span className="hdr__brandAccent">Post</span>
@@ -130,14 +131,14 @@ export default function Header() {
           left: 0;
           right: 0;
           z-index: 100;
-          background: rgba(255,255,255,0.75);
+          background: rgba(255,255,255,0.95);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
           border-bottom: 1px solid transparent;
           transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
         }
         .hdr--scrolled {
-          background: rgba(255,255,255,0.88);
+          background: rgba(255,255,255,0.96);
           border-bottom-color: rgba(10,15,28,0.06);
           box-shadow: 0 4px 24px -8px rgba(10,15,28,0.05);
         }
@@ -152,12 +153,6 @@ export default function Header() {
           justify-content: space-between;
         }
 
-        .hdr__logo {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          text-decoration: none;
-        }
         .hdr__brand {
           font-weight: 700;
           font-size: 24px;

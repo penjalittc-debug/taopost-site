@@ -118,15 +118,12 @@ export default function CookieNotice() {
         }
         .cn__close:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
 
+        /* Телефон: одна низкая строка — раньше плашка закрывала четверть первого экрана. */
         @media (max-width: 560px) {
-          .cn {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 10px;
-            padding: 14px;
-          }
-          .cn__actions { justify-content: space-between; }
-          .cn__btn--accept { flex: 1; }
+          .cn { left: 10px; right: 10px; bottom: 10px; gap: 12px; padding: 10px 10px 10px 14px; }
+          .cn__text { font-size: 12px; line-height: 1.4; }
+          .cn__btn { min-height: 44px; padding: 0 14px; }
+          .cn__close { display: none; }
         }
       `}</style>
     </div>

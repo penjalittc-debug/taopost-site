@@ -31,10 +31,6 @@ export default function HowItWorks() {
             </li>
           ))}
         </ol>
-
-        <p className="hiw__self">
-          Уже купили сами? Дайте продавцу адрес нашего склада — привезём ваш товар в Россию.
-        </p>
       </div>
 
       <style jsx>{`
@@ -49,12 +45,10 @@ export default function HowItWorks() {
         }
         .hiw__item h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; color: var(--ink); margin: 0 0 6px; }
         .hiw__item p { font-size: 15.5px; line-height: 1.5; color: #4B5563; margin: 0; }
-        .hiw__self { margin: 44px auto 0; text-align: center; font-size: 16px; line-height: 1.5; color: #374151; }
         @media (max-width: 900px) {
           .hiw__list { grid-template-columns: 1fr; gap: 24px; max-width: 520px; margin: 0 auto; }
           .hiw__item { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; }
           .hiw__icon { grid-row: span 2; margin: 0; }
-          .hiw__self { margin-top: 32px; }
         }
       `}</style>
     </section>

@@ -1,11 +1,14 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Calculator as CalcIcon, Send, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { Calculator as CalcIcon, Send, ShoppingBag, X } from 'lucide-react';
+import { ORDER_EVENT } from '@/lib/showcase';
 
 const SHOW_AFTER_PX = 600;
 const DISMISS_KEY = 'taopost.sticky_cta_dismissed';
 
 export default function StickyMobileCTA() {
+  const home = usePathname() === '/';
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
@@ -33,14 +36,30 @@ export default function StickyMobileCTA() {
 
   return (
     <div className={`smc${visible ? ' smc--visible' : ''}`} aria-hidden={!visible}>
-      <a
-        href="#calculator"
-        className="smc__btn smc__btn--primary"
-        data-ym-goal="sticky_calc_click"
-      >
-        <CalcIcon size={18} strokeWidth={2.5} />
-        Рассчитать
-      </a>
+      {/* На главной зовём заказать (окно OrderDialog есть только там), на остальных — посчитать. */}
+      {home ? (
+        <a
+          href="https://app.taopost.ru/auth?mode=register&src=site"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent(ORDER_EVENT)); }}
+          className="smc__btn smc__btn--primary"
+          data-ym-goal="order_open"
+          data-ym-params='{"place":"sticky_mobile"}'
+        >
+          <ShoppingBag size={18} strokeWidth={2.5} />
+          Заказать
+        </a>
+      ) : (
+        <a
+          href="#calculator"
+          className="smc__btn smc__btn--primary"
+          data-ym-goal="sticky_calc_click"
+        >
+          <CalcIcon size={18} strokeWidth={2.5} />
+          Рассчитать
+        </a>
+      )}
       <a
         href="https://t.me/Taopostchat_official"
         target="_blank"
@@ -130,12 +149,6 @@ export default function StickyMobileCTA() {
 
         @media (max-width: 767px) {
           .smc { display: flex; }
-        }
-        /* убираем нижний оверлей плавающего Telegram-круга, чтобы не пересекались */
-        @media (max-width: 767px) {
-          :global(a[aria-label="Написать менеджеру в Telegram"]) {
-            display: none !important;
-          }
         }
       `}</style>
     </div>
