@@ -42,6 +42,10 @@ html.winter .w-drift { display: block; position: absolute; top: -1px; left: 0; w
 html.winter .ftr { padding-top: 96px; }
 html.winter .ftr .w-snow { opacity: .34; z-index: 0; }
 
+/* Планшет и узкое окно: цифры стоят ниже, лес не должен на них заходить. */
+@media (max-width: 1240px) {
+  html.winter .w-forest { height: 170px; }
+}
 /* Телефон: лес ниже, Тоби стоит на снегу перед ним. */
 @media (max-width: 560px) {
   html.winter .w-forest { height: 180px; }
