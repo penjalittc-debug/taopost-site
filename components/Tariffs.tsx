@@ -8,7 +8,7 @@ const AUTO_ROWS = [
 ];
 
 const AIR_ROWS = [
-  { route: 'Гуанчжоу → Москва', time: '8–10 дней', price: 'от 2 500 ₽/кг', note: 'Цена — по фото товара' },
+  { route: 'Гуанчжоу → Москва', time: '8–10 дней', price: 'от 1 450 ₽/кг', note: 'Цена — по фото товара' },
 ];
 
 type Service = {

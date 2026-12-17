@@ -20,7 +20,7 @@ const RUBIK_PRELOAD = ['/fonts/rubik-cyrillic-wght-normal.woff2', '/fonts/rubik-
 
 export const metadata: Metadata = {
   title: "TaoPost — Доставка из Китая: Taobao, Poizon, 1688 — от 390 ₽/кг",
-  description: "Помогаем покупать в Китае: оплатим заказ и привезём в Россию. Taobao, Poizon, Pinduoduo, 1688. Авто от 390 ₽/кг, авиа от 2 500 ₽/кг. Москва, СПб и вся РФ за 20–25 дней.",
+  description: "Помогаем покупать в Китае: оплатим заказ и привезём в Россию. Taobao, Poizon, Pinduoduo, 1688. Авто от 390 ₽/кг, авиа от 1 450 ₽/кг. Москва, СПб и вся РФ за 20–25 дней.",
   metadataBase: new URL("https://taopost.ru"),
   // Плашка Apple «Открыть / Загрузить» над сайтом в Safari на iPhone.
   itunes: { appId: APP_STORE_ID },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "TaoPost — Доставка из Китая в Россию | Taobao, Poizon, 1688",
-    description: "Помогаем покупать в Китае: оплатим заказ и привезём в Россию. Одежда, обувь, электроника с Taobao, Poizon, Pinduoduo, 1688. Авто от 390 ₽/кг, авиа от 2 500 ₽/кг. Доставляем по всей России.",
+    description: "Помогаем покупать в Китае: оплатим заказ и привезём в Россию. Одежда, обувь, электроника с Taobao, Poizon, Pinduoduo, 1688. Авто от 390 ₽/кг, авиа от 1 450 ₽/кг. Доставляем по всей России.",
     url: "https://taopost.ru",
     siteName: "TaoPost",
     locale: "ru_RU",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "TaoPost — Доставка из Китая в Россию",
-    description: "Помогаем покупать в Китае: оплатим заказ и привезём в Россию. Taobao, Poizon, Pinduoduo, 1688. Авто от 390 ₽/кг, авиа от 2 500 ₽/кг.",
+    description: "Помогаем покупать в Китае: оплатим заказ и привезём в Россию. Taobao, Poizon, Pinduoduo, 1688. Авто от 390 ₽/кг, авиа от 1 450 ₽/кг.",
     images: ["https://taopost.ru/og-image.png"],
   },
 };

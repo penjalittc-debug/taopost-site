@@ -99,7 +99,7 @@ const serviceJsonLd = {
     "@type": "AggregateOffer",
     "priceCurrency": "RUB",
     "lowPrice": "390",
-    "highPrice": "2500",
+    "highPrice": "1450",
     "offerCount": 2,
     "offers": [
       {
@@ -119,11 +119,11 @@ const serviceJsonLd = {
       {
         "@type": "Offer",
         "name": "Авиадоставка из Китая",
-        "price": "2500",
+        "price": "1450",
         "priceCurrency": "RUB",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "2500",
+          "price": "1450",
           "priceCurrency": "RUB",
           "unitCode": "KGM",
           "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "KGM" }
