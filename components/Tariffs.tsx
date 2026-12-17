@@ -8,7 +8,7 @@ const AUTO_ROWS = [
 ];
 
 const AIR_ROWS = [
-  { route: 'Гуанчжоу → Москва', time: '8–10 дней', price: 'от 1 450 ₽/кг', note: 'Цена — по фото товара' },
+  { route: 'Гуанчжоу → Москва', time: '8–10 дней', price: 'от 1 550 ₽/кг', note: 'Вылет по средам · цена по фото товара' },
 ];
 
 type Service = {
@@ -70,7 +70,7 @@ export default function Tariffs() {
               <div className="tp-icon-tile tp-icon-tile--green"><Plane size={20} strokeWidth={2.3} /></div>
               <div>
                 <h3 className="tar__title">Авиадоставка</h3>
-                <p className="tar__sub">Экспресс за 8–10 дней</p>
+                <p className="tar__sub">Самолётом за 8–10 дней</p>
               </div>
             </div>
             <div className="tar__rows">
@@ -86,7 +86,7 @@ export default function Tariffs() {
             </div>
             <div className="tar__hint">
               <Lightbulb size={16} strokeWidth={2.3} />
-              Цена зависит от категории и бренда товара. Оформите авиа в приложении и приложите фото — менеджер назовёт ставку и дату вылета. Вес — по факту, без минимума
+              Цена зависит от категории и бренда товара. Оформите авиа в приложении и приложите фото — менеджер назовёт ставку. Вылет раз в неделю, по средам. Вес — по факту, без минимума
             </div>
           </div>
 
