@@ -10,11 +10,11 @@ import s from './tarify.module.css';
 
 export const metadata: Metadata = {
   title: 'Тарифы TaoPost — авто от 390 ₽/кг, авиа от 1 550 ₽/кг',
-  description: 'Прозрачные тарифы на доставку из Китая в Россию. Авто 20–25 дней от 390 ₽/кг (до 35 кг — 450, от 35 кг — 420, от 60 кг — 390), авиа 8–10 дней от 1 550 ₽/кг. Калькулятор стоимости, гарантия сохранности.',
+  description: 'Прозрачные тарифы на доставку из Китая в Россию. Авто 20–25 дней от 390 ₽/кг (до 35 кг — 450, от 35 кг — 420, от 60 кг — 390), авиа 8–10 дней от 1 550 ₽/кг, экспресс 3–5 дней от 2 700. Калькулятор стоимости, гарантия сохранности.',
   alternates: { canonical: 'https://taopost.ru/tarify' },
   openGraph: {
     title: 'Тарифы доставки из Китая в Россию | TaoPost',
-    description: 'Авто 20–25 дней от 390 ₽/кг (до 35 кг — 450, от 35 кг — 420, от 60 кг — 390), авиа 8–10 дней от 1 550 ₽/кг. Калькулятор стоимости и прозрачные условия.',
+    description: 'Авто 20–25 дней от 390 ₽/кг (до 35 кг — 450, от 35 кг — 420, от 60 кг — 390), авиа 8–10 дней от 1 550 ₽/кг, экспресс 3–5 дней от 2 700. Калькулятор стоимости и прозрачные условия.',
     url: 'https://taopost.ru/tarify',
     siteName: 'TaoPost',
     locale: 'ru_RU',
@@ -81,11 +81,12 @@ const serviceLd = {
     '@type': 'AggregateOffer',
     priceCurrency: 'RUB',
     lowPrice: '450',
-    highPrice: '1550',
-    offerCount: 2,
+    highPrice: '2700',
+    offerCount: 3,
     offers: [
       { '@type': 'Offer', name: 'Автодоставка', price: '450', priceCurrency: 'RUB' },
       { '@type': 'Offer', name: 'Авиадоставка', price: '1550', priceCurrency: 'RUB' },
+      { '@type': 'Offer', name: 'Авиа экспресс', price: '2700', priceCurrency: 'RUB' },
     ],
   },
 };

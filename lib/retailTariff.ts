@@ -30,5 +30,29 @@ export const RETAIL_LADDER_TEXT = 'до 35 кг — 450 ₽/кг, от 35 кг �
 export const AIR_FROM_RUB = 1550;
 export const AIR_DAYS_TEXT = '8–10 дней';
 
+/** Авиа экспресс (владелец 17.12.2026): 3–5 дней, от 2 700 ₽/кг, вылеты по датам перевозчика.
+ *  Копия AIR_EXPRESS_* приложения (src/lib/transport.ts). Новый график — дописать даты и здесь, и там. */
+export const AIR_EXPRESS_FROM_RUB = 2700;
+export const AIR_EXPRESS_DAYS_TEXT = '3–5 дней';
+export const AIR_EXPRESS_DATES = [
+  '2026-12-04', '2026-12-08', '2026-12-12', '2026-12-16', '2026-12-20', '2026-12-24', '2026-12-28',
+];
+
+const MONTHS = [
+  'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+  'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
+];
+
+/** «20, 24 и 28 декабря» — вылеты, на которые ещё можно успеть (до 23:00 МСК накануне); null — график кончился. */
+export function expressDatesText(now: Date = new Date(), count = 3): string | null {
+  const dates = AIR_EXPRESS_DATES
+    .filter((iso) => now.getTime() < Date.parse(`${iso}T00:00:00+03:00`) - 3_600_000)
+    .slice(0, count)
+    .map((iso) => iso.split('-').map(Number));
+  if (dates.length === 0) return null;
+  const parts = dates.map(([, m, d], i) => (dates[i + 1]?.[1] === m ? String(d) : `${d} ${MONTHS[m - 1]}`));
+  return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} и ${parts[parts.length - 1]}`;
+}
+
 // «Сборные от 50 кг — от 330 ₽/кг» с главной убрано 15.11.2026 (владелец: цифра путает).
 // Сборный груз от 50 кг — по сетке карго в $ (lib/cargoTariffs.ts), считает менеджер.

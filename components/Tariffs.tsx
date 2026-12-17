@@ -1,5 +1,7 @@
 'use client';
+import { useEffect, useState } from 'react';
 import { Truck, Plane, Shield, Package, ShoppingCart, Camera, Boxes, Send, Info, Lightbulb, type LucideIcon } from 'lucide-react';
+import { expressDatesText } from '@/lib/retailTariff';
 
 const AUTO_ROWS = [
   { route: 'Иу → Москва', time: '20–25 дней', price: '390–450 ₽/кг', note: 'до 35 кг — 450, от 35 кг — 420, от 60 кг — 390' },
@@ -8,6 +10,7 @@ const AUTO_ROWS = [
 ];
 
 const AIR_ROWS = [
+  { route: 'Экспресс, Гуанчжоу → Москва', time: '3–5 дней', price: 'от 2 700 ₽/кг', note: 'Вылеты по графику · цена по фото товара' },
   { route: 'Гуанчжоу → Москва', time: '8–10 дней', price: 'от 1 550 ₽/кг', note: 'Вылет по средам · цена по фото товара' },
 ];
 
@@ -28,6 +31,9 @@ const SERVICES: Service[] = [
 ];
 
 export default function Tariffs() {
+  // Даты считаем в браузере: страница собрана заранее и сама по себе не обновляется.
+  const [express, setExpress] = useState<string | null>(null);
+  useEffect(() => { setExpress(expressDatesText()); }, []);
   return (
     <section id="tariffs" className="tp-section">
 
@@ -70,7 +76,7 @@ export default function Tariffs() {
               <div className="tp-icon-tile tp-icon-tile--green"><Plane size={20} strokeWidth={2.3} /></div>
               <div>
                 <h3 className="tar__title">Авиадоставка</h3>
-                <p className="tar__sub">Самолётом за 8–10 дней</p>
+                <p className="tar__sub">Самолётом за 3–5 или 8–10 дней</p>
               </div>
             </div>
             <div className="tar__rows">
@@ -86,7 +92,7 @@ export default function Tariffs() {
             </div>
             <div className="tar__hint">
               <Lightbulb size={16} strokeWidth={2.3} />
-              Цена зависит от категории и бренда товара. Оформите авиа в приложении и приложите фото — менеджер назовёт ставку. Вылет раз в неделю, по средам. Вес — по факту, без минимума
+              Цена зависит от категории и бренда товара. Оформите авиа в приложении и приложите фото — менеджер назовёт ставку. Авиа за 8–10 дней вылетает по средам, экспресс — по графику перевозчика{express ? `: ближайшие вылеты ${express}` : ''}. Вес — по факту, без минимума
             </div>
           </div>
 

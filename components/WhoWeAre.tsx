@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Plane, Truck } from 'lucide-react';
-import { AIR_FROM_RUB, RETAIL_BASE_RUB } from '@/lib/retailTariff';
+import { AIR_EXPRESS_DAYS_TEXT, AIR_EXPRESS_FROM_RUB, AIR_FROM_RUB, RETAIL_BASE_RUB } from '@/lib/retailTariff';
 import { ORDER_EVENT } from '@/lib/showcase';
 import AppBadges from './AppBadges';
 import s from './WhoWeAre.module.css';
@@ -15,6 +15,7 @@ const rub = (n: number) => `${n.toLocaleString('ru-RU')}\u00a0₽`;
 
 // part — длина полосы относительно самого долгого срока (25 дней).
 const ROUTES = [
+  { Icon: Plane, name: 'Авиа экспресс', days: AIR_EXPRESS_DAYS_TEXT, price: `от ${rub(AIR_EXPRESS_FROM_RUB)} за кг`, part: 20, cls: s.air },
   { Icon: Plane, name: 'Авиа', days: '8–10 дней', price: `от ${rub(AIR_FROM_RUB)} за кг`, part: 40, cls: s.air },
   { Icon: Truck, name: 'Авто', days: '20–25 дней', price: `${rub(RETAIL_BASE_RUB)} за кг`, part: 100, cls: s.auto },
 ];

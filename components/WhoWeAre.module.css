@@ -29,7 +29,7 @@
 .time { grid-column: span 7; padding: 34px 32px 36px; border-radius: 26px; background: #004232; color: #fff; }
 .time ul { display: grid; gap: 28px; margin: 28px 0 0; padding: 0; list-style: none; }
 .row { display: flex; align-items: baseline; gap: 14px; }
-.name { min-width: 52px; font-size: 18px; }
+.name { min-width: 124px; font-size: 18px; }
 .row b { font-size: 34px; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
 .rate { margin-left: auto; font-size: 17px; color: #CFEBE0; white-space: nowrap; }
 .track { margin-top: 14px; height: 36px; border-radius: 18px; background: rgba(255, 255, 255, .12); }
