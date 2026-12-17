@@ -20,7 +20,7 @@ const RUBIK_PRELOAD = ['/fonts/rubik-cyrillic-wght-normal.woff2', '/fonts/rubik-
 
 export const metadata: Metadata = {
   title: "TaoPost — Доставка из Китая: Taobao, Poizon, 1688 — от 390 ₽/кг",
-  description: "Помогаем покупать в Китае: оплатим заказ и привезём в Россию. Taobao, Poizon, Pinduoduo, 1688. Авто от 390 ₽/кг, авиа от 2 500 ₽/кг. Москва, СПб и вся РФ за 15–25 дней.",
+  description: "Помогаем покупать в Китае: оплатим заказ и привезём в Россию. Taobao, Poizon, Pinduoduo, 1688. Авто от 390 ₽/кг, авиа от 2 500 ₽/кг. Москва, СПб и вся РФ за 20–25 дней.",
   metadataBase: new URL("https://taopost.ru"),
   // Плашка Apple «Открыть / Загрузить» над сайтом в Safari на iPhone.
   itunes: { appId: APP_STORE_ID },

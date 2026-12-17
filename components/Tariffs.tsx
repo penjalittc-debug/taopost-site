@@ -2,13 +2,13 @@
 import { Truck, Plane, Shield, Package, ShoppingCart, Camera, Boxes, Send, Info, Lightbulb, type LucideIcon } from 'lucide-react';
 
 const AUTO_ROWS = [
-  { route: 'Иу → Москва', time: '15–20 дней', price: '390–450 ₽/кг', note: 'до 35 кг — 450, от 35 кг — 420, от 60 кг — 390' },
-  { route: 'Гуанчжоу → Москва', time: '18–25 дней', price: '390–450 ₽/кг', note: 'до 35 кг — 450, от 35 кг — 420, от 60 кг — 390' },
+  { route: 'Иу → Москва', time: '20–25 дней', price: '390–450 ₽/кг', note: 'до 35 кг — 450, от 35 кг — 420, от 60 кг — 390' },
+  { route: 'Гуанчжоу → Москва', time: '20–25 дней', price: '390–450 ₽/кг', note: 'до 35 кг — 450, от 35 кг — 420, от 60 кг — 390' },
   { route: 'Цзиси → Уссурийск', time: 'Скоро', price: 'Скоро', note: 'Новый маршрут' },
 ];
 
 const AIR_ROWS = [
-  { route: 'Гуанчжоу → Москва', time: '3–5 дней', price: 'от 2 500 ₽/кг', note: 'Цена — по фото товара' },
+  { route: 'Гуанчжоу → Москва', time: '8–10 дней', price: 'от 2 500 ₽/кг', note: 'Цена — по фото товара' },
 ];
 
 type Service = {
@@ -70,7 +70,7 @@ export default function Tariffs() {
               <div className="tp-icon-tile tp-icon-tile--green"><Plane size={20} strokeWidth={2.3} /></div>
               <div>
                 <h3 className="tar__title">Авиадоставка</h3>
-                <p className="tar__sub">Экспресс за 3–5 дней</p>
+                <p className="tar__sub">Экспресс за 8–10 дней</p>
               </div>
             </div>
             <div className="tar__rows">

@@ -13,7 +13,7 @@ import s from './Hero.module.css';
 // сколько и когда. Кто мы и чем отличаются две услуги — следующий блок, WhoWeAre.
 const FACTS = [
   { value: `${RETAIL_BASE_RUB} ₽`, label: 'за кг доставки' },
-  { value: '15–25 дней', label: 'в пути из Китая' },
+  { value: '20–25 дней', label: 'в пути из Китая' },
   { value: 'с 2019 года', label: 'возим из Китая' },
 ];
 

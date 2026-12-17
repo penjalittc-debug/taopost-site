@@ -112,7 +112,7 @@ export default function BusinessPage() {
             <h2 className={s.h2}>Карго оптом — от {MIN_RATE} $/кг</h2>
             <p className={s.sectionLede}>
               Для грузов от {CARGO_MIN_KG} кг. Ставка зависит от плотности: чем тяжелее груз при том же
-              объёме, тем дешевле килограмм. До Москвы 15–20 дней, оплата в рублях по курсу
+              объёме, тем дешевле килограмм. До Москвы 20–25 дней, оплата в рублях по курсу
               ЦБ + {USD_MARKUP_RUB} ₽ за $.
             </p>
             <div className={s.calc}><CargoCalc /></div>

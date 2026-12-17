@@ -18,7 +18,7 @@ export default async function Image({ params }: Props) {
   const city = getCityBySlug(gorod);
   const cityName = city?.name || 'Россия';
   const cityIn = city?.nameIn || 'в Россию';
-  const days = city?.deliveryDays || '15-25 дней';
+  const days = city?.deliveryDays || '20–25 дней';
 
   return new ImageResponse(
     (

@@ -75,7 +75,7 @@ export function marketplaceOgImage(mp: Marketplace) {
           }}>
             <div style={{ display: 'flex' }}>450 ₽/кг</div>
             <div style={{ display: 'flex', color: '#9CA3AF' }}>·</div>
-            <div style={{ display: 'flex' }}>15-25 дней</div>
+            <div style={{ display: 'flex' }}>20–25 дней</div>
             <div style={{ display: 'flex', color: '#9CA3AF' }}>·</div>
             <div style={{ display: 'flex' }}>{mp.minOrder.split('—')[0]?.trim() || 'без предоплаты'}</div>
           </div>

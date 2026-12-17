@@ -109,7 +109,7 @@ export default function MarketplaceLanding({ mp, calculator }: Props) {
           image={HERO_IMAGE[mp.slug]}
           facts={[
             mp.slug === '1688' ? { value: 'от 1,6 $', label: 'за кг, груз от 50 кг' } : { value: 'от 390 ₽', label: 'за кг' },
-            { value: '15–25 дней', label: 'авто' },
+            { value: '20–25 дней', label: 'авто' },
             { value: mp.slug === '1688' ? 'от 3 %' : '10 %', label: mp.slug === '1688' ? 'комиссия опт' : 'комиссия, мин. 500 ₽' },
           ]}
           actions={[

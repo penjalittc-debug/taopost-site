@@ -94,7 +94,7 @@ const serviceJsonLd = {
   "provider": { "@id": "https://taopost.ru/#organization" },
   "areaServed": { "@type": "Country", "name": "Россия" },
   "url": "https://taopost.ru",
-  "description": "Выкуп и доставка товаров с Taobao, Poizon, Pinduoduo, 1688, Tmall, Goofish. Авто 15-25 дней, авиа 3-5 дней. Собственный склад в Гуанчжоу, гарантия сохранности, проверка качества.",
+  "description": "Выкуп и доставка товаров с Taobao, Poizon, Pinduoduo, 1688, Tmall, Goofish. Авто 20–25 дней, авиа 8–10 дней. Собственный склад в Гуанчжоу, гарантия сохранности, проверка качества.",
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "RUB",
@@ -114,7 +114,7 @@ const serviceJsonLd = {
           "unitCode": "KGM",
           "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "KGM" }
         },
-        "deliveryLeadTime": { "@type": "QuantitativeValue", "minValue": 15, "maxValue": 25, "unitCode": "DAY" }
+        "deliveryLeadTime": { "@type": "QuantitativeValue", "minValue": 20, "maxValue": 25, "unitCode": "DAY" }
       },
       {
         "@type": "Offer",
@@ -128,7 +128,7 @@ const serviceJsonLd = {
           "unitCode": "KGM",
           "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "KGM" }
         },
-        "deliveryLeadTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY" }
+        "deliveryLeadTime": { "@type": "QuantitativeValue", "minValue": 8, "maxValue": 10, "unitCode": "DAY" }
       }
     ]
   }

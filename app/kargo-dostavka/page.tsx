@@ -137,7 +137,7 @@ const FAQ = [
   },
   {
     q: 'Сколько идёт груз?',
-    a: 'До Москвы 15–20 дней авто, до регионов ещё 2–7 дней транспортной компанией. Срочное — авиа за 3–5 дней.',
+    a: 'До Москвы 20–25 дней авто, до регионов ещё 2–7 дней транспортной компанией. Срочное — авиа за 8–10 дней.',
   },
 ];
 
@@ -208,7 +208,7 @@ export default function KargoPage() {
                 <div className={s.routePoint}>
                   <span className={`${s.routeDot} ${s.routeDotEnd}`} />
                   <b>Москва</b>
-                  <small>15–20 дней</small>
+                  <small>20–25 дней</small>
                 </div>
               </div>
             </div>
@@ -224,7 +224,7 @@ export default function KargoPage() {
           <div className={s.statsGrid}>
             <div className={s.stat}><b><CountUp to={200000} suffix="+" /></b><span>посылок доставили с 2019 года</span></div>
             <div className={s.stat}><b><CountUp to={2} /></b><span>рейса в неделю из Гуанчжоу</span></div>
-            <div className={s.stat}><b>15–20</b><span>дней до Москвы авто</span></div>
+            <div className={s.stat}><b>20–25</b><span>дней до Москвы авто</span></div>
             <div className={s.stat}><b><CountUp to={MIN_USD_PER_KG} decimals={1} suffix=" $" /></b><span>минимальная ставка за кг</span></div>
           </div>
         </section>
