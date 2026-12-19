@@ -62,7 +62,7 @@
 /* Действующие плавающие элементы сайта (их нет в макете) — в цветах и материалах A7. */
 .a7 .cn.cn { background: #fffdf8; color: var(--ink); box-shadow: var(--edge), 0 18px 40px -22px #11352d66; border: 1px solid var(--rule); border-radius: 14px; }
 .a7 .cn.cn :is(p, span, .cn__text) { color: var(--ink); }
-.a7 .cn.cn a { color: var(--g); }
+.a7 .cn.cn .cn__text a, .a7 .cn.cn a { color: var(--g); text-decoration: underline; text-underline-offset: 2px; }
 .a7 .cn.cn .cn__btn--accept.cn__btn--accept { background: var(--g); color: #fff; box-shadow: none; border-radius: 10px; font-weight: 500; }
 .a7 .cn.cn .cn__close { color: var(--muted); border-color: var(--rule); }
 .a7 .smc.smc { background: #fffdf8; border: 1px solid var(--rule); box-shadow: var(--edge); }
