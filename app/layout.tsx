@@ -4,9 +4,11 @@ import Script from "next/script";
 import { preload } from "react-dom";
 import "./fonts.css";
 import "./globals.css";
-import "@/components/winter/winter.css";
+import "./a7css/a7.css";
+import "./a7css/a7-site.css";
 import { WINTER_SCRIPT } from "@/components/winter/season";
-import Santa from "@/components/winter/Santa";
+import { A7SeasonProvider } from "@/components/a7/A7Season";
+import A7Modal from "@/components/a7/A7Modal";
 import MetrikaTracker from "@/components/MetrikaTracker";
 import AppLinkSource from "@/components/AppLinkSource";
 import ExitIntent from "@/components/ExitIntent";
@@ -74,7 +76,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: WINTER_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: `history.scrollRestoration = 'manual'; if (!location.hash) window.scrollTo(0, 0);` }} />
       </head>
-      <body className="font-rubik">
+      <body className="font-rubik a7">
         <Script id="yandex-metrika" strategy="afterInteractive">{`
           (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -94,8 +96,11 @@ export default function RootLayout({
         {/* Пробрасывает канал, с которого человек пришёл на сайт, в ссылки на
             приложение — иначе в регистрациях все сливаются в «сайт». */}
         <AppLinkSource />
-        {children}
-        <Santa />
+        {/* A7 Ready: снег и анимации зимы — A7SeasonProvider, общее окно макета — A7Modal. */}
+        <A7SeasonProvider>
+          {children}
+          <A7Modal />
+        </A7SeasonProvider>
         <StickyMobileCTA />
         <ExitIntent />
         <CookieNotice />

@@ -1,0 +1,44 @@
+'use client';
+import { IMenu, ISnow, IUser } from './icons';
+import { openA7Modal } from './A7Modal';
+import { useSeason } from './A7Season';
+
+// Шапка A7 Ready (source/index.html → header). Пункты макета ведут на действующие страницы.
+// Прежние ссылки шапки (тарифы, гарантии, о компании, блог, контакты) остались в подвале и меню.
+const NAV: [string, string][] = [
+  ['/kak-zakazat-iz-kitaya', 'Первая покупка'],
+  ['/poizon', 'Подборка Poizon'],
+  ['/vykup-tovarov', 'Выкуп по ссылке'],
+  ['/#calculator', 'Рассчитать'],
+  ['/business', 'Для бизнеса'],
+];
+
+export default function A7Header() {
+  const { winter } = useSeason();
+  return (
+    <header className="wrap flex spread">
+      <a href="/" aria-label="На главную" className="logo">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/a7/brand-a4a7ad61d7f0.svg" alt="TaoPost" />
+      </a>
+      <nav className="flex">
+        {NAV.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+      </nav>
+      <div className="flex compact">
+        <a className="track" href="https://app.taopost.ru/?src=site" target="_blank" rel="noopener noreferrer" data-ym-goal="cabinet_click" data-ym-params='{"place":"header_track"}'>Отследить</a>
+        {winter && (
+          <button type="button" id="pauseSnow" aria-pressed="false" aria-label="Остановить анимацию" title="Остановить анимацию">
+            <ISnow /><span className="state" aria-hidden="true" />
+          </button>
+        )}
+        <button className="btn line login" type="button" onClick={() => openA7Modal('login', 'header')}>
+          <IUser /> Войти
+        </button>
+        <button className="mobile icon" type="button" aria-label="Открыть меню" onClick={() => openA7Modal('menu', 'header_mobile')}>
+          <IMenu />
+        </button>
+      </div>
+      {winter && <canvas className="twinkles" id="lights" aria-hidden="true" />}
+    </header>
+  );
+}

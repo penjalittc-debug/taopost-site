@@ -1,18 +1,11 @@
-import Header from '@/components/Header';
-import HeroV3 from '@/components/HeroV3';
-import WhoWeAre from '@/components/WhoWeAre';
-import TelegramFloat from '@/components/TelegramFloat';
-import PriceComparison from '@/components/PriceComparison';
-import PoizonShowcase from '@/components/PoizonShowcase';
-import Marketplaces from '@/components/Marketplaces';
-import OrderDialog from '@/components/OrderDialog';
-import PriceSimple from '@/components/PriceSimple';
-import HowItWorks from '@/components/HowItWorks';
-import ParcelCalculator from '@/components/ParcelCalculator';
+import A7Header from '@/components/a7/A7Header';
+import A7Footer from '@/components/a7/A7Footer';
+import A7Hero from '@/components/a7/home/A7Hero';
+import A7Calculator from '@/components/a7/home/A7Calculator';
+import { HomeFlowProvider } from '@/components/a7/home/HomeFlow';
+import { A7Markets, A7How, A7Glance, A7Warehouse, A7Promise, A7Account, A7Picks, A7Guides, A7Faq, A7Business, A7End } from '@/components/a7/home/A7Sections';
 import LeadForm from '@/components/LeadForm';
-import FAQTeaser from '@/components/FAQTeaser';
-import Footer from '@/components/Footer';
-import FadeIn from '@/components/FadeIn';
+import OrderDialog from '@/components/OrderDialog';
 import { PRODUCTS } from '@/lib/products';
 import { getShowcase } from '@/lib/showcase';
 
@@ -194,30 +187,28 @@ export default async function Home() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(p) }}
         />
       ))}
-      <Header />
-      <main>
-        {/* Порядок главной (владелец 16.12.2026: «вижу только кучу информации»):
-            что делаем → кто мы и две услуги → что и где купить → как заказать → сколько стоит →
-            товары → калькулятор → заявка → вопросы.
-            Опт и карго — на /business, примеры отзывов сняты: это были образцы, а не реальные отзывы. */}
-        <HeroV3 />
-        <WhoWeAre />
-        <FadeIn delay={50}><Marketplaces /></FadeIn>
-        <FadeIn delay={50}><HowItWorks /></FadeIn>
-        <FadeIn delay={50}><PriceSimple /></FadeIn>
-        <FadeIn delay={50}>{showcase ? <PoizonShowcase data={showcase} /> : <PriceComparison />}</FadeIn>
-        <FadeIn delay={50}><ParcelCalculator /></FadeIn>
-        {/* Форма сразу после калькулятора: человек только что увидел цену —
-            это пик готовности действовать. До 18.09.2026 на главной не было
-            ни одной формы, все 11 кнопок вели в Telegram, и посетитель, не
-            написавший в чат первым, терялся без следа. Разбор конкурента
-            (org/08-growth/13-website-comparison.md) показал, что это главная
-            дыра перед платным трафиком. */}
-        <FadeIn delay={50}><LeadForm /></FadeIn>
-        <FadeIn delay={50}><FAQTeaser /></FadeIn>
-      </main>
-      <Footer />
-      <TelegramFloat />
+      <HomeFlowProvider>
+        <A7Header />
+        {/* Главная A7 Ready (#screen-home), тексты утверждены владельцем 19.12.2026.
+            Порядок блоков — как в макете; форма заявки менеджеру встроена перед вопросами. */}
+        <main id="screen-home">
+          <A7Hero />
+          <A7Markets />
+          <A7How />
+          <A7Glance />
+          <A7Calculator />
+          <A7Warehouse />
+          <A7Promise />
+          <A7Account />
+          <A7Picks data={showcase} />
+          <A7Guides />
+          <div className="a7lead"><LeadForm /></div>
+          <A7Faq />
+          <A7Business />
+          <A7End />
+        </main>
+        <A7Footer />
+      </HomeFlowProvider>
       <OrderDialog />
     </>
   );
