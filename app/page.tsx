@@ -4,7 +4,6 @@ import A7Hero from '@/components/a7/home/A7Hero';
 import A7Calculator from '@/components/a7/home/A7Calculator';
 import { HomeFlowProvider } from '@/components/a7/home/HomeFlow';
 import { A7Markets, A7How, A7Glance, A7Warehouse, A7Promise, A7Account, A7Picks, A7Guides, A7Faq, A7Business, A7End } from '@/components/a7/home/A7Sections';
-import LeadForm from '@/components/LeadForm';
 import OrderDialog from '@/components/OrderDialog';
 import { PRODUCTS } from '@/lib/products';
 import { getShowcase } from '@/lib/showcase';
@@ -190,7 +189,7 @@ export default async function Home() {
       <HomeFlowProvider>
         <A7Header />
         {/* Главная A7 Ready (#screen-home), тексты утверждены владельцем 19.12.2026.
-            Порядок блоков — как в макете; форма заявки менеджеру встроена перед вопросами. */}
+            Порядок блоков — как в макете. Форма заявки менеджеру — в «Контактах» (/kontakty#zayavka). */}
         <main id="screen-home">
           <A7Hero />
           <A7Markets />
@@ -202,7 +201,6 @@ export default async function Home() {
           <A7Account />
           <A7Picks data={showcase} />
           <A7Guides />
-          <div className="a7lead"><LeadForm /></div>
           <A7Faq />
           <A7Business />
           <A7End />

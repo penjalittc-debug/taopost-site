@@ -1,11 +1,11 @@
 'use client';
 /* eslint-disable @next/next/no-html-link-for-pages -- разметка A7 Ready: обычные ссылки, как в макете и прежней шапке сайта */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { ORDER_EVENT, type OrderPick, type Showcase, type ShowcaseCard } from '@/lib/showcase';
 import { PRODUCTS } from '@/lib/products';
 import { ymReachGoal } from '@/lib/metrika';
-import { IBack, INext, IPlay, IUp } from '../icons';
+import { IBack, IHeart, INext, IPlay, IUp } from '../icons';
 import { openA7Modal } from '../A7Modal';
 import { useFlow, useOtherFlow } from './HomeFlow';
 
@@ -186,19 +186,32 @@ function cardsFromShowcase(data: Showcase, groupKey: string): Card[] {
     };
   });
 }
-const FALLBACK: Card[] = PRODUCTS.slice(0, 4).map((p) => ({
-  key: p.name, href: '/poizon', img: p.img, name: p.name, type: `≈ ${rub(p.priceCN)} из Китая`, external: false,
+// Резерв без данных магазина: фильтры макета (Все, Обувь, Одежда, Аксессуары) по категориям примеров сайта.
+const FALLBACK_KIND: Record<string, string> = { 'Кроссовки': 'shoes', 'Одежда': 'wear', 'Электроника': 'bag' };
+const FALLBACK_TABS: [string, string][] = [['all', 'Все'], ['shoes', 'Обувь'], ['wear', 'Одежда'], ['bag', 'Аксессуары']];
+const fallbackCards = (tab: string): Card[] => PRODUCTS.filter((p) => tab === 'all' || FALLBACK_KIND[p.category] === tab).slice(0, 4).map((p) => ({
+  key: p.name, href: '/poizon', img: p.img, name: p.name, type: p.category, external: false,
 }));
+// «Избранное» — как в макете: отметка хранится в этом браузере (ключ tp.catalog.favorites).
+const FAV_KEY = 'tp.catalog.favorites';
 export function A7Picks({ data }: { data: Showcase | null }) {
-  const [tab, setTab] = useState(data?.groups[0]?.key ?? '');
-  const cards = data ? cardsFromShowcase(data, tab) : FALLBACK;
+  const [tab, setTab] = useState(data?.groups[0]?.key ?? 'all');
+  const [fav, setFav] = useState<string[]>([]);
+  useEffect(() => { try { setFav(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch { /* пусто */ } }, []);
+  const toggle = (k: string) => setFav((prev) => {
+    const next = prev.includes(k) ? prev.filter((x) => x !== k) : [...prev, k];
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(next)); } catch { /* приватный режим */ }
+    return next;
+  });
+  const cards = data ? cardsFromShowcase(data, tab) : fallbackCards(tab);
+  const tabs: [string, string][] = data ? data.groups.map((g) => [g.key, g.label]) : FALLBACK_TABS;
   return (
     <section className="wrap block picks" id="prices">
       <div className="cap"><h2>Витрина Poizon</h2>
         <a href={data?.open ? 'https://app.taopost.ru/shop?src=site' : '/poizon'} {...(data?.open ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>Все модели <INext /></a></div>
-      {data && data.groups.length > 1 && (
+      {tabs.length > 1 && (
         <div className="feedOpt"><div className="chips" id="browse">
-          {data.groups.map((g) => <button key={g.key} type="button" aria-pressed={g.key === tab} onClick={() => setTab(g.key)}>{g.label}</button>)}
+          {tabs.map(([k, label]) => <button key={k} type="button" data-browse={k} aria-pressed={k === tab} onClick={() => setTab(k)}>{label}</button>)}
         </div></div>
       )}
       <div className="grid" id="featured">
@@ -212,6 +225,7 @@ export function A7Picks({ data }: { data: Showcase | null }) {
               <div className="tile"><Image src={c.img} alt="" width={500} height={500} sizes="(max-width: 760px) 45vw, 300px" unoptimized={!c.img.startsWith('https://cdn.poizon.com/') && c.img.startsWith('http')} /></div>
               <b>{c.name}</b><span>{c.type}</span>
             </a>
+            <button type="button" className="icon" data-like={c.key} aria-pressed={fav.includes(c.key)} aria-label={`В избранное — ${c.name}`} onClick={() => toggle(c.key)}><IHeart /></button>
           </article>
         ))}
       </div>

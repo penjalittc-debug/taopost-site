@@ -32,6 +32,11 @@ export default function LeadForm() {
       setStatus('idle'); // выбрали ещё одну вещь после отправленной заявки
     };
     window.addEventListener(PICK_EVENT, onPick);
+    // Товар, выбранный в окне заказа на главной, приезжает сюда через переход на /kontakty#zayavka.
+    try {
+      const saved = sessionStorage.getItem('taopost.pick');
+      if (saved) { setItem(saved); sessionStorage.removeItem('taopost.pick'); }
+    } catch { /* приватный режим */ }
     return () => window.removeEventListener(PICK_EVENT, onPick);
   }, []);
 

@@ -33,7 +33,7 @@ export default function BlogPage() {
     <>
       <div className="innerpage">
       <Header />
-      <A7Blog posts={articles.map(({ slug, title, description, category, readTime, image }) => ({ slug, title, description, category, readTime, image }))} />
+      <A7Blog posts={articles.map(({ slug, title, description, keywords, category, readTime, image }) => ({ slug, title, description, keywords, category, readTime, image }))} />
       <div className="a7more">
         <PageCta
           title="Готовы сделать заказ?"

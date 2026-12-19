@@ -28,6 +28,12 @@ export default function OrderDialog() {
   const close = () => ref.current?.close();
   const toManager = (e: React.MouseEvent) => {
     e.preventDefault();
+    // На главной A7 формы заявки нет (макет 19.12.2026): ведём к форме в «Контактах» и переносим выбранный товар.
+    if (!document.getElementById('zayavka')) {
+      try { if (pick) sessionStorage.setItem('taopost.pick', pick.lead); } catch { /* приватный режим */ }
+      window.location.href = '/kontakty#zayavka';
+      return;
+    }
     if (pick) window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: pick.lead }));
     close();
     // После закрытия: окно возвращает фокус на кнопку и сбивает переход по якорю.
@@ -59,7 +65,7 @@ export default function OrderDialog() {
           <a href={`${APP}/services/buyout?src=site`} target="_blank" rel="noopener noreferrer">Оформить заказ</a>
         </p>
         <p className={s.more}>
-          Нужна помощь? <a href="#zayavka" onClick={toManager}>Оставить заявку менеджеру</a>
+          Нужна помощь? <a href="/kontakty#zayavka" onClick={toManager}>Оставить заявку менеджеру</a>
         </p>
       </div>
     </dialog>

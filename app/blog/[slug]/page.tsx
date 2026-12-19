@@ -5,7 +5,8 @@ import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import StoryToc from '@/components/a7/inner/StoryToc';
-import { IBack, IUp } from '@/components/a7/icons';
+import { IBack, INext } from '@/components/a7/icons';
+import { JOURNAL7 } from '@/components/a7/inner/journal7';
 import { articles, getArticleBySlug } from '@/lib/blog';
 import { CITIES } from '@/lib/cities';
 import s from '../blog.module.css';
@@ -114,9 +115,31 @@ export default async function ArticlePage({ params }: Props) {
     toc.push(inner.replace(/<[^>]+>/g, '').trim());
     return `<h2${attrs ?? ''} id="topic-${toc.length - 1}">${inner}</h2>`;
   });
-  const secondH2 = content.indexOf('<h2', content.indexOf('<h2') + 3);
-  const contentTop = secondH2 > 0 ? content.slice(0, secondH2) : content;
-  const contentRest = secondH2 > 0 ? content.slice(secondH2) : '';
+  // Тема, иллюстрация и действие статьи — как в макете A7 (showReader): обложка, если она есть у статьи
+  // в макете, иначе значок; кнопка ведёт к подходящему разделу сайта.
+  const j7 = JOURNAL7[article.slug];
+  const topic7 = j7?.topic ?? article.category;
+  const register = `https://app.taopost.ru/auth?mode=register&src=blog&utm_campaign=${article.slug}&via=site`;
+  const cta: [string, string, boolean] =
+    article.slug === 'chto-nelzya-vezti-iz-kitaya' ? ['/kontakty', 'Уточнить у поддержки', false]
+    : ['chto-takoe-vykup-tovara', 'posrednik-taobao-kak-vybrat', 'poizon-cherez-posrednika-ili-samomu', 'krossovki-s-poizon-kak-zakazat'].includes(article.slug) ? ['/vykup-tovarov', 'Подготовить выкуп', false]
+    : ['kak-zakazat-s-taobao-v-rossiyu', 'kak-zakazat-s-pinduoduo-v-rossiyu', 'kak-zaregistrirovatsya-na-taobao-iz-rossii', 'kak-zakazat-s-poizon-iz-rossii-2026'].includes(article.slug) ? [register, 'Получить адрес склада', true]
+    : j7?.idx === 21 ? [appHref, 'Отследить посылку', true]
+    : j7?.idx === 26 || j7?.idx === 0 ? ['/business', 'Доставка для бизнеса', false]
+    : topic7 === 'Доставка' ? ['/#calculator', 'Рассчитать доставку', false]
+    : j7?.idx === 8 ? ['/kontakty', 'Уточнить у поддержки', false]
+    : topic7 === 'Poizon' ? ['/poizon', 'Подборка Poizon', false]
+    : ['/kak-zakazat-iz-kitaya', 'Как сделать заказ', false];
+  const ctaLink = (place: string) => (
+    <a href={cta[0]} className="btn" {...(cta[2] ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      data-ym-goal="article_inline_app" data-ym-params={`{"slug":"${article.slug}","place":"${place}"}`}>{cta[1]}<INext /></a>
+  );
+  const art = (a: { slug: string; image?: string; title: string }, priority = false) => {
+    const t = JOURNAL7[a.slug];
+    return a.image && t?.cover
+      ? <Image src={a.image} alt={a.title} width={1600} height={900} priority={priority} sizes="(max-width: 900px) 90vw, 520px" />
+      : <span className={`object o-${t?.obj ?? 'book'}`} aria-hidden="true" />;
+  };
 
 
   return (
@@ -128,146 +151,57 @@ export default async function ArticlePage({ params }: Props) {
       <main className="wrap sub public journal" id="screen-article">
         <div className="subnav">
           <Link href="/blog" className="crumb"><IBack /> Все статьи</Link>
-          <div><Link href="/blog" aria-current="page">Блог</Link><a href="https://app.taopost.ru/?src=site" target="_blank" rel="noopener noreferrer">Отследить</a><a href="/kontakty">Контакты</a><a href="/faq">Помощь</a></div>
+          <div><Link href="/blog" aria-current="page">Блог</Link><a href="https://app.taopost.ru/?src=site" target="_blank" rel="noopener noreferrer">Отследить</a><Link href="/kontakty">Контакты</Link><Link href="/faq">Помощь</Link></div>
         </div>
         <div id="reader">
           <div className="jIntro">
             <div>
-              <div className="jMeta"><span>{article.category}</span><span>{article.readTime} чтения</span></div>
+              <div className="jMeta"><span>{topic7}</span><span>{article.readTime} чтения</span></div>
               <h1 tabIndex={-1}>{article.title}</h1>
               <time dateTime={article.isoDate}>{article.date}</time>
             </div>
-            <div className="jStoryPic">
-              {article.image
-                ? <Image src={article.image} alt={article.title} width={1600} height={900} priority sizes="(max-width: 900px) 90vw, 520px" />
-                : <span className="object o-book" aria-hidden="true" />}
-            </div>
+            <div className="jStoryPic">{art(article, true)}</div>
           </div>
           <div className="jReading">
             <aside>
               <details open><summary>В статье</summary><StoryToc items={toc} /></details>
-              <a href={appHref} className="btn" target="_blank" rel="noopener noreferrer" data-ym-goal="article_inline_app" data-ym-params={`{"slug":"${article.slug}","place":"toc"}`}>Получить адрес склада<IUp /></a>
+              {ctaLink('toc')}
             </aside>
             <article id="storyBody">
-              <div dangerouslySetInnerHTML={{ __html: contentTop }} />
-            <aside className={s.inlineCta}>
-              <div className={s.inlineCtaText}>
-                <div className={s.inlineCtaTitle}>Скидка 10 % на доставку из Китая новым клиентам</div>
-                <p className={s.inlineCtaLede}>
-                  Зарегистрируйтесь по кнопке ниже — скидка сама появится в счёте за первые
-                  три отправки, оформленные за 30 дней. Выкупим товар с Taobao, Poizon,
-                  Pinduoduo или 1688 и привезём в ваш город.
-                </p>
-              </div>
-              <div className={s.inlineCtaRow}>
-                <a
-                  href={appHref}
-                  data-ym-goal="article_inline_app"
-                  data-ym-params={`{"slug":"${article.slug}"}`}
-                  className={s.inlineCtaPrimary}
-                >
-                  Получить скидку →
-                </a>
-                <Link
-                  href="/#calculator"
-                  data-ym-goal="article_inline_calc"
-                  data-ym-params={`{"slug":"${article.slug}"}`}
-                  className={s.inlineCtaGhost}
-                >
-                  Рассчитать стоимость
-                </Link>
-              </div>
-            </aside>
-              {contentRest && <div dangerouslySetInnerHTML={{ __html: contentRest }} />}
+              <div dangerouslySetInnerHTML={{ __html: content }} />
+              <div className="jEnd"><Link href="/blog" className="textlink"><IBack /> Все статьи</Link>{ctaLink('end')}</div>
             </article>
           </div>
-        </div>
-      </main>
-      <div className="a7more">
-        {otherArticles.length > 0 && (
-          <section className={s.related}>
-            <div className={s.relatedInner}>
-              <h2 className={s.relatedH2}>Читайте также</h2>
-              <div className={s.relatedGrid}>
+          {otherArticles.length > 0 && (
+            <>
+              <div className="jBar"><h2>Читайте также</h2></div>
+              <div className="jList">
                 {otherArticles.map((a) => (
-                  <Link
-                    key={a.slug}
-                    href={`/blog/${a.slug}`}
-                    className={s.relatedCard}
-                    style={{ ['--cat-color' as string]: a.categoryColor } as React.CSSProperties}
-                  >
-                    <span className={s.relatedBadge}>{a.category}</span>
-                    <div className={s.relatedTitle}>{a.title}</div>
-                    <div className={s.relatedTime}>{a.readTime} чтения</div>
+                  <Link key={a.slug} className="jTile" href={`/blog/${a.slug}`}>
+                    <div className="jCover">{art(a)}</div>
+                    <div className="jMeta"><span>{JOURNAL7[a.slug]?.topic ?? a.category}</span><span>{a.readTime} чтения</span></div>
+                    <h3>{a.title}</h3>
                   </Link>
                 ))}
               </div>
-            </div>
-          </section>
-        )}
-
+            </>
+          )}
+        </div>
+      </main>
+      {/* Ссылки на города — действующее содержание страницы (в макете статьи блока нет). */}
+      <div className="a7more">
         <section className={s.crossCities}>
           <div className={s.crossCitiesInner}>
             <h2 className={s.crossH2}>Доставка в популярные города</h2>
             <p className={s.crossLede}>Сроки и тарифы для вашего города</p>
             <div className={s.crossGrid}>
               {popularCities.map((c) => (
-                <Link
-                  key={c.slug}
-                  href={`/kak-zakazat-iz-kitaya/${c.slug}`}
-                  data-ym-goal="city_card_click"
-                  data-ym-params={`{"slug":"${c.slug}","place":"article_${article.slug}"}`}
-                  className={s.crossCard}
-                >
+                <Link key={c.slug} href={`/kak-zakazat-iz-kitaya/${c.slug}`} data-ym-goal="city_card_click"
+                  data-ym-params={`{"slug":"${c.slug}","place":"article_${article.slug}"}`} className={s.crossCard}>
                   <span>Доставка {c.nameIn}</span>
                   <span className={s.crossArrow}>→</span>
                 </Link>
               ))}
-            </div>
-          </div>
-        </section>
-
-        <section className={s.articleCta}>
-          <div className={s.articleCtaInner}>
-            <h2 className={s.articleCtaH2}>Заказать доставку из Китая</h2>
-            <p className={s.articleCtaLede}>
-              Новым клиентам — скидка 10 % на первые три отправки, оформленные за 30 дней после регистрации
-            </p>
-            <div className={s.articleCtaRow}>
-              <a
-                href={appHref}
-                data-ym-goal="article_cta_app"
-                data-ym-params={`{"slug":"${article.slug}"}`}
-                className={s.articleCtaPrimary}
-              >
-                Оформить заказ →
-              </a>
-              <Link
-                href="/#calculator"
-                data-ym-goal="article_cta_calc"
-                data-ym-params={`{"slug":"${article.slug}"}`}
-                className={s.articleCtaGhost}
-              >
-                Рассчитать стоимость
-              </Link>
-              <Link
-                href="/#marketplaces"
-                data-ym-goal="article_cta_marketplaces"
-                data-ym-params={`{"slug":"${article.slug}"}`}
-                className={s.articleCtaGhost}
-              >
-                Все маркетплейсы
-              </Link>
-              <a
-                href="https://t.me/Taopostchat_official"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-ym-goal="telegram_click"
-                data-ym-params={`{"place":"article_${article.slug}"}`}
-                className={s.articleCtaGhost}
-              >
-                Написать в Telegram
-              </a>
             </div>
           </div>
         </section>

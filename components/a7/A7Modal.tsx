@@ -5,9 +5,9 @@ import { IClose, INext, IUp } from './icons';
 
 // Единое окно макета A7 Ready (dialog#modal → #panel): вход, регистрация, меню, видео склада.
 // Открывается событием a7:modal из любого компонента — как popup() в source/service.js.
-export type A7ModalKind = 'login' | 'register' | 'menu' | 'video' | 'example';
-export const openA7Modal = (kind: A7ModalKind, place?: string) =>
-  window.dispatchEvent(new CustomEvent('a7:modal', { detail: { kind, place } }));
+export type A7ModalKind = 'login' | 'register' | 'menu' | 'video' | 'example' | 'review';
+export const openA7Modal = (kind: A7ModalKind, place?: string, text?: string) =>
+  window.dispatchEvent(new CustomEvent('a7:modal', { detail: { kind, place, text } }));
 
 const APP = 'https://app.taopost.ru/?src=site';
 const REGISTER = 'https://app.taopost.ru/auth?mode=register&src=site';
@@ -21,11 +21,11 @@ const MENU: [string, [string, string][]][] = [
 
 export default function A7Modal() {
   const ref = useRef<HTMLDialogElement>(null);
-  const [state, setState] = useState<{ kind: A7ModalKind; place?: string } | null>(null);
+  const [state, setState] = useState<{ kind: A7ModalKind; place?: string; text?: string } | null>(null);
 
   useEffect(() => {
     const onOpen = (e: Event) => {
-      const d = (e as CustomEvent<{ kind: A7ModalKind; place?: string }>).detail;
+      const d = (e as CustomEvent<{ kind: A7ModalKind; place?: string; text?: string }>).detail;
       setState(d);
       const dlg = ref.current;
       if (dlg && !dlg.open) dlg.showModal();
@@ -91,6 +91,7 @@ export default function A7Modal() {
         )}
         {state?.kind === 'video' && <WarehouseMovie />}
         {state?.kind === 'example' && <Example onGo={close} />}
+        {state?.kind === 'review' && <Review text={state.text ?? ''} onBack={close} />}
       </div>
     </dialog>
   );
@@ -150,5 +151,26 @@ function Example({ onGo }: { onGo: () => void }) {
       <small>Без доставки по Китаю, СДЭК и дополнительных услуг.</small>
       <a className="btn" href="#calculator" onClick={onGo}>Рассчитать свой заказ <INext /></a>
     </div>
+  );
+}
+
+// «Список готов к копированию» — проверенный список покупок со страницы выкупа (form#draft в макете).
+function Review({ text, onBack }: { text: string; onBack: () => void }) {
+  const [status, setStatus] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [fallback, setFallback] = useState(false);
+  return (
+    <>
+      <h3>Список готов к копированию</h3>
+      <pre id="review">{text}</pre>
+      <small>Цену и наличие подтвердит специалист. Скопируйте список, затем оформите заявку в приложении и добавьте фото каждого товара.</small>
+      <button className="btn line" type="button" id="quickCopy5" onClick={async () => {
+        try { await navigator.clipboard.writeText(text); setStatus('Скопировано. Теперь откройте приложение.'); setCopied(true); }
+        catch { setStatus('Выделили список. Выберите «Скопировать».'); setFallback(true); }
+      }}>{copied ? 'Список скопирован ✓' : 'Скопировать список'}</button>
+      <small id="status5" role="status">{status}{fallback && <textarea readOnly aria-label="Список для копирования" value={text} ref={(el) => { el?.focus(); el?.select(); }} />}</small>
+      <button className="btn line" type="button" id="edit" onClick={onBack}>Вернуться к списку</button>
+      <a className="btn" target="_blank" rel="noopener noreferrer" href="https://app.taopost.ru/services/buyout?src=site" data-ym-goal="order_open" data-ym-params='{"place":"vykup_list"}'>Оформить в приложении <IUp /></a>
+    </>
   );
 }
