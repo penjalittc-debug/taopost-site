@@ -4,6 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import StoryToc from '@/components/a7/inner/StoryToc';
+import { IBack, IUp } from '@/components/a7/icons';
 import { articles, getArticleBySlug } from '@/lib/blog';
 import { CITIES } from '@/lib/cities';
 import s from '../blog.module.css';
@@ -106,60 +108,49 @@ export default async function ArticlePage({ params }: Props) {
   // Блок «Закажем за вас» ставим перед вторым подзаголовком: замер 05.12.2026 —
   // читатель статьи смотрит 1,1–1,5 страницы и до блока внизу не доходит
   // (4 193 визита на статьи → 1,6 % переходов в приложение).
-  const secondH2 = article.content.indexOf('<h2', article.content.indexOf('<h2') + 3);
-  const contentTop = secondH2 > 0 ? article.content.slice(0, secondH2) : article.content;
-  const contentRest = secondH2 > 0 ? article.content.slice(secondH2) : '';
+  // Подзаголовки получают якоря topic-N для оглавления A7 («В статье»); текст статьи не меняется.
+  const toc: string[] = [];
+  const content = article.content.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (_m, attrs: string | undefined, inner: string) => {
+    toc.push(inner.replace(/<[^>]+>/g, '').trim());
+    return `<h2${attrs ?? ''} id="topic-${toc.length - 1}">${inner}</h2>`;
+  });
+  const secondH2 = content.indexOf('<h2', content.indexOf('<h2') + 3);
+  const contentTop = secondH2 > 0 ? content.slice(0, secondH2) : content;
+  const contentRest = secondH2 > 0 ? content.slice(secondH2) : '';
 
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <div className="innerpage">
       <Header />
-      <main>
-        <section className={s.articleHero}>
-          <div className={s.articleHeroInner}>
-            <nav className={s.crumbs}>
-              <Link href="/">Главная</Link>
-              <span>›</span>
-              <Link href="/blog">Блог</Link>
-              <span>›</span>
-              <span>{article.category}</span>
-            </nav>
-
-
-            <h1 className={s.articleH1}>{article.title}</h1>
-
-            <div className={s.articleMeta}>
-              <span>{article.date}</span>
-              <span>{article.readTime} чтения</span>
+      <main className="wrap sub public journal" id="screen-article">
+        <div className="subnav">
+          <a href="/blog" className="crumb"><IBack /> Все статьи</a>
+          <div><a href="/blog" aria-current="page">Блог</a><a href="https://app.taopost.ru/?src=site" target="_blank" rel="noopener noreferrer">Отследить</a><a href="/kontakty">Контакты</a><a href="/faq">Помощь</a></div>
+        </div>
+        <div id="reader">
+          <div className="jIntro">
+            <div>
+              <nav aria-label="breadcrumb" className="crumbs7"><Link href="/">Главная</Link><span aria-hidden="true">›</span><Link href="/blog">Блог</Link><span aria-hidden="true">›</span><span>{article.category}</span></nav>
+              <div className="jMeta"><span>{article.category}</span><span>{article.readTime} чтения</span></div>
+              <h1 tabIndex={-1}>{article.title}</h1>
+              <time dateTime={article.isoDate}>{article.date}</time>
+            </div>
+            <div className="jStoryPic">
+              {article.image
+                ? <Image src={article.image} alt={article.title} width={1600} height={900} priority sizes="(max-width: 900px) 90vw, 520px" />
+                : <span className="object o-book" aria-hidden="true" />}
             </div>
           </div>
-        </section>
-
-        {article.image && (
-          <section className={s.coverSection}>
-            <div className={s.coverInner}>
-              <Image
-                src={article.image}
-                alt={article.title}
-                width={1600}
-                height={900}
-                priority
-                sizes="(max-width: 900px) 100vw, 900px"
-                className={s.coverImage}
-              />
-            </div>
-          </section>
-        )}
-
-        <section className={s.content}>
-          <div className={s.contentInner}>
-            <div
-              className={s.articleContent}
-              dangerouslySetInnerHTML={{ __html: contentTop }}
-            />
-
+          <div className="jReading">
+            <aside>
+              <details open><summary>В статье</summary><StoryToc items={toc} /></details>
+              <a href={appHref} className="btn" target="_blank" rel="noopener noreferrer" data-ym-goal="article_inline_app" data-ym-params={`{"slug":"${article.slug}","place":"toc"}`}>Получить адрес склада<IUp /></a>
+            </aside>
+            <article id="storyBody">
+              <div dangerouslySetInnerHTML={{ __html: contentTop }} />
             <aside className={s.inlineCta}>
               <div className={s.inlineCtaText}>
                 <div className={s.inlineCtaTitle}>Скидка 10 % на доставку из Китая новым клиентам</div>
@@ -188,20 +179,12 @@ export default async function ArticlePage({ params }: Props) {
                 </Link>
               </div>
             </aside>
-
-            {contentRest && (
-              <div
-                className={s.articleContent}
-                dangerouslySetInnerHTML={{ __html: contentRest }}
-              />
-            )}
-
-            <div className={s.divider} />
-
-            <Link href="/blog" className={s.backLink}>← Все статьи</Link>
+              {contentRest && <div dangerouslySetInnerHTML={{ __html: contentRest }} />}
+            </article>
           </div>
-        </section>
-
+        </div>
+      </main>
+      <div className="a7more">
         {otherArticles.length > 0 && (
           <section className={s.related}>
             <div className={s.relatedInner}>
@@ -289,8 +272,9 @@ export default async function ArticlePage({ params }: Props) {
             </div>
           </div>
         </section>
-      </main>
+      </div>
       <Footer />
+      </div>
     </>
   );
 }

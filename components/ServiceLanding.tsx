@@ -2,6 +2,7 @@ import OptBand from '@/components/OptBand';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
+import { A7Buy } from '@/components/a7/inner/StaticScreens';
 import LeadForm from '@/components/LeadForm';
 import Steps from '@/components/Steps';
 import PageCta from '@/components/PageCta';
@@ -9,7 +10,6 @@ import FadeIn from '@/components/FadeIn';
 import type { ServiceLanding as Service } from '@/lib/services';
 import s from './ServiceLanding.module.css';
 
-const SERVICE_IMAGE: Record<string, string> = { 'vykup-tovarov': 'jordan', aviadostavka: 'tobi-hello', 'sbornye-gruzy': 'tobi-success' };
 
 /**
  * Шаблон страницы услуги (карго, авиа, выкуп, сборный груз).
@@ -22,18 +22,20 @@ const SERVICE_IMAGE: Record<string, string> = { 'vykup-tovarov': 'jordan', aviad
 export default function ServiceLanding({ service }: { service: Service }) {
   return (
     <>
+      <div className="innerpage">
       <Header />
-      <main>
+      {service.slug === 'vykup-tovarov' ? <A7Buy /> : (
         <PageHero
           currentCrumb={service.name}
           title={<>{service.h1}: {service.hAccent}</>}
           lede={service.lede}
-          image={SERVICE_IMAGE[service.slug]}
           actions={[
             { label: 'Оставить заявку', href: '#zayavka' },
             { label: 'Рассчитать стоимость', href: '/#calculator', ghost: true },
           ]}
         />
+      )}
+      <div className="a7more">
 
         <FadeIn delay={50}>
           <section className={s.intro}>
@@ -111,8 +113,9 @@ export default function ServiceLanding({ service }: { service: Service }) {
             ]}
           />
         </FadeIn>
-      </main>
+      </div>
       <Footer />
+      </div>
     </>
   );
 }

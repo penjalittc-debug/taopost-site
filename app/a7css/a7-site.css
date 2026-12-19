@@ -42,3 +42,32 @@
 .a7 .a7lead .lf__consent a { color: var(--g); }
 .a7 .a7lead .lf__consent input { accent-color: var(--g); width: 18px; height: 18px; display: inline-block; }
 .a7 .a7lead .lf__hp { display: none; }
+
+/* Документы (LegalLayout): колонка текста статьи A7. */
+.a7 .legal7 { max-width: 860px; }
+.a7 .legal7 h1 { margin-top: 6px; }
+.a7 .legal7 #storyBody { margin-top: 34px; }
+.a7 .legal7 .legalPart + .legalPart { border-top: 1px solid var(--rule); }
+
+/* Токены для действующих блоков страниц, переведённых в гамму A7 (модули *.module.css). */
+.a7 {
+  --a7-ink: var(--ink); --a7-muted: var(--muted); --a7-deep: var(--g); --a7-accent: var(--m);
+  --a7-cream: var(--paper); --a7-mint: #e8f4ec; --a7-rule: var(--rule); --a7-edge: var(--rule);
+  --a7-lift: var(--edge); --a7-lift-hover: var(--soft); --a7-focus: #c84933;
+}
+/* Действующий контент под экраном макета: та же ширина колонки, что у .wrap. */
+.a7 .a7more { width: min(90%, 1360px); margin: 0 auto; }
+.a7 .a7more > section { padding-left: 0; padding-right: 0; background: transparent; border-top: 1px solid var(--rule); }
+
+/* Шапка страниц без своего экрана в макете (PageHero): крошки рядом со строкой «назад». */
+.a7 .pageHero7 { padding-bottom: 28px; }
+.a7 .crumbs7 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+.a7 .crumbs7 a { color: var(--g); }
+.a7 .pageHero7 .facts { margin-top: 26px; }
+.a7 .pageHero7 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.a7 .endActions7 { flex-wrap: wrap; justify-content: flex-end; }
+
+/* Статья: обложка сайта в месте иллюстрации макета (jStoryPic), крошки над метой. */
+.a7 .jStoryPic img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.a7 #reader .crumbs7 { margin-bottom: 14px; }
+.a7 #storyBody aside { margin: 1.6em 0; }

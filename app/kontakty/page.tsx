@@ -1,8 +1,8 @@
+import { A7Contacts } from '@/components/a7/inner/StaticScreens';
 import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import LeadForm from '@/components/LeadForm';
-import PageHero from '@/components/PageHero';
 import { Phone, Mail, Send, MessageCircle, MapPin, Clock, Building2 } from 'lucide-react';
 import s from './kontakty.module.css';
 
@@ -95,14 +95,10 @@ export default function KontaktyPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+      <div className="innerpage">
       <Header />
-      <main>
-        <PageHero
-          currentCrumb="Контакты"
-          title="Контакты TaoPost"
-          lede="Отвечаем в среднем за 5 минут, ежедневно с 9:00 до 22:00 по Москве"
-          image="tobi-hello"
-        />
+      <A7Contacts />
+      <div className="a7more">
 
         <section className={s.channels}>
           <div className={s.channelsInner}>
@@ -199,8 +195,9 @@ export default function KontaktyPage() {
         </section>
 
         <LeadForm />
-      </main>
+      </div>
       <Footer />
+      </div>
     </>
   );
 }

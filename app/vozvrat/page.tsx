@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import LegalLayout, { LegalSection as Section } from '@/components/LegalLayout';
+import { A7Returns } from '@/components/a7/inner/InteractiveScreens';
 
 export const metadata = {
   title: 'Политика возврата — TaoPost',
@@ -21,7 +22,7 @@ export const metadata = {
 // src/app/returns/page.tsx): править обе.
 export default function VozvratPage() {
   return (
-    <LegalLayout title="Политика возврата" date="Действует с 6 декабря 2026 года" wide>
+    <LegalLayout title="Политика возврата" date="Действует с 6 декабря 2026 года" wide top={<A7Returns />}>
       <Section title="Общие положения">
         <p>
           Здесь собраны правила отмены заказов, возврата товаров и денег. Выкуп и доставку под брендом TaoPost

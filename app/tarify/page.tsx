@@ -3,8 +3,9 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Tariffs from '@/components/Tariffs';
 import CargoChecklist from '@/components/CargoChecklist';
-import ParcelCalculator from '@/components/ParcelCalculator';
-import PageHero from '@/components/PageHero';
+import A7Calculator from '@/components/a7/home/A7Calculator';
+import { HomeFlowProvider } from '@/components/a7/home/HomeFlow';
+import A7Delivery from '@/components/a7/inner/A7Delivery';
 import PageCta from '@/components/PageCta';
 import s from './tarify.module.css';
 
@@ -97,23 +98,13 @@ export default function TarifyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
+      <div className="innerpage">
       <Header />
-      <main>
-        <PageHero
-          currentCrumb="Тарифы"
-          title={<>Доставка из&nbsp;Китая от&nbsp;390&nbsp;₽ за&nbsp;кг</>}
-          lede={<>Чем тяжелее посылка, тем дешевле килограмм. Упаковка уже в&nbsp;цене. Везёте партию на&nbsp;продажу? <a href="/business">Условия для бизнеса</a></>}
-          facts={[
-            { value: '450 ₽', label: 'до 35 кг' },
-            { value: '420 ₽', label: 'от 35 кг' },
-            { value: '390 ₽', label: 'от 60 кг' },
-          ]}
-          actions={[{ label: 'Рассчитать стоимость', href: '#calculator' }]}
-        />
-
+      <A7Delivery />
+      <div className="a7more">
         <Tariffs />
         <CargoChecklist />
-        <ParcelCalculator />
+        <HomeFlowProvider><A7Calculator title="Сколько это выйдет до вашего города" /></HomeFlowProvider>
 
         <section className={s.faqSection}>
           <div className={s.faqInner}>
@@ -147,8 +138,9 @@ export default function TarifyPage() {
             },
           ]}
         />
-      </main>
+      </div>
       <Footer />
+      </div>
     </>
   );
 }

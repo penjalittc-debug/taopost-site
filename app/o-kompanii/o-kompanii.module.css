@@ -1,3 +1,4 @@
+/* A7 (19.12.2026): цвета, веса и радиусы переведены на токены A7 из app/globals.css. */
 .timeline {
   padding: 70px 24px;
   background: #fff;
@@ -8,12 +9,12 @@
 }
 .timelineH2 {
   font-size: clamp(30px, 4.2vw, 50px);
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   text-align: center;
   margin-bottom: 40px;
   line-height: 1.08;
-  letter-spacing: -.025em;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
 .timelineList {
@@ -27,7 +28,7 @@
   top: 12px;
   bottom: 12px;
   width: 2px;
-  background: linear-gradient(180deg, #005C43, #FF5A47);
+  background: linear-gradient(180deg, var(--a7-deep), #FF5A47);
 }
 .timelineItem {
   position: relative;
@@ -40,25 +41,25 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #005C43;
+  background: var(--a7-deep);
   border: 3px solid #fff;
-  box-shadow: 0 0 0 2px #005C43;
+  box-shadow: 0 0 0 2px var(--a7-deep);
 }
 .timelineYear {
   font-size: 13px;
-  font-weight: 700;
-  color: #005C43;
+  font-weight: 600;
+  color: var(--a7-deep);
   margin-bottom: 4px;
 }
 .timelineTitle {
   font-size: 18px;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   margin-bottom: 6px;
 }
 .timelineText {
   font-size: 15px;
-  color: #4B5563;
+  color: var(--a7-muted);
   line-height: 1.7;
   margin: 0;
 }

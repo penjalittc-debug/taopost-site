@@ -1,10 +1,10 @@
+import { A7About } from '@/components/a7/inner/StaticScreens';
 import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import About from '@/components/About';
 import Reviews from '@/components/Reviews';
 import WarehouseGallery from '@/components/WarehouseGallery';
-import PageHero from '@/components/PageHero';
 import PageCta from '@/components/PageCta';
 import s from './o-kompanii.module.css';
 
@@ -83,19 +83,10 @@ export default function OKompaniiPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageLd) }} />
+      <div className="innerpage">
       <Header />
-      <main>
-        <PageHero
-          currentCrumb="О компании"
-          title="Покупаем в Китае и&nbsp;привозим в&nbsp;Россию"
-          lede="У TaoPost китайская бизнес-лицензия, склад в Гуанчжоу и команда, которая говорит на русском и китайском"
-          image="tobi-hello"
-          facts={[
-            { value: 'с 2019 года', label: 'работаем' },
-            { value: '200 000+', label: 'посылок' },
-            { value: '85+', label: 'городов' },
-          ]}
-        />
+      <A7About />
+      <div className="a7more">
 
         <About />
 
@@ -131,8 +122,9 @@ export default function OKompaniiPage() {
             },
           ]}
         />
-      </main>
+      </div>
       <Footer />
+      </div>
     </>
   );
 }

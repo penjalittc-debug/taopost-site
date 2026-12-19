@@ -32,7 +32,7 @@ async function lookup<T>(path: string, controller: AbortController): Promise<T> 
   } finally { clearTimeout(timer); }
 }
 
-export default function A7Calculator() {
+export default function A7Calculator({ title = 'Стоимость доставки и выкупа' }: { title?: string }) {
   const { flow, setFlow } = useFlow();
   const hideSelf = useOtherFlow('self'), hideHelp = useOtherFlow('help');
   const buyout = flow === 'help';
@@ -205,7 +205,7 @@ export default function A7Calculator() {
 
   return (
     <section className="wrap block" id="calculator">
-      <div className="cap"><h2>Стоимость доставки и выкупа</h2><a href="/tarify">Все тарифы <INext /></a></div>
+      <div className="cap"><h2>{title}</h2><a href="/tarify">Все тарифы <INext /></a></div>
       <div className="calc halves">
         <div id="quoteFields">
           <div className="switch" role="group" aria-label="Как покупаете">

@@ -166,6 +166,7 @@ export default function KargoPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <div className="innerpage">
       <Header />
       <main>
         {/* ── Первый экран: оффер слева, калькулятор справа ─────────── */}
@@ -414,6 +415,7 @@ export default function KargoPage() {
         </FadeIn>
       </main>
       <Footer />
+      </div>
     </>
   );
 }

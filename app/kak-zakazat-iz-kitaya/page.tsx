@@ -1,9 +1,9 @@
+import { A7Guide } from '@/components/a7/inner/InteractiveScreens';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import PageHero from '@/components/PageHero';
 import HowItWorks from '@/components/HowItWorks';
 import PageCta from '@/components/PageCta';
 import { CITIES } from '@/lib/cities';
@@ -172,15 +172,10 @@ export default function GuidePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <div className="innerpage">
       <Header />
-      <main>
-        <PageHero
-          currentCrumb="Как заказать из Китая"
-          title={<>Как заказать товары из&nbsp;Китая</>}
-          lede="Пошаговые инструкции по каждой площадке. Подойдут, даже если заказываете впервые"
-          image="tobi-explain"
-          actions={[{ label: 'Начать первый заказ', href: 'https://t.me/Taopostchat_official', external: true }]}
-        />
+      <A7Guide />
+      <div className="a7more">
 
         <HowItWorks />
 
@@ -254,8 +249,9 @@ export default function GuidePage() {
             },
           ]}
         />
-      </main>
+      </div>
       <Footer />
+      </div>
     </>
   );
 }

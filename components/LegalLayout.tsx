@@ -1,56 +1,63 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import s from './LegalLayout.module.css';
+import Header from './Header';
+import Footer from './Footer';
+import { IBack } from './a7/icons';
 
 type Props = {
   pill?: string;
   title: string;
   date?: string;
-  wide?: boolean; // максимальная ширина контейнера 820px (oferta)
+  wide?: boolean;
+  /** Экран A7 над документом (например, «Возврат и претензии» на /vozvrat). Тогда заголовок документа — подпись, H1 даёт экран. */
+  top?: React.ReactNode;
   children: React.ReactNode;
 };
 
-// Единый макет для юридических страниц: /privacy, /terms, /oferta.
-// Раньше каждая страница копировала header, main-обёртку, title-блок и CTA.
-export default function LegalLayout({ pill = 'Документ', title, date, wide, children }: Props) {
-  return (
-    <>
-      <header className={s.header}>
-        <div className={s.headerInner}>
-          <Link href="/" className={s.logoLink}>
-            <Image src="/logo.png" alt="TaoPost" width={36} height={36} className={s.logo} priority />
-            <span className={s.brand}>
-              Tao<span className={s.brandAccent}>Post</span>
-            </span>
-          </Link>
-          <Link href="/" className={s.homeBtn}>← На главную</Link>
+// Юридические страницы (/privacy, /terms, /oferta, /oferta-vykup, /prilozhenie) в оформлении A7 Ready:
+// шапка и подвал макета, текст — в колонке статьи (#storyBody). Условия договоров и согласий не менялись.
+export default function LegalLayout({ pill = 'Документ', title, date, top, children }: Props) {
+  if (top) {
+    return (
+      <div className="innerpage">
+        <Header />
+        {top}
+        <div className="wrap legal7 a7more" id="politika">
+          <div className="pubKicker">{title}{date ? ` · ${date}` : ''}</div>
+          <article id="storyBody">{children}</article>
         </div>
-      </header>
-
-      <main className={s.main}>
-        <div className={`${s.wrap} ${wide ? s.wrapWide : ''}`}>
-          <div className={s.titleBlock}>
-            <div className={s.pill}>{pill}</div>
-            <h1 className={s.h1}>{title}</h1>
-            {date && <p className={s.date}>{date}</p>}
+        <Footer />
+      </div>
+    );
+  }
+  return (
+    <div className="innerpage">
+      <Header />
+      <main className="wrap sub public journal" id="screen-document">
+        <div className="subnav">
+          <a href="/" className="crumb"><IBack /> На главную</a>
+          <div>
+            <a href="/oferta">Оферта</a>
+            <a href="/oferta-vykup">Оферта на выкуп</a>
+            <a href="/privacy">Конфиденциальность</a>
+            <a href="/vozvrat">Возврат</a>
           </div>
-
-          <div className={s.card}>{children}</div>
-
-          <div className={s.bottomWrap}>
-            <Link href="/" className={s.bottomCta}>← Вернуться на главную</Link>
-          </div>
+        </div>
+        <div className="legal7">
+          <div className="pubKicker">{pill}</div>
+          <h1 tabIndex={-1}>{title}</h1>
+          {date && <p className="lead">{date}</p>}
+          <article id="storyBody">{children}</article>
         </div>
       </main>
-    </>
+      <Footer />
+    </div>
   );
 }
 
 export function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className={s.section}>
+    <section className="legalPart">
       <h2>{title}</h2>
-      <div className={s.sectionBody}>{children}</div>
-    </div>
+      <div>{children}</div>
+    </section>
   );
 }

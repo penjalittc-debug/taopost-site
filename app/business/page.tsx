@@ -1,8 +1,8 @@
+import { A7Wholesale } from '@/components/a7/inner/StaticScreens';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import PageHero from '@/components/PageHero';
 import B2BForm from '@/components/B2BForm';
 import CargoCalc from '@/components/CargoCalc';
 import TariffTabs from '@/components/TariffTabs';
@@ -89,22 +89,10 @@ export default function BusinessPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      <div className="innerpage">
       <Header />
-      <main className={s.wrap}>
-        <PageHero
-          currentCrumb="Для бизнеса"
-          title={<>Товары из&nbsp;Китая оптом, под&nbsp;ключ</>}
-          lede={<>Найдём фабрику на 1688, договоримся о&nbsp;цене, выкупим, проверим партию на&nbsp;складе и&nbsp;привезём. Работаем с&nbsp;ИП, ООО и&nbsp;самозанятыми</>}
-          facts={[
-            { value: '3–8 %', label: 'комиссия' },
-            { value: 'от 1,6 $', label: 'карго за кг' },
-            { value: 'от 50 кг', label: 'груз' },
-          ]}
-          actions={[
-            { label: 'Оставить заявку', href: '#opt-form' },
-            { label: 'Рассчитать карго', href: '#cargo', ghost: true },
-          ]}
-        />
+      <A7Wholesale />
+      <div className="a7more">
 
         {/* Опт и карго собраны здесь (владелец 16.12.2026): с главной и из меню убраны. */}
         <section id="cargo" className={`${s.section} ${s.anchor}`}>
@@ -174,8 +162,9 @@ export default function BusinessPage() {
             <B2BForm variant="opt" />
           </div>
         </section>
-      </main>
+      </div>
       <Footer />
+      </div>
     </>
   );
 }

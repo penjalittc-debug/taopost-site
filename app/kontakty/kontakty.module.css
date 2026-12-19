@@ -1,3 +1,4 @@
+/* A7 (19.12.2026): цвета, веса и радиусы переведены на токены A7 из app/globals.css. */
 /* Цвет иконок канала передаётся через --ch-color/--ch-bg. */
 
 .channels {
@@ -16,22 +17,22 @@
 .channelCard {
   display: block;
   padding: 28px;
-  background: #EAF5F0;
+  background: var(--a7-cream);
   border-radius: 20px;
-  border: 1px solid #F3F4F6;
+  border: 1px solid var(--a7-rule);
   text-decoration: none;
   color: inherit;
   transition: border-color .15s, transform .15s;
 }
 .channelCard:hover {
-  border-color: #005C43;
+  border-color: var(--a7-deep);
   transform: translateY(-2px);
 }
 .channelIcon {
   width: 48px;
   height: 48px;
-  background: #e8f7f3;
-  color: #005C43;
+  background: var(--a7-mint);
+  color: var(--a7-deep);
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -40,25 +41,25 @@
 }
 .channelTitle {
   font-size: 13px;
-  color: #4B5563;
+  color: var(--a7-muted);
   font-weight: 600;
   margin-bottom: 4px;
 }
 .channelValue {
   font-size: 17px;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   margin-bottom: 8px;
 }
 .channelNote {
   font-size: 13px;
-  color: #4B5563;
+  color: var(--a7-muted);
   line-height: 1.5;
 }
 
 .info {
   padding: 60px 24px;
-  background: #EAF5F0;
+  background: var(--a7-cream);
 }
 .infoGrid {
   max-width: 1100px;
@@ -71,7 +72,7 @@
   background: #fff;
   border-radius: 20px;
   padding: 32px;
-  border: 1px solid #F3F4F6;
+  border: 1px solid var(--a7-rule);
 }
 .infoIcon {
   width: 48px;
@@ -86,26 +87,26 @@
 }
 .infoTitle {
   font-size: 18px;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   margin-bottom: 12px;
 }
 .infoBody {
   font-size: 15px;
-  color: #374151;
+  color: var(--a7-muted);
   line-height: 1.7;
 }
 .infoBody a {
-  color: #005C43;
-  font-weight: 700;
+  color: var(--a7-deep);
+  font-weight: 600;
   text-decoration: none;
 }
 .infoSubtle {
-  color: #4B5563;
+  color: var(--a7-muted);
   font-size: 14px;
 }
 .infoTiny {
-  color: #4B5563;
+  color: var(--a7-muted);
   font-size: 13px;
 }
 .infoDivider {
@@ -119,14 +120,14 @@
 }
 .infoMono {
   font-family: monospace;
-  color: #111827;
-  font-weight: 700;
+  color: var(--a7-ink);
+  font-weight: 600;
 }
 .infoLinkRow {
   display: inline-block;
   margin-top: 12px;
   font-size: 13px;
-  font-weight: 700;
-  color: #005C43;
+  font-weight: 600;
+  color: var(--a7-deep);
   text-decoration: none;
 }

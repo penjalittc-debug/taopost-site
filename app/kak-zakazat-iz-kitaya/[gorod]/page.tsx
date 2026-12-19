@@ -188,6 +188,7 @@ export default async function CityGuidePage({ params }: { params: Promise<Params
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
+      <div className="innerpage">
       <Header />
       <main>
 
@@ -387,6 +388,7 @@ export default async function CityGuidePage({ params }: { params: Promise<Params
 
       </main>
       <Footer />
+      </div>
     </>
   );
 }

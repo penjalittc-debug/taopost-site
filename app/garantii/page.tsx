@@ -1,7 +1,7 @@
+import { A7Protection } from '@/components/a7/inner/StaticScreens';
 import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import PageHero from '@/components/PageHero';
 import PageCta from '@/components/PageCta';
 import { ShieldCheck, Camera, Package, RefreshCcw, FileCheck2, AlertCircle, Wallet, Clock } from 'lucide-react';
 import s from './garantii.module.css';
@@ -108,14 +108,10 @@ export default function GarantiiPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <div className="innerpage">
       <Header />
-      <main>
-        <PageHero
-          currentCrumb="Гарантии"
-          title="Гарантии TaoPost"
-          lede="За что отвечаем, в какие сроки и как получить компенсацию"
-          image="tobi-success"
-        />
+      <A7Protection />
+      <div className="a7more" id="garantii-usloviya">
 
         <section className={s.grid}>
           <div className={s.gridInner}>
@@ -183,8 +179,9 @@ export default function GarantiiPage() {
             },
           ]}
         />
-      </main>
+      </div>
       <Footer />
+      </div>
     </>
   );
 }

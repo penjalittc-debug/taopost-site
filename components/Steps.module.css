@@ -1,14 +1,15 @@
-.root { background: #fff; scroll-margin-top: 60px; }
-.panel { padding: 80px 24px; border-radius: 44px; background: #005C43; color: #fff; }
+/* A7 (19.12.2026): цвета, веса и радиусы переведены на токены A7 из app/globals.css. */
+.root { background: transparent; scroll-margin-top: 60px; }
+.panel { padding: 80px 24px; border-radius: 24px; background: var(--a7-deep); color: #fff; }
 .inner { max-width: 1180px; margin: 0 auto; }
-.inner h2 { margin: 0; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.06; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+.inner h2 { margin: 0; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.06; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
 .lede { margin: 14px 0 0; max-width: 620px; font-size: 18px; line-height: 1.5; color: #E2F0EB; }
 .inner ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 36px 0 0; padding: 0; }
 .inner ol.four { grid-template-columns: repeat(4, 1fr); }
-.inner li { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 250px; padding: 26px; border-radius: 28px; background: #fff; color: #0A0F1C; scroll-margin-top: 90px; }
-.inner li b { font-size: 88px; line-height: .8; font-weight: 700; letter-spacing: -.04em; color: #FF5A47; }
-.inner h3 { margin: 0; font-size: 22px; line-height: 1.18; font-weight: 700; letter-spacing: -.015em; }
-.inner li p { margin: 8px 0 0; font-size: 16px; line-height: 1.45; color: #374151; }
+.inner li { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 250px; padding: 26px; border-radius: 20px; background: #fff; color: var(--a7-ink); scroll-margin-top: 90px; }
+.inner li b { font-size: 88px; line-height: .8; font-weight: 600; letter-spacing: -.04em; color: #FF5A47; }
+.inner h3 { margin: 0; font-size: 22px; line-height: 1.18; font-weight: 600; letter-spacing: -.015em; }
+.inner li p { margin: 8px 0 0; font-size: 16px; line-height: 1.45; color: var(--a7-muted); }
 .inner ol.five { grid-template-columns: repeat(5, 1fr); }
 .inner ol.five li { padding: 22px; }
 @media (max-width: 1100px) { .inner ol.five { grid-template-columns: repeat(3, 1fr); } }

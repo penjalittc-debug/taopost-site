@@ -1,6 +1,7 @@
+/* A7 (19.12.2026): цвета, веса и радиусы переведены на токены A7 из app/globals.css. */
 .faqSection {
   padding: 70px 24px;
-  background: #EAF5F0;
+  background: var(--a7-cream);
 }
 .faqInner {
   max-width: 820px;
@@ -8,12 +9,12 @@
 }
 .faqH2 {
   font-size: clamp(30px, 4.2vw, 50px);
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   text-align: center;
   margin-bottom: 32px;
   line-height: 1.08;
-  letter-spacing: -.025em;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
 .faqItem {
@@ -21,18 +22,18 @@
   border-radius: 14px;
   padding: 20px 24px;
   margin-bottom: 12px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--a7-rule);
 }
 .faqSummary {
   font-size: 16px;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   list-style: none;
   cursor: pointer;
 }
 .faqAnswer {
   font-size: 15px;
-  color: #4B5563;
+  color: var(--a7-muted);
   line-height: 1.7;
   margin-top: 12px;
   margin-bottom: 0;

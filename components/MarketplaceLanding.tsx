@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Header from './Header';
 import Footer from './Footer';
-import PageHero from './PageHero';
+import { MARKET_SCREENS } from './a7/inner/MarketScreens';
 import PageCta from './PageCta';
 import Steps from './Steps';
 import { Marketplace, MARKETPLACES } from '@/lib/marketplaces';
@@ -10,7 +10,6 @@ import { CITIES } from '@/lib/cities';
 import { articles } from '@/lib/blog';
 import s from './MarketplaceLanding.module.css';
 
-const HERO_IMAGE: Record<string, string> = { poizon: 'jordan', taobao: 'hoodie', tmall: 'bag', '1688': 'watch', pinduoduo: 'tobi-explain' };
 
 type Props = {
   mp: Marketplace;
@@ -100,24 +99,11 @@ export default function MarketplaceLanding({ mp, calculator }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToLd) }} />
+      <div className="innerpage">
       <Header />
-      <main>
-        <PageHero
-          currentCrumb={mp.name}
-          title={mp.h1}
-          lede={mp.hSubtitle}
-          image={HERO_IMAGE[mp.slug]}
-          facts={[
-            mp.slug === '1688' ? { value: 'от 1,6 $', label: 'за кг, груз от 50 кг' } : { value: 'от 390 ₽', label: 'за кг' },
-            { value: '20–25 дней', label: 'авто' },
-            { value: mp.slug === '1688' ? 'от 3 %' : '10 %', label: mp.slug === '1688' ? 'комиссия опт' : 'комиссия, мин. 500 ₽' },
-          ]}
-          actions={[
-            { label: `Заказать с ${mp.name}`, href: 'https://t.me/Taopostchat_official', external: true, ymGoal: 'telegram_click', ymParams: `{"place":"marketplace_${mp.slug}_hero"}` },
-            { label: 'Рассчитать стоимость', href: '/#calculator', ghost: true },
-          ]}
-        />
-
+      {/* Экран A7 Ready для площадки, ниже — действующее содержание страницы в гамме A7. */}
+      {MARKET_SCREENS[mp.slug]}
+      <div className="a7more">
         <section className={s.section}>
           <div className={s.narrow}>
             <h2 className={s.h2}>Что такое {mp.name} ({mp.chineseName})</h2>
@@ -281,8 +267,9 @@ export default function MarketplaceLanding({ mp, calculator }: Props) {
             { label: 'Позвонить', href: 'tel:+79776967778', variant: 'ghost', ymGoal: 'phone_click', ymParams: `{"place":"marketplace_${mp.slug}_final"}` },
           ]}
         />
-      </main>
+      </div>
       <Footer />
+      </div>
     </div>
   );
 }

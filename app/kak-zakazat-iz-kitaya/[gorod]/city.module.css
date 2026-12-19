@@ -1,3 +1,4 @@
+/* A7 (19.12.2026): цвета, веса и радиусы переведены на токены A7 из app/globals.css. */
 /* Цвета маркетплейсов пробрасываем через --mp-color / --mp-bg. */
 
 /* ==== Hero ==== */
@@ -9,7 +10,7 @@
 .heroInner { max-width: 880px; margin: 0 auto; }
 .crumbs {
   font-size: 13px;
-  color: #5B6472;
+  color: var(--a7-muted);
   margin-bottom: 20px;
   display: flex;
   gap: 8px;
@@ -17,33 +18,33 @@
   align-items: center;
   flex-wrap: wrap;
 }
-.crumbs a { color: #5B6472; text-decoration: none; }
-.crumbCurrent { color: #374151; }
+.crumbs a { color: var(--a7-muted); text-decoration: none; }
+.crumbCurrent { color: var(--a7-muted); }
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #e8f7f3;
-  color: #005C43;
+  background: var(--a7-mint);
+  color: var(--a7-deep);
   border-radius: 50px;
   padding: 6px 16px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 24px;
   border: 1px solid #c6ede4;
 }
 .h1 {
   font-size: clamp(30px, 5vw, 52px);
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   line-height: 1.15;
   margin-bottom: 20px;
   letter-spacing: -1px;
 }
-.h1Accent { color: #005C43; }
+.h1Accent { color: var(--a7-deep); }
 .lede {
   font-size: 18px;
-  color: #4B5563;
+  color: var(--a7-muted);
   line-height: 1.7;
   max-width: 620px;
   margin: 0 auto 32px;
@@ -60,24 +61,24 @@
   background: #fff;
   border-radius: 14px;
   padding: 18px 12px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--a7-rule);
 }
 .statValue {
   font-size: 22px;
-  font-weight: 700;
-  color: #005C43;
+  font-weight: 600;
+  color: var(--a7-deep);
   margin-bottom: 4px;
 }
-.statLabel { font-size: 12px; color: #4B5563; font-weight: 600; }
+.statLabel { font-size: 12px; color: var(--a7-muted); font-weight: 600; }
 
 .heroCta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 16px 36px;
-  background: linear-gradient(135deg, #005C43, #004232);
+  background: linear-gradient(135deg, var(--a7-deep), var(--a7-deep));
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 16px;
   border-radius: 50px;
   text-decoration: none;
@@ -90,25 +91,25 @@
 .regionBadge {
   display: inline-block;
   background: #f3f4f6;
-  color: #374151;
+  color: var(--a7-muted);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 4px 12px;
   border-radius: 50px;
   margin-bottom: 16px;
 }
 .localH2 {
   font-size: clamp(30px, 4.2vw, 50px);
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   margin-bottom: 20px;
   line-height: 1.08;
-  letter-spacing: -.025em;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
 .localText {
   font-size: 17px;
-  color: #374151;
+  color: var(--a7-muted);
   line-height: 1.8;
   margin-bottom: 0;
 }
@@ -118,17 +119,17 @@
 .stepsInner { max-width: 1000px; margin: 0 auto; }
 .h2Big {
   font-size: clamp(30px, 4.2vw, 50px);
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   text-align: center;
   margin-bottom: 12px;
   line-height: 1.08;
-  letter-spacing: -.025em;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
 .sectionLede {
   text-align: center;
-  color: #4B5563;
+  color: var(--a7-muted);
   font-size: 17px;
   max-width: 640px;
   margin: 0 auto 48px;
@@ -139,47 +140,47 @@
   gap: 20px;
 }
 .step {
-  background: #EAF5F0;
+  background: var(--a7-cream);
   border-radius: 16px;
   padding: 24px;
-  border: 1px solid #F3F4F6;
+  border: 1px solid var(--a7-rule);
 }
 .stepN {
   width: 36px;
   height: 36px;
-  background: #005C43;
+  background: var(--a7-deep);
   color: #fff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 12px;
 }
 .stepT {
   font-size: 17px;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   margin-bottom: 6px;
 }
-.stepD { font-size: 14px; color: #4B5563; line-height: 1.6; }
+.stepD { font-size: 14px; color: var(--a7-muted); line-height: 1.6; }
 
 /* ==== Delivery info ==== */
-.delivery { padding: 60px 24px; background: #EAF5F0; }
+.delivery { padding: 60px 24px; background: var(--a7-cream); }
 .deliveryInner { max-width: 900px; margin: 0 auto; }
 .deliveryCard {
   background: #fff;
   border-radius: 20px;
   padding: 40px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--a7-rule);
 }
 .deliveryH2 {
   font-size: clamp(30px, 4.2vw, 50px);
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   margin-bottom: 24px;
   line-height: 1.08;
-  letter-spacing: -.025em;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
 .infoGrid {
@@ -189,20 +190,20 @@
 }
 .infoLabel {
   font-size: 13px;
-  color: #4B5563;
+  color: var(--a7-muted);
   font-weight: 600;
   margin-bottom: 4px;
 }
-.infoValue { font-size: 17px; font-weight: 700; color: #111827; }
+.infoValue { font-size: 17px; font-weight: 600; color: var(--a7-ink); }
 .infoFull { grid-column: 1 / -1; }
-.infoValueSm { font-size: 15px; color: #111827; line-height: 1.6; }
+.infoValueSm { font-size: 15px; color: var(--a7-ink); line-height: 1.6; }
 
 /* ==== Guides ==== */
 .guides { padding: 80px 24px; background: #fff; }
 .guidesInner { max-width: 1200px; margin: 0 auto; }
 .guidesLede {
   text-align: center;
-  color: #4B5563;
+  color: var(--a7-muted);
   font-size: 17px;
   margin-bottom: 56px;
 }
@@ -212,10 +213,10 @@
   gap: 24px;
 }
 .card {
-  background: #EAF5F0;
+  background: var(--a7-cream);
   border-radius: 20px;
   padding: 32px;
-  border: 1px solid #F3F4F6;
+  border: 1px solid var(--a7-rule);
   display: block;
   text-decoration: none;
   color: inherit;
@@ -242,7 +243,7 @@
 .tag {
   background: color-mix(in srgb, var(--mp-color) 12%, transparent);
   color: var(--mp-color);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 13px;
   padding: 4px 12px;
   border-radius: 50px;
@@ -250,13 +251,13 @@
 }
 .cardTitle {
   font-size: 20px;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   margin-bottom: 8px;
 }
 .cardDesc {
   font-size: 14px;
-  color: #4B5563;
+  color: var(--a7-muted);
   line-height: 1.6;
   margin-bottom: 20px;
 }
@@ -271,7 +272,7 @@
   align-items: flex-start;
   margin-bottom: 10px;
   font-size: 14px;
-  color: #374151;
+  color: var(--a7-muted);
 }
 .stepBadge {
   min-width: 24px;
@@ -283,29 +284,29 @@
   align-items: center;
   justify-content: center;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   flex-shrink: 0;
 }
 .more {
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid #E5E7EB;
+  border-top: 1px solid var(--a7-rule);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--mp-color);
 }
 
 /* ==== FAQ ==== */
-.faq { padding: 80px 24px; background: #EAF5F0; }
+.faq { padding: 80px 24px; background: var(--a7-cream); }
 .faqInner { max-width: 820px; margin: 0 auto; }
 .faqH2 {
   font-size: clamp(30px, 4.2vw, 50px);
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   text-align: center;
   margin-bottom: 40px;
   line-height: 1.08;
-  letter-spacing: -.025em;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
 .faqItem {
@@ -313,19 +314,19 @@
   border-radius: 14px;
   padding: 20px 24px;
   margin-bottom: 12px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--a7-rule);
   cursor: pointer;
 }
 .faqSummary {
   font-size: 16px;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   list-style: none;
   cursor: pointer;
 }
 .faqAnswer {
   font-size: 15px;
-  color: #4B5563;
+  color: var(--a7-muted);
   line-height: 1.7;
   margin-top: 12px;
   margin-bottom: 0;
@@ -336,17 +337,17 @@
 .articlesInner { max-width: 1000px; margin: 0 auto; }
 .articlesH2 {
   font-size: clamp(30px, 4.2vw, 50px);
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   text-align: center;
   margin-bottom: 8px;
   line-height: 1.08;
-  letter-spacing: -.025em;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
 .articlesLede {
   text-align: center;
-  color: #4B5563;
+  color: var(--a7-muted);
   font-size: 15px;
   margin-bottom: 32px;
 }
@@ -358,39 +359,39 @@
 .article {
   display: block;
   padding: 18px 20px;
-  background: #EAF5F0;
+  background: var(--a7-cream);
   border-radius: 12px;
   text-decoration: none;
-  border: 1px solid #F3F4F6;
+  border: 1px solid var(--a7-rule);
 }
 .articleCat {
   display: inline-block;
   margin-bottom: 8px;
   background: color-mix(in srgb, var(--cat-color) 14%, transparent);
   color: var(--cat-color);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 50px;
 }
 .articleTitle {
   font-size: 14px;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   line-height: 1.4;
 }
 
 /* ==== Other cities ==== */
-.otherCities { padding: 60px 24px; background: #EAF5F0; }
+.otherCities { padding: 60px 24px; background: var(--a7-cream); }
 .otherInner { max-width: 1000px; margin: 0 auto; }
 .otherH2 {
   font-size: clamp(30px, 4.2vw, 50px);
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--a7-ink);
   text-align: center;
   margin-bottom: 32px;
   line-height: 1.08;
-  letter-spacing: -.025em;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
 .otherGrid {
@@ -400,13 +401,13 @@
 }
 .otherLink {
   padding: 12px 16px;
-  background: #EAF5F0;
+  background: var(--a7-cream);
   border-radius: 10px;
-  color: #374151;
+  color: var(--a7-muted);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid #F3F4F6;
+  border: 1px solid var(--a7-rule);
   text-align: center;
 }
 

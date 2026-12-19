@@ -1,10 +1,8 @@
+import { A7Answers } from '@/components/a7/inner/InteractiveScreens';
 import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import PageHero from '@/components/PageHero';
 import PageCta from '@/components/PageCta';
-import FAQ from '@/components/FAQ';
-import FadeIn from '@/components/FadeIn';
 import { FAQS } from '@/lib/faq';
 
 export const metadata: Metadata = {
@@ -51,21 +49,18 @@ export default function FaqPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <div className="innerpage">
       <Header />
-      <main>
-        <PageHero currentCrumb="Частые вопросы" title="Частые вопросы" lede="Про сроки, цены, таможню и возврат" image="tobi-curious" />
-
-        <FadeIn>
-          <FAQ />
-        </FadeIn>
-
+      <A7Answers faqs={FAQS} />
+      <div className="a7more">
         <PageCta
           title="Не нашли ответ?"
           lede="Напишите менеджеру в Telegram, ответим за несколько минут"
           actions={[{ label: 'Написать в Telegram', href: 'https://t.me/Taopostchat_official', external: true, ymGoal: 'telegram_click', ymParams: '{"place":"faq_cta"}' }]}
         />
-      </main>
+      </div>
       <Footer />
+      </div>
     </>
   );
 }
