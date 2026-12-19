@@ -1,4 +1,5 @@
 'use client';
+/* eslint-disable @next/next/no-html-link-for-pages -- разметка A7 Ready: обычные ссылки, как в макете и прежней шапке сайта */
 import { useState } from 'react';
 import { AIR_DAYS_TEXT, AIR_EXPRESS_DAYS_TEXT, AIR_EXPRESS_FROM_RUB, AIR_FROM_RUB, RETAIL_BASE_RUB, RETAIL_TIERS } from '@/lib/retailTariff';
 import { CARGO_DAYS_MAX, CARGO_DAYS_MIN } from '@/lib/priceCalc';

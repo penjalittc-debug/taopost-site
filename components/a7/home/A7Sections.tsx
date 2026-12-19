@@ -1,4 +1,5 @@
 'use client';
+/* eslint-disable @next/next/no-html-link-for-pages -- разметка A7 Ready: обычные ссылки, как в макете и прежней шапке сайта */
 import { useState } from 'react';
 import Image from 'next/image';
 import { ORDER_EVENT, type OrderPick, type Showcase, type ShowcaseCard } from '@/lib/showcase';

@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- разметка A7 Ready: обычные ссылки, как в макете и прежней шапке сайта */
 import Header from './Header';
 import Footer from './Footer';
 import { IBack } from './a7/icons';

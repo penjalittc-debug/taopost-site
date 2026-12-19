@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- разметка A7 Ready: обычные ссылки, как в макете и прежней шапке сайта */
 import Image from 'next/image';
 import AppBadges from '../AppBadges';
 import { INext } from './icons';

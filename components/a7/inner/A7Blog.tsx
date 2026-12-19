@@ -1,4 +1,5 @@
 'use client';
+/* eslint-disable @next/next/no-html-link-for-pages -- разметка A7 Ready: обычные ссылки, как в макете и прежней шапке сайта */
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import { IBack, INext } from '../icons';
@@ -43,7 +44,7 @@ export default function A7Blog({ posts }: { posts: BlogCard[] }) {
               <p>{featured.description}</p>
               <span className="btn">Читать статью <INext /></span>
             </div>
-            <div className="jFrontPic">{featured.image ? <Image alt="" src={featured.image} width={1200} height={800} sizes="(max-width: 760px) 90vw, 560px" /> : <span className="object o-book" aria-hidden="true" />}</div>
+            <div className="jFrontPic">{featured.image ? <Image alt={featured.title} src={featured.image} width={1200} height={800} sizes="(max-width: 760px) 90vw, 560px" /> : <span className="object o-book" aria-hidden="true" />}</div>
           </a>
         </div>
       )}
@@ -51,7 +52,7 @@ export default function A7Blog({ posts }: { posts: BlogCard[] }) {
       <div id="jList" className="jList">
         {posts.map((p) => (
           <a key={p.slug} className="jTile" href={`/blog/${p.slug}`} hidden={!order.has(p.slug) || order.get(p.slug)! >= limit}>
-            <div className="jCover">{p.image ? <Image alt="" src={p.image} width={800} height={500} sizes="(max-width: 760px) 90vw, 400px" /> : <span className="object o-book" aria-hidden="true" />}</div>
+            <div className="jCover">{p.image ? <Image alt={p.title} src={p.image} width={800} height={500} sizes="(max-width: 760px) 90vw, 400px" /> : <span className="object o-book" aria-hidden="true" />}</div>
             <div className="jMeta"><span>{p.category}</span><span>{p.readTime} чтения</span></div>
             <h3>{p.title}</h3>
           </a>

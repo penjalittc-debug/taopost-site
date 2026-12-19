@@ -1,4 +1,5 @@
 'use client';
+/* eslint-disable @next/next/no-html-link-for-pages -- разметка A7 Ready: обычные ссылки, как в макете и прежней шапке сайта */
 import { useMemo, useState } from 'react';
 import { IBack, INext, IUp } from '../icons';
 

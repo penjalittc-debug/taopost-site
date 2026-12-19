@@ -127,13 +127,12 @@ export default async function ArticlePage({ params }: Props) {
       <Header />
       <main className="wrap sub public journal" id="screen-article">
         <div className="subnav">
-          <a href="/blog" className="crumb"><IBack /> Все статьи</a>
-          <div><a href="/blog" aria-current="page">Блог</a><a href="https://app.taopost.ru/?src=site" target="_blank" rel="noopener noreferrer">Отследить</a><a href="/kontakty">Контакты</a><a href="/faq">Помощь</a></div>
+          <Link href="/blog" className="crumb"><IBack /> Все статьи</Link>
+          <div><Link href="/blog" aria-current="page">Блог</Link><a href="https://app.taopost.ru/?src=site" target="_blank" rel="noopener noreferrer">Отследить</a><a href="/kontakty">Контакты</a><a href="/faq">Помощь</a></div>
         </div>
         <div id="reader">
           <div className="jIntro">
             <div>
-              <nav aria-label="breadcrumb" className="crumbs7"><Link href="/">Главная</Link><span aria-hidden="true">›</span><Link href="/blog">Блог</Link><span aria-hidden="true">›</span><span>{article.category}</span></nav>
               <div className="jMeta"><span>{article.category}</span><span>{article.readTime} чтения</span></div>
               <h1 tabIndex={-1}>{article.title}</h1>
               <time dateTime={article.isoDate}>{article.date}</time>

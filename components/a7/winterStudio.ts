@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment, prefer-const -- дословная копия функций рисования из макета */
 // @ts-nocheck
 /* Рисование зимнего режима — дословно из макета A7 Ready (source/winter.js, winterStudio):
    снег, гирлянда и полёт Тоби в санях на canvas. Логика запуска — в A7Season.tsx. */
