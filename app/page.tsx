@@ -5,6 +5,7 @@ import A7Calculator from '@/components/a7/home/A7Calculator';
 import { HomeFlowProvider } from '@/components/a7/home/HomeFlow';
 import { A7Markets, A7How, A7Glance, A7Warehouse, A7Promise, A7Account, A7Picks, A7Guides, A7Faq, A7Business, A7End } from '@/components/a7/home/A7Sections';
 import OrderDialog from '@/components/OrderDialog';
+import TelegramFloat from '@/components/TelegramFloat';
 import { PRODUCTS } from '@/lib/products';
 import { getShowcase } from '@/lib/showcase';
 
@@ -207,6 +208,7 @@ export default async function Home() {
         </main>
         <A7Footer />
       </HomeFlowProvider>
+      <TelegramFloat />
       <OrderDialog />
     </>
   );

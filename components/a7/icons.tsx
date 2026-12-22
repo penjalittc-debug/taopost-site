@@ -9,6 +9,7 @@ export const INext = ({ size }: P) => <svg {...base(size)}><path d="M3 12h18m-7-
 export const IUp = ({ size }: P) => <svg {...base(size)}><path d="M5 19 19 5M6 5h13v13" /></svg>;
 export const IBack = ({ size }: P) => <svg {...base(size)}><path d="M21 12H3m7-7-7 7 7 7" /></svg>;
 export const IUser = ({ size }: P) => <svg {...base(size)}><path d="M12 3a4 4 0 1 1 0 8 4 4 0 1 1 0-8M4 21c0-9 16-9 16 0" /></svg>;
+export const ISend = ({ size }: P) => <svg {...base(size)}><path d="M21 3 10 14M21 3l-7 18-4-7-7-4L21 3Z" /></svg>;
 export const IMenu = ({ size }: P) => <svg {...base(size)}><path d="M3 7h18M3 16h18" /></svg>;
 export const IClose = ({ size }: P) => <svg {...base(size)}><path d="M5 5l14 14M19 5 5 19" /></svg>;
 export const IHeart = ({ size }: P) => <svg {...base(size)}><path d="M20.5 5.7c-2-2.2-5.8-2.2-8.5.8C9.3 3.5 5.5 3.5 3.5 5.7 0 9.5 4 15 12 21c8-6 12-11.5 8.5-15.3Z" /></svg>;

@@ -1,6 +1,6 @@
 'use client';
 /* eslint-disable @next/next/no-html-link-for-pages -- разметка A7 Ready: обычные ссылки, как в макете и прежней шапке сайта */
-import { IMenu, ISnow, IUser } from './icons';
+import { IMenu, ISend, ISnow, IUser } from './icons';
 import { openA7Modal } from './A7Modal';
 import { useSeason } from './A7Season';
 
@@ -32,6 +32,19 @@ export default function A7Header() {
             <ISnow /><span className="state" aria-hidden="true" />
           </button>
         )}
+        {/* Telegram в шапке возвращён 22.12.2026 решением владельца (в макете A7 его нет). */}
+        <a
+          className="tgHead"
+          href="https://t.me/Taopostchat_official"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Написать нам в Telegram"
+          title="Написать нам в Telegram"
+          data-ym-goal="telegram_click"
+          data-ym-params='{"place":"header"}'
+        >
+          <ISend size={19} /><span>Написать нам</span>
+        </a>
         <button className="btn line login" type="button" onClick={() => openA7Modal('login', 'header')}>
           <IUser /> Войти
         </button>
