@@ -1,7 +1,7 @@
 'use client';
 /* eslint-disable @next/next/no-html-link-for-pages -- разметка A7 Ready: обычные ссылки, как в макете и прежней шапке сайта */
 import { useState } from 'react';
-import { AIR_DAYS_TEXT, AIR_EXPRESS_DAYS_TEXT, AIR_EXPRESS_FROM_RUB, AIR_FROM_RUB, RETAIL_BASE_RUB, RETAIL_TIERS } from '@/lib/retailTariff';
+import { AIR_DAYS_TEXT, AIR_EXPRESS_DAYS_TEXT, AIR_EXPRESS_FROM_RUB, AIR_EXPRESS_RATES_TEXT, AIR_FROM_RUB, AIR_STANDARD_ONLY_TEXT, RETAIL_BASE_RUB, RETAIL_TIERS } from '@/lib/retailTariff';
 import { CARGO_DAYS_MAX, CARGO_DAYS_MIN } from '@/lib/priceCalc';
 import { IBack, INext, IUp } from '../icons';
 
@@ -9,8 +9,8 @@ const cash = (n: number) => n.toLocaleString('ru-RU');
 // Экран «Доставка из Китая» A7 Ready (#delivery) для /tarify. Ставки и сроки — из настроек проекта.
 const METHODS: [string, string, string][] = [
   ['truck', 'Авто', `Для покупок от одной вещи. Минимальная оплата за посылку — ${RETAIL_BASE_RUB} ₽.`],
-  ['plane', 'Авиа', `От ${cash(AIR_FROM_RUB)} ₽/кг. Ориентир до Москвы — ${AIR_DAYS_TEXT} после отправки из Китая.`],
-  ['jet', 'Авиа экспресс', `От ${cash(AIR_EXPRESS_FROM_RUB)} ₽/кг. Ориентир до Москвы — ${AIR_EXPRESS_DAYS_TEXT} после отправки из Китая.`],
+  ['plane', 'Авиа', `От ${cash(AIR_FROM_RUB)} ₽/кг, минимум 1 кг: ${AIR_STANDARD_ONLY_TEXT}. Ориентир до Москвы — ${AIR_DAYS_TEXT} после отправки из Китая.`],
+  ['jet', 'Авиа экспресс', `Минимум 1 кг: ${AIR_EXPRESS_RATES_TEXT}. Ноутбуки и дорогие бренды считает менеджер. Ориентир до Москвы — ${AIR_EXPRESS_DAYS_TEXT} после отправки из Китая.`],
 ];
 
 export default function A7Delivery() {

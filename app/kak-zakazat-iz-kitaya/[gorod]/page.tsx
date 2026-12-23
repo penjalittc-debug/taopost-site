@@ -124,7 +124,7 @@ export default async function CityGuidePage({ params }: { params: Promise<Params
     },
     {
       q: `Сколько стоит доставка из Китая ${city.nameIn}?`,
-      a: `Авто-тариф: до 35 кг — 450 ₽/кг, от 35 кг — 420, от 60 кг — 390; минимальный счёт 450 ₽ (1 кг). Авиа — от 1 550 ₽/кг, экспресс за 3–5 дней до Москвы — от 2 700: цена зависит от категории и бренда, точную ставку менеджер называет по фото товара. Минимального веса нет. С Poizon выкупаем от 1 пары кроссовок. Стоимость доставки до пункта выдачи ${city.nameLocative} рассчитывается отдельно по тарифу СДЭК.`,
+      a: `Авто-тариф: до 35 кг — 450 ₽/кг, от 35 кг — 420, от 60 кг — 390; минимальный счёт 450 ₽ (1 кг). Авиа — от 1 600 ₽/кг, экспресс за 3–5 дней до Москвы — от 2 600: цена зависит от типа товара, электронику везём только экспрессом. Минимум для авиа — 1 кг. С Poizon выкупаем от 1 пары кроссовок. Стоимость доставки до пункта выдачи ${city.nameLocative} рассчитывается отдельно по тарифу СДЭК.`,
     },
     {
       q: `Как получить посылку ${city.nameLocative}?`,
@@ -178,7 +178,7 @@ export default async function CityGuidePage({ params }: { params: Promise<Params
     description: `Карго доставка товаров из Китая ${city.nameIn} с Taobao, Poizon, Pinduoduo, 1688. Срок ${city.deliveryDays} (авто) или ${city.deliveryDaysAvia} (авиа).`,
     offers: [
       { '@type': 'Offer', name: 'Автодоставка', price: '390', priceCurrency: 'RUB', priceSpecification: { '@type': 'UnitPriceSpecification', price: '390', priceCurrency: 'RUB', unitCode: 'KGM' } },
-      { '@type': 'Offer', name: 'Авиадоставка', price: '1550', priceCurrency: 'RUB', priceSpecification: { '@type': 'UnitPriceSpecification', price: '1550', priceCurrency: 'RUB', unitCode: 'KGM' } },
+      { '@type': 'Offer', name: 'Авиадоставка', price: '1600', priceCurrency: 'RUB', priceSpecification: { '@type': 'UnitPriceSpecification', price: '1600', priceCurrency: 'RUB', unitCode: 'KGM' } },
     ],
     url: `https://taopost.ru/kak-zakazat-iz-kitaya/${city.slug}`,
   };
@@ -262,7 +262,7 @@ export default async function CityGuidePage({ params }: { params: Promise<Params
                 </div>
                 <div>
                   <div className={s.infoLabel}>Тариф авиа</div>
-                  <div className={s.infoValue}>от 1 550 ₽/кг</div>
+                  <div className={s.infoValue}>от 1 600 ₽/кг</div>
                 </div>
                 <div className={s.infoFull}>
                   <div className={s.infoLabel}>Получение {city.nameLocative}</div>

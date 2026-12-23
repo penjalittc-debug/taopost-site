@@ -353,7 +353,7 @@ export default function A7Calculator({ title = 'Стоимость достав�
         <div><b><span className="object o-plane" aria-hidden="true" />Авиа</b><span>{AIR_DAYS_TEXT}</span><b>от {cash(AIR_FROM_RUB)} ₽/кг</b></div>
         <div><b><span className="object o-jet" aria-hidden="true" />Авиа экспресс</b><span>{AIR_EXPRESS_DAYS_TEXT}</span><b>от {cash(AIR_EXPRESS_FROM_RUB)} ₽/кг</b></div>
       </div>
-      <p className="fine">Авто от {RETAIL_TIERS[1].fromKg} кг — {RETAIL_TIERS[1].rateRub} ₽/кг, от {RETAIL_TIERS[2].fromKg} кг — {RETAIL_TIERS[2].rateRub} ₽/кг. Оплачиваемый вес округляется вверх до 0,5 кг, минимум к оплате — 1 кг. Для авиа ставку подтверждает менеджер по фото, вес учитывается без округления.</p>
+      <p className="fine">Авто от {RETAIL_TIERS[1].fromKg} кг — {RETAIL_TIERS[1].rateRub} ₽/кг, от {RETAIL_TIERS[2].fromKg} кг — {RETAIL_TIERS[2].rateRub} ₽/кг. Оплачиваемый вес округляется вверх до 0,5 кг, минимум к оплате — 1 кг. Ставка авиа зависит от типа товара, минимум — 1 кг, выше — без округления. Электронику везём только экспрессом.</p>
     </section>
   );
 }

@@ -11,7 +11,7 @@ const COMMISSION_PERCENT = 3;
 const GUARANTEE_PERCENT = 5;
 const GUARANTEE_MIN_RUB = 200;
 const AUTO_RATE_RUB_KG = 450;
-// Авиа — нижняя граница «от …»: точную ставку менеджер называет по фото товара.
+// Авиа — нижняя граница «от …»: ставка зависит от типа товара.
 const AIR_RATE_RUB_KG = AIR_FROM_RUB;
 
 function rub(value: number): string {

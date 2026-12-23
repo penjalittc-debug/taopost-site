@@ -62,7 +62,7 @@ export default function MarketplaceLanding({ mp, calculator }: Props) {
       '@type': 'AggregateOffer',
       priceCurrency: 'RUB',
       lowPrice: '390',
-      highPrice: '1550',
+      highPrice: '1600',
       offerCount: 2,
     },
   };
