@@ -48,10 +48,18 @@ const MONTHS = [
   'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
 ];
 
-/** «20, 24 и 28 декабря» — вылеты, на которые ещё можно успеть (до 23:00 МСК накануне); null — график кончился. */
+function airBookingClosesAt(iso: string): number {
+  // Склад отдаёт груз перевозчику за 2 дня до вылета (в воскресенье — в субботу), заявка — до 23:00 МСК
+  // накануне передачи. Копия bookingClosesAt приложения (src/lib/shippingSchedule.ts, 24.12.2026).
+  const handover = Date.parse(`${iso}T00:00:00+03:00`) - 2 * 86_400_000;
+  const sunday = new Date(`${iso}T12:00:00Z`).getUTCDay() === 2; // вторник − 2 дня
+  return handover - (sunday ? 86_400_000 : 0) - 3_600_000;
+}
+
+/** «20, 24 и 28 декабря» — вылеты, на которые ещё можно оформить; null — график кончился. */
 export function expressDatesText(now: Date = new Date(), count = 3): string | null {
   const dates = AIR_EXPRESS_DATES
-    .filter((iso) => now.getTime() < Date.parse(`${iso}T00:00:00+03:00`) - 3_600_000)
+    .filter((iso) => now.getTime() < airBookingClosesAt(iso))
     .slice(0, count)
     .map((iso) => iso.split('-').map(Number));
   if (dates.length === 0) return null;
