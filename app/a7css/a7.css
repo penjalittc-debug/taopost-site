@@ -1835,6 +1835,8 @@ background-position:0 0,0 calc(-.5 * var(--pitch)),0 0;background-repeat:repeat-
 @media(max-width:610px){.a7 .help5 span{display:inline}}
 .a7 .a5 .hero .choose5 .self5{text-wrap:balance}
 .a7 #calculator #partialAmount5{font-size:clamp(34px,4.2vw,60px);font-weight:600;line-height:1.16;letter-spacing:-.05em;margin:10px 0}
+/* Вилка «от–до»: длиннее одной суммы, на телефоне мельче, перенос только после тире. */
+.a7 #calculator #sum.range{font-size:clamp(27px,4.2vw,50px);line-height:1.12}
 .a7 #calculator #partialAmount5[hidden],.a7 #calculator #sum[hidden],.a7 #calculator #resolve5[hidden]{display:none}
 .a7 #calculator .pending5 #resolve5.btn{color:var(--ink);background:#ffb19e}
 .a7 #calculator .estimate.pending5>a.btn[data-self]:not(.line),.a7 #calculator .pending5 #helpNext #quoteBuy.btn{background:transparent;color:white;border:1px solid #ffffff85}

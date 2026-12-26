@@ -59,8 +59,29 @@ export function parseAmount(s: string): number {
 
 export type CalcLine = { priceCny: number; qty: number; weightKg: number };
 
-export function computePriceCalc({ buyout, lines: all, rate, lastMileRub }: {
+/** Цена СДЭК «от–до»: считает приложение по нашим накладным (lib/cdekRange там). */
+export type MileRange = { sum: number; sumMax: number | null; periodMin: number; periodMax: number };
+
+/** «420–610 ₽», «от 420 ₽» без верхней границы, «420 ₽» — когда границы совпали. */
+export function rangeText(min: number, max: number | null): string {
+  const n = (v: number) => Math.round(v).toLocaleString('ru-RU');
+  if (max === null) return `от ${n(min)}\u00a0₽`;
+  return max > min ? `${n(min)}–${n(max)}\u00a0₽` : `${n(min)}\u00a0₽`;
+}
+
+export const CDEK_RANGE_NOTE = 'СДЭК считает по размеру коробки, поэтому цена «от–до». Точную сумму назовём после упаковки.';
+
+/** Запрос вилки СДЭК. Стоимость товара — ступенью 1 000 ₽, чтобы не спрашивать на каждую цифру. */
+export function mileQuery(cityCode: number, weightG: number, goodsRub: number): string {
+  const q = new URLSearchParams({ range: '1', to: String(cityCode), weightG: String(weightG) });
+  if (goodsRub > 0) q.set('declared', String(Math.ceil(goodsRub / 1000) * 1000));
+  return q.toString();
+}
+
+export function computePriceCalc({ buyout, lines: all, rate, lastMileRub, lastMileMaxRub = lastMileRub }: {
   buyout: boolean; lines: CalcLine[]; rate: number; lastMileRub: number;
+  /** Верхняя граница СДЭК; не задана — равна нижней, null — неизвестна. */
+  lastMileMaxRub?: number | null;
 }) {
   const lines = all.filter((l) => l.qty > 0);
   const priced = buyout ? lines.filter((l) => l.priceCny > 0) : [];
@@ -90,10 +111,13 @@ export function computePriceCalc({ buyout, lines: all, rate, lastMileRub }: {
     delivery = { billableWeight, rateRub, costRub: billableWeight * rateRub };
   }
 
+  const base = (quote?.payNowRub ?? 0) + (delivery?.costRub ?? 0);
   return {
     quote, weightKg, delivery,
     missingPrice: buyout ? lines.length - priced.length : 0,
     missingWeight: lines.filter((l) => !(l.weightKg > 0)).length,
-    totalRub: Math.round((quote?.payNowRub ?? 0) + (delivery?.costRub ?? 0) + lastMileRub),
+    totalRub: Math.round(base + lastMileRub),
+    /** Итог по верхней границе СДЭК; null — верхней границы нет, итог «от». */
+    totalMaxRub: lastMileMaxRub === null ? null : Math.round(base + lastMileMaxRub),
   };
 }

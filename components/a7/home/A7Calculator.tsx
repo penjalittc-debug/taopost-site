@@ -1,14 +1,14 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { CALC_TYPES, CARGO_DAYS_MAX, CARGO_DAYS_MIN, MIN_BUYOUT_CNY, boxFor, computePriceCalc, parseAmount } from '@/lib/priceCalc';
+import { CALC_TYPES, CARGO_DAYS_MAX, CARGO_DAYS_MIN, CDEK_RANGE_NOTE, MIN_BUYOUT_CNY, computePriceCalc, mileQuery, parseAmount, rangeText, type MileRange } from '@/lib/priceCalc';
 import { AIR_EXPRESS_FROM_RUB, AIR_EXPRESS_DAYS_TEXT, AIR_FROM_RUB, AIR_DAYS_TEXT, RETAIL_BASE_RUB, RETAIL_TIERS } from '@/lib/retailTariff';
-import { CITIES } from '@/lib/cities';
 import { ORDER_EVENT } from '@/lib/showcase';
 import { INext, IUp } from '../icons';
 import { useFlow, useOtherFlow } from './HomeFlow';
 
 // Калькулятор A7 Ready (#calculator): вёрстка и тексты макета, расчёт — lib/priceCalc (как в приложении),
-// курс и СДЭК — открытый API приложения, как в прежнем калькуляторе сайта.
+// курс и СДЭК — открытый API приложения. СДЭК считается сам после выбора города и показывается
+// вилкой «от–до» (26.12.2026): размер коробки до упаковки неизвестен.
 const API_BASE = process.env.NEXT_PUBLIC_CALC_API || 'https://app.taopost.ru/api/public/calc';
 const REGISTER = 'https://app.taopost.ru/auth?mode=register&src=site';
 const kgPattern = /^\d{1,5}([,.]\d{1,3})?$/, pricePattern = /^\d{1,7}([,.]\d{1,2})?$/, qtyPattern = /^\d{1,4}$/;
@@ -18,10 +18,16 @@ const money = (n: number) => `${cash(n)} ₽`;
 const yuan = (n: number) => `${cash(n)} ¥`;
 const grams = (n: number) => (n < 1 ? `${cash(Math.round(n * 1000))} г` : `${cash(n)} кг`);
 const PRESETS = CALC_TYPES.filter((x) => ['shoes', 'tshirt', 'hoodie'].includes(x.id));
-const PLACES = Array.from(new Set(['Москва', ...CITIES.map((c) => c.name)])).sort((a, b) => a.localeCompare(b, 'ru'));
 
 type Entry = { id: number; kg: string; qty: string; price: string; touched: boolean };
 type City = { code: number; city: string; region?: string; fullName?: string };
+type Rates = { pickup?: MileRange | null; courier?: MileRange | null };
+const cityLabel = (c: City) => c.fullName || [c.city, c.region].filter(Boolean).join(', ');
+/** Набрано ровно название: берём сами, если город один или это город-регион («Москва», а не деревня Москва). */
+function exactCity(list: City[], text: string): City | null {
+  const same = list.filter((c) => c.city.toLowerCase() === text.toLowerCase());
+  return same.length === 1 ? same[0] : same.find((c) => !c.region) ?? null;
+}
 
 async function lookup<T>(path: string, controller: AbortController): Promise<T> {
   const timer = setTimeout(() => controller.abort(), 8500);
@@ -40,18 +46,20 @@ export default function A7Calculator({ title = 'Стоимость достав�
   const [rate, setRate] = useState('');
   const [fxInfo, setFxInfo] = useState('Курс нужен, чтобы перевести стоимость покупки в рубли.');
   const [fxBusy, setFxBusy] = useState(false);
-  const [receive, setReceive] = useState<'self' | 'pickup' | 'courier'>('self');
+  const [receive, setReceive] = useState<'self' | 'pickup' | 'courier'>('pickup');
   const [city, setCity] = useState('');
-  const [mile, setMile] = useState('');
-  const [mileInfo, setMileInfo] = useState('Запросите тариф по городу и весу или введите сумму вручную.');
-  const [mileBusy, setMileBusy] = useState(false);
+  const [picked, setPicked] = useState<City | null>(null);
   const [options, setOptions] = useState<City[]>([]);
+  const [cityInfo, setCityInfo] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  // Ответ хранится вместе с запросом: в сумму идёт только цена для текущих города и веса.
+  const [answer, setAnswer] = useState<{ key: string; rates: Rates | null } | null>(null);
   const [mass, setMass] = useState(10);
-  const fxReq = useRef<AbortController | null>(null), mileReq = useRef<AbortController | null>(null);
+  const fxReq = useRef<AbortController | null>(null);
   const kgRefs = useRef<Record<number, HTMLInputElement | null>>({});
   const estimateRef = useRef<HTMLDivElement>(null);
   const cityRef = useRef<HTMLInputElement>(null), receiveRef = useRef<HTMLSelectElement>(null);
-  const fxRef = useRef<HTMLButtonElement>(null), lookupRef = useRef<HTMLButtonElement>(null);
+  const fxRef = useRef<HTMLButtonElement>(null);
 
   // Курс подставляем сразу, как прежний калькулятор сайта. Кнопка «Получить курс» запрашивает его заново.
   async function getRate(auto = false) {
@@ -78,12 +86,33 @@ export default function A7Calculator({ title = 'Стоимость достав�
     return () => { window.removeEventListener('a7:calc-city', toCity); window.removeEventListener('a7:calc-example', example); };
   }, [setFlow]);
 
-  const clearMile = () => { mileReq.current?.abort(); mileReq.current = null; setMile(''); setMileBusy(false); setOptions([]); setMileInfo('Запросите тариф по городу и весу или введите сумму вручную.'); };
+  // Город: подсказки по мере ввода, точное название выбирается само.
+  useEffect(() => {
+    const text = city.trim();
+    if (picked || text.length < 2) return;
+    const req = new AbortController();
+    let stale = false;
+    const timer = setTimeout(async () => {
+      setCityInfo('Ищем город…');
+      try {
+        const { cities } = await lookup<{ cities: City[] }>(`cities?q=${encodeURIComponent(text)}`, req);
+        if (stale) return;
+        const found = (cities || []).filter((c) => c.city && Number(c.code) > 0);
+        const exact = exactCity(found, text);
+        if (exact) { setPicked(exact); setOptions([]); setCityInfo(''); return; }
+        setOptions(found.slice(0, 6));
+        setCityInfo(found.length ? 'Выберите город из списка.' : 'Город не найден. Проверьте название.');
+      } catch {
+        if (!stale) { setOptions([]); setCityInfo('Не удалось найти город. Проверьте связь и повторите.'); }
+      }
+    }, 400);
+    return () => { stale = true; clearTimeout(timer); req.abort(); };
+  }, [city, picked, attempt]);
+  const pickCity = (c: City) => { setPicked(c); setCity(cityLabel(c)); setOptions([]); setCityInfo(''); };
   const patch = (id: number, p: Partial<Entry>) => setEntries((prev) => prev.map((e) => (e.id === id ? { ...e, ...p } : e)));
   const addEntry = () => {
     const id = Math.max(...entries.map((e) => e.id)) + 1;
     setEntries((prev) => [...prev, { id, kg: '', qty: '1', price: '', touched: false }]);
-    clearMile();
     setTimeout(() => kgRefs.current[id]?.focus(), 30);
   };
 
@@ -99,15 +128,46 @@ export default function A7Calculator({ title = 'Стоимость достав�
   });
   const rateNum = read(rate, /^\d{1,3}([,.]\d{1,4})?$/);
   if (buyout && rate && !rateNum) errors.add('Проверьте курс юаня.');
-  const mileNum = read(mile, /^\d{1,7}([,.]\d{1,2})?$/);
-  if (!self && mile && !mileNum) errors.add('Введите тариф СДЭК в рублях.');
   const orderTotal = Math.round(lines.reduce((s, l) => s + l.qty * Math.round(l.priceCny * 100), 0)) / 100;
   const complete = lines.every((l) => l.qty && l.priceCny);
   const missing = Math.max(0, Math.round((MIN_BUYOUT_CNY - orderTotal) * 100) / 100);
-  const hasMile = self || !!(mileNum && city.trim());
   const valid = lines.every((l) => l.weightKg && l.qty);
+
+  // ── СДЭК: спрашиваем сами, как только известны город и вес ──
+  const weightG = valid ? lines.reduce((g, l) => g + Math.round(l.weightKg * 1000) * l.qty, 0) : 0;
+  const goodsRub = buyout && complete ? orderTotal * rateNum : 0;
+  const query = !self && picked && weightG >= 100 && weightG <= 100_000 ? mileQuery(picked.code, weightG, goodsRub) : null;
+  const mileKey = query && `${query}#${attempt}`;
+  useEffect(() => {
+    if (!mileKey || !query) return;
+    const req = new AbortController();
+    let stale = false;
+    const timer = setTimeout(async () => {
+      try {
+        const rates = await lookup<Rates>(`rates?${query}`, req);
+        if (!stale) setAnswer({ key: mileKey, rates });
+      } catch { if (!stale) setAnswer({ key: mileKey, rates: null }); }
+    }, 500);
+    return () => { stale = true; clearTimeout(timer); req.abort(); };
+  }, [mileKey, query]);
+  const mileReady = !!mileKey && answer?.key === mileKey;
+  const mileBusy = !!mileKey && !mileReady;
+  const mileFailed = mileReady && !answer?.rates;
+  const mile = mileReady && !self ? answer?.rates?.[receive] ?? null : null;
+  const mileMax = mile ? mile.sumMax ?? null : 0;
+  const mileText = mile ? rangeText(mile.sum, mileMax) : '';
+  const mileInfo = !city.trim() ? 'Укажите город, и мы сами посчитаем доставку СДЭК.'
+    : !picked ? cityInfo
+    : !valid ? 'Укажите вес, и мы посчитаем доставку СДЭК.'
+    : !query ? 'СДЭК считаем для посылок от 100 г до 100 кг.'
+    : mileBusy ? 'Считаем СДЭК до вашего города…'
+    : mileFailed ? 'СДЭК не ответил. Повторите расчёт.'
+    : !mile ? 'Нет тарифа для этого способа. Выберите другой способ получения.'
+    : `${CDEK_RANGE_NOTE} Оплата при получении.`;
+  const hasMile = self || !!mile;
   const blocked = buyout && complete && missing > 0;
-  const result = computePriceCalc({ buyout: buyout && !blocked && complete && rateNum > 0, lines, rate: rateNum, lastMileRub: self || !hasMile ? 0 : mileNum });
+  const result = computePriceCalc({ buyout: buyout && !blocked && complete && rateNum > 0, lines, rate: rateNum, lastMileRub: mile?.sum ?? 0, lastMileMaxRub: mileMax });
+  const totalText = rangeText(result.totalRub, result.totalMaxRub);
   const d = valid ? result.delivery : null, q = result.quote;
   const full = !!d && (!buyout || !!q) && hasMile;
 
@@ -116,7 +176,7 @@ export default function A7Calculator({ title = 'Стоимость достав�
     ? (lines.some((l) => !l.qty) ? 'Проверьте количество товаров.' : 'Для расчёта доставки укажите вес с упаковкой.')
     : result.weightKg <= 1 ? `Вес посылки — ${grams(result.weightKg)}.\nДо 1 кг включительно — ${RETAIL_BASE_RUB} ₽.`
       : `Вес посылки — ${grams(result.weightKg)}. ${d.billableWeight !== result.weightKg ? `К оплате — ${grams(d.billableWeight)} после округления.` : ''}`;
-  const sum = full ? money(result.totalRub) : blocked ? yuan(missing) : '—';
+  const sum = full ? totalText : blocked ? yuan(missing) : '—';
   let partial: string | null = null;
   if (!full && !blocked && (d || q)) {
     sumTitle = !d ? 'Товар и выкуп без доставки' : q ? 'С выкупом до Москвы' : 'Доставка до Москвы';
@@ -124,7 +184,7 @@ export default function A7Calculator({ title = 'Стоимость достав�
   }
   if (!full && !blocked && !d) formula = lines.some((l) => !l.qty) ? 'Проверьте количество товаров.' : 'Для расчёта доставки укажите вес с упаковкой.';
   const subtotal = !full && !blocked && (d || q)
-    ? (buyout && !q ? 'Стоимость покупки и комиссия пока не учтены' : !hasMile ? `СДЭК${city ? ` · ${city}` : ''} оплачивается отдельно` : '')
+    ? (buyout && !q ? 'Стоимость покупки и комиссия пока не учтены' : !hasMile ? `СДЭК${picked ? ` · ${picked.city}` : ''} оплачивается отдельно` : '')
     : '';
   const notes: string[] = [];
   if (d && result.weightKg < 1) notes.push('Можно объединить покупки. Если общий вес с упаковкой останется в пределах 1 кг, цена до Москвы не изменится.');
@@ -138,56 +198,22 @@ export default function A7Calculator({ title = 'Стоимость достав�
   const firstGap = entries.findIndex((e, i) => !lines[i].weightKg || !lines[i].qty);
   const needPrice = buyout && !complete, needRate = buyout && !rateNum;
   const action = firstGap >= 0 ? (!lines[firstGap].weightKg ? 'Указать вес' : 'Указать количество')
-    : needPrice ? 'Указать цену товара' : needRate ? 'Получить курс юаня' : !city.trim() ? 'Указать город' : 'Узнать тариф СДЭК';
+    : needPrice ? 'Указать цену товара' : needRate ? 'Получить курс юаня' : !picked ? 'Указать город' : mileBusy ? 'Считаем СДЭК…' : mileFailed ? 'Повторить расчёт СДЭК' : 'Выбрать другой способ';
   function resolve() {
     if (firstGap >= 0) { const el = kgRefs.current[entries[firstGap].id]; el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: 'center' }); return; }
     if (needPrice) { document.querySelector<HTMLInputElement>('#lines .cny')?.focus(); return; }
     if (needRate) { fxRef.current?.click(); return; }
-    if (receive === 'self') { receiveRef.current?.focus(); return; }
-    if (!city.trim()) { cityRef.current?.focus(); return; }
-    lookupRef.current?.click();
+    if (!picked) { cityRef.current?.focus(); return; }
+    if (mileFailed) { setAttempt((n) => n + 1); return; }
+    if (!mileBusy) receiveRef.current?.focus();
   }
 
   const known = full || !!d || !!q;
-  const knownAmount = full ? result.totalRub : (q ? q.payNowRub : 0) + (d ? d.costRub : 0);
+  const knownText = full ? totalText : money((q ? q.payNowRub : 0) + (d ? d.costRub : 0));
   const scope = !d ? 'Выкуп без доставки' : full && !self ? (buyout ? 'С выкупом и СДЭК' : 'С доставкой СДЭК') : q ? 'С выкупом до Москвы' : 'Доставка до Москвы';
   const quickNote = !d ? 'Укажите вес для расчёта доставки' : buyout && !q ? 'Без стоимости покупки и выкупа' : !hasMile ? 'СДЭК пока не включён' : '';
 
-  const ymParams = JSON.stringify({ place: 'calculator', mode: buyout ? 'buyout' : 'self', weight: d?.billableWeight ?? null, city: city || null, total: full ? result.totalRub : null });
-
-  async function getMile(selected?: City) {
-    setOptions([]); setMile('');
-    const method = receive;
-    const weightG = lines.reduce((g, l) => g + Math.round(l.weightKg * 1000) * l.qty, 0);
-    if (!city.trim()) { setMileInfo('Сначала укажите город.'); cityRef.current?.focus(); return; }
-    if (weightG < 100 || weightG > 100000 || lines.some((l) => !l.weightKg || !l.qty)) { setMileInfo('Проверьте все позиции. Для запроса СДЭК нужен общий вес от 100 г до 100 кг.'); return; }
-    mileReq.current?.abort();
-    const req = (mileReq.current = new AbortController());
-    setMileBusy(true);
-    try {
-      setMileInfo('Уточняем стоимость до вашего города…');
-      let pick = selected;
-      if (!pick) {
-        const { cities } = await lookup<{ cities: City[] }>(`cities?q=${encodeURIComponent(city.trim())}`, req);
-        if (req !== mileReq.current) return;
-        const opts = (cities || []).filter((c) => c.city && Number(c.code) > 0);
-        const exact = opts.filter((c) => [c.city, c.fullName].some((s) => s && s.toLowerCase() === city.trim().toLowerCase()));
-        if (!opts.length) { setMileInfo('Город не найден. Проверьте название.'); return; }
-        if (exact.length === 1) pick = exact[0];
-        else { setOptions(opts.slice(0, 10)); setMileInfo('Уточните город для расчёта.'); return; }
-      }
-      const box = boxFor(weightG / 1000);
-      const params = new URLSearchParams({ to: String(pick.code), weightG: String(weightG), l: String(box.length), w: String(box.width), h: String(box.height) });
-      const data = await lookup<Record<string, { sum?: number } | null>>(`rates?${params}`, req);
-      if (req !== mileReq.current) return;
-      const cost = Number(data[method]?.sum);
-      if (!(cost > 0 && Number.isFinite(cost))) { setMileInfo('Нет тарифа для этого способа. Выберите другой способ получения.'); return; }
-      setMile(String(cost).replace('.', ','));
-      setMileInfo('Тариф получен из калькулятора TaoPost. Оплата при получении.');
-    } catch {
-      if (req === mileReq.current) setMileInfo('Ответ СДЭК недоступен. Повторите запрос, введите тариф или откройте калькулятор на сайте.');
-    } finally { if (req === mileReq.current) { mileReq.current = null; setMileBusy(false); } }
-  }
+  const ymParams = JSON.stringify({ place: 'calculator', mode: buyout ? 'buyout' : 'self', weight: d?.billableWeight ?? null, city: picked?.city ?? null, total: full ? result.totalRub : null, totalMax: full ? result.totalMaxRub : null });
 
   // Пример экономии: две посылки до 1 кг против одной общей (initSaving6 в макете).
   const deliveryOf = (kg: number) => computePriceCalc({ buyout: false, lines: [{ qty: 1, weightKg: kg, priceCny: 0 }], rate: 0, lastMileRub: 0 }).delivery!;
@@ -224,12 +250,12 @@ export default function A7Calculator({ title = 'Стоимость достав�
                 <div className="rowhead" hidden={entries.length < 2}>
                   <b>Товар {i + 1}</b>
                   <button type="button" className="deleteItem" hidden={entries.length < 2} aria-label={`Удалить товар ${i + 1}`}
-                    onClick={() => { setEntries((prev) => prev.filter((x) => x.id !== e.id)); clearMile(); }}>Удалить</button>
+                    onClick={() => { setEntries((prev) => prev.filter((x) => x.id !== e.id)); }}>Удалить</button>
                 </div>
                 <div className="chips examples7" role="group" aria-label={`Примеры веса товара № ${i + 1}`}>
                   {PRESETS.map((p) => (
                     <button key={p.id} type="button" aria-pressed={lines[i].weightKg === p.weightKg}
-                      onClick={() => { patch(e.id, { kg: cash(Number(p.weightKg)), touched: true }); clearMile(); }}>
+                      onClick={() => { patch(e.id, { kg: cash(Number(p.weightKg)), touched: true }); }}>
                       {p.label}<span className="kg7">{cash(Number(p.weightKg))}&nbsp;кг</span>
                     </button>
                   ))}
@@ -237,9 +263,9 @@ export default function A7Calculator({ title = 'Стоимость достав�
                 <label>Вес одной вещи, кг<input className="kg" id={i === 0 ? 'weight' : undefined} ref={(el) => { kgRefs.current[e.id] = el; }}
                   inputMode="decimal" maxLength={9} placeholder="Укажите вес" aria-describedby="hintWeight"
                   aria-invalid={(e.kg || e.touched) && !lines[i].weightKg ? true : false}
-                  value={e.kg} onChange={(ev) => { patch(e.id, { kg: ev.target.value, touched: true }); clearMile(); }} /></label>
+                  value={e.kg} onChange={(ev) => { patch(e.id, { kg: ev.target.value, touched: true }); }} /></label>
                 <label>Шт.<input className="count" type="number" min={1} max={9999} step={1} aria-invalid={!lines[i].qty}
-                  value={e.qty} onChange={(ev) => { patch(e.id, { qty: ev.target.value }); clearMile(); }} /></label>
+                  value={e.qty} onChange={(ev) => { patch(e.id, { qty: ev.target.value }); }} /></label>
                 <label hidden={!buyout}>Цена за шт., ¥<input className="cny" inputMode="decimal" placeholder="0,00" maxLength={11}
                   aria-invalid={buyout && !!e.price && !lines[i].priceCny} value={e.price} onChange={(ev) => patch(e.id, { price: ev.target.value })} /></label>
               </div>
@@ -257,45 +283,38 @@ export default function A7Calculator({ title = 'Стоимость достав�
             <small id="fxInfo" role="status">{fxInfo}</small>
           </div>
           <div id="quick7" hidden={!known || blocked}>
-            <div aria-live="polite"><span id="quickTitle7">{scope}</span><strong id="quickSum7">{known ? `≈ ${money(knownAmount)}` : ''}</strong><small id="quickNote7" hidden={!quickNote}>{quickNote}</small></div>
+            <div aria-live="polite"><span id="quickTitle7">{scope}</span><strong id="quickSum7">{!known ? '' : knownText.startsWith('от') ? knownText : `≈ ${knownText}`}</strong><small id="quickNote7" hidden={!quickNote}>{quickNote}</small></div>
             <button id="toTotal7" type="button" onClick={() => { estimateRef.current?.scrollIntoView({ block: 'start' }); estimateRef.current?.focus({ preventScroll: true }); }}>К расчёту ↓</button>
           </div>
           <label htmlFor="receive">Как получите посылку?</label>
-          <select id="receive" ref={receiveRef} value={receive} onChange={(ev) => { setReceive(ev.target.value as typeof receive); clearMile(); }}>
-            <option value="self">Самовывоз в Москве</option>
+          <select id="receive" ref={receiveRef} value={receive} onChange={(ev) => { setReceive(ev.target.value as typeof receive); }}>
             <option value="pickup">В пункте СДЭК</option>
             <option value="courier">Курьером СДЭК</option>
+            <option value="self">Самовывоз в Москве</option>
           </select>
           <div id="mileFields" hidden={self}>
-            <div className="local">
-              <label>Город<input id="city" ref={cityRef} list="places" placeholder="Ваш город" autoComplete="off" maxLength={60} value={city}
-                onChange={(ev) => { setCity(ev.target.value); clearMile(); }} /></label>
-              <label>Тариф СДЭК, ₽<input id="mile" inputMode="decimal" maxLength={8} placeholder="Сумма" value={mile}
-                onChange={(ev) => { mileReq.current?.abort(); setMileBusy(false); setOptions([]); setMile(ev.target.value); setMileInfo(ev.target.value ? 'Тариф введён вручную.' : 'Запросите тариф по городу и весу или введите сумму вручную.'); }} /></label>
+            <label htmlFor="city">Город</label>
+            <input id="city" ref={cityRef} placeholder="Начните вводить город" autoComplete="off" maxLength={90} value={city} aria-describedby="mileInfo"
+              onChange={(ev) => { setCity(ev.target.value); setPicked(null); setOptions([]); setCityInfo(''); }} />
+            <div id="cityOptions" hidden={!options.length || !!picked}>
+              {options.map((c) => <button key={c.code} type="button" onClick={() => pickCity(c)}>{cityLabel(c)}</button>)}
             </div>
-            <datalist id="places">{PLACES.map((p) => <option key={p} value={p} />)}</datalist>
-            <div id="cityOptions" hidden={!options.length}>
-              {options.map((c) => {
-                const label = c.fullName || [c.city, c.region].filter(Boolean).join(', ');
-                return <button key={c.code} type="button" onClick={() => { setCity(label); void getMile(c); }}>{label}</button>;
-              })}
-            </div>
-            <button type="button" id="lookupMile" ref={lookupRef} disabled={mileBusy} onClick={() => getMile()}>Узнать тариф СДЭК</button>
             <small id="mileInfo" role="status">{mileInfo}</small>
+            <button type="button" id="lookupMile" hidden={!mileFailed && !cityInfo.startsWith('Не удалось')} onClick={() => setAttempt((n) => n + 1)}>Повторить</button>
           </div>
         </div>
 
         <div className={`estimate${!full && !blocked ? ' pending5' : ''}`} id="estimate7" tabIndex={-1} ref={estimateRef}>
           <span className="object o-scale" aria-hidden="true" />
           <div id="sumTitle">{sumTitle}</div>
-          <output htmlFor="weight" id="sum" aria-live="polite" hidden={partial !== null}>{sum}</output>
+          <output htmlFor="weight" id="sum" className={full && result.totalMaxRub !== result.totalRub ? 'range' : undefined} aria-live="polite" hidden={partial !== null}>{sum}</output>
           <output id="partialAmount5" aria-live="polite" hidden={partial === null}>{partial}</output>
           <div id="formula">{formula}</div>
           <div className="breakdown">
             <div hidden={!buyout}><span>Товары</span><b id="goods">{q ? money(q.goodsRub) : complete ? yuan(orderTotal) : '—'}</b></div>
             <div hidden={!buyout}><span id="feeLabel">{q ? `Выкуп · ${q.commissionIsMin ? 'минимум' : `${Math.round(q.commissionPct * 100)}%`}` : 'Выкуп'}</span><b id="fee">{q ? money(q.commissionRub) : '—'}</b></div>
             <div><span id="cargoTitle">{d ? `До Москвы · ${cash(d.billableWeight)} кг × ${money(d.rateRub)}` : 'Китай → Москва'}</span><b id="cargo">{d ? money(d.costRub) : '—'}</b></div>
-            <div><span id="endCity">{self ? 'Самовывоз в Москве' : `${receive === 'pickup' ? 'Пункт СДЭК' : 'Курьер СДЭК'}${city ? ` · ${city}` : ''}`}</span><b id="localSum">{self ? '0 ₽' : hasMile && valid ? money(mileNum) : 'Уточнить'}</b></div>
+            <div><span id="endCity">{self ? 'Самовывоз в Москве' : `${receive === 'pickup' ? 'Пункт СДЭК' : 'Курьер СДЭК'}${picked ? ` · ${picked.city}` : ''}`}</span><b id="localSum">{self ? '0 ₽' : mile ? mileText : mileBusy ? 'Считаем…' : 'Уточнить'}</b></div>
           </div>
           <div id="timing6" hidden={!q}>
             {q && <div>Товар и выкуп после проверки заявки · {money(q.payNowRub)}</div>}
