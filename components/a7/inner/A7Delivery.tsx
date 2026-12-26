@@ -9,8 +9,8 @@ const cash = (n: number) => n.toLocaleString('ru-RU');
 // Экран «Доставка из Китая» A7 Ready (#delivery) для /tarify. Ставки и сроки — из настроек проекта.
 const METHODS: [string, string, string][] = [
   ['truck', 'Авто', `Для покупок от одной вещи. Минимальная оплата за посылку — ${RETAIL_BASE_RUB} ₽.`],
-  ['plane', 'Авиа', `От ${cash(AIR_FROM_RUB)} ₽/кг, минимум 1 кг: ${AIR_STANDARD_ONLY_TEXT}. Ориентир до Москвы — ${AIR_DAYS_TEXT} после отправки из Китая.`],
-  ['jet', 'Авиа экспресс', `Минимум 1 кг: ${AIR_EXPRESS_RATES_TEXT}. Ноутбуки и дорогие бренды считает менеджер. Ориентир до Москвы — ${AIR_EXPRESS_DAYS_TEXT} после отправки из Китая.`],
+  ['plane', 'Авиа 10 дней', `${cash(AIR_FROM_RUB)} ₽/кг, минимум 1 кг: ${AIR_STANDARD_ONLY_TEXT}. Ориентир до Москвы — ${AIR_DAYS_TEXT} после отправки из Китая.`],
+  ['jet', 'Авиа 1–3 дня', `Минимум 1 кг: ${AIR_EXPRESS_RATES_TEXT}. Косметику, парфюм, электронику и дорогие бренды считает менеджер. Ориентир до Москвы — ${AIR_EXPRESS_DAYS_TEXT} после отправки из Китая.`],
 ];
 
 export default function A7Delivery() {
@@ -27,8 +27,8 @@ export default function A7Delivery() {
       <div className="ways" role="group" aria-label="Способ доставки">
         {[
           ['truck', 'Авто', `${CARGO_DAYS_MIN}–${CARGO_DAYS_MAX} дней`, `${RETAIL_BASE_RUB} ₽/кг`],
-          ['plane', 'Авиа', AIR_DAYS_TEXT, `от ${cash(AIR_FROM_RUB)} ₽/кг`],
-          ['jet', 'Авиа экспресс', AIR_EXPRESS_DAYS_TEXT, `от ${cash(AIR_EXPRESS_FROM_RUB)} ₽/кг`],
+          ['plane', 'Авиа 10 дней', 'без электроники', `${cash(AIR_FROM_RUB)} ₽/кг`],
+          ['jet', 'Авиа 1–3 дня', 'одежда, обувь, текстиль', `${cash(AIR_EXPRESS_FROM_RUB)} ₽/кг`],
         ].map(([o, name, days, price], i) => (
           <button key={name} type="button" data-way={i} aria-pressed={way === i} onClick={() => setWay(i)}>
             <span aria-hidden="true" className={`object o-${o}`} /><span><b>{name}</b><small>{days}</small></span><strong>{price}</strong>

@@ -369,10 +369,10 @@ export default function A7Calculator({ title = 'Стоимость достав�
       <div id="tariffs" className="cap tariffs"><h3>Способы доставки</h3><a href="/tarify">Условия <INext /></a></div>
       <div className="prices" id="cost">
         <div><b><span className="object o-truck" aria-hidden="true" />Авто</b><span>{CARGO_DAYS_MIN}–{CARGO_DAYS_MAX} дней</span><b>{RETAIL_BASE_RUB} ₽/кг <small>до {RETAIL_TIERS[1].fromKg} кг</small></b></div>
-        <div><b><span className="object o-plane" aria-hidden="true" />Авиа</b><span>{AIR_DAYS_TEXT}</span><b>от {cash(AIR_FROM_RUB)} ₽/кг</b></div>
-        <div><b><span className="object o-jet" aria-hidden="true" />Авиа экспресс</b><span>{AIR_EXPRESS_DAYS_TEXT}</span><b>от {cash(AIR_EXPRESS_FROM_RUB)} ₽/кг</b></div>
+        <div><b><span className="object o-plane" aria-hidden="true" />Авиа {AIR_DAYS_TEXT}</b><span>без электроники</span><b>{cash(AIR_FROM_RUB)} ₽/кг</b></div>
+        <div><b><span className="object o-jet" aria-hidden="true" />Авиа {AIR_EXPRESS_DAYS_TEXT}</b><span>одежда, обувь, текстиль</span><b>{cash(AIR_EXPRESS_FROM_RUB)} ₽/кг</b></div>
       </div>
-      <p className="fine">Авто от {RETAIL_TIERS[1].fromKg} кг — {RETAIL_TIERS[1].rateRub} ₽/кг, от {RETAIL_TIERS[2].fromKg} кг — {RETAIL_TIERS[2].rateRub} ₽/кг. Оплачиваемый вес округляется вверх до 0,5 кг, минимум к оплате — 1 кг. Ставка авиа зависит от типа товара, минимум — 1 кг, выше — без округления. Электронику везём только экспрессом.</p>
+      <p className="fine">Авто от {RETAIL_TIERS[1].fromKg} кг — {RETAIL_TIERS[1].rateRub} ₽/кг, от {RETAIL_TIERS[2].fromKg} кг — {RETAIL_TIERS[2].rateRub} ₽/кг. Оплачиваемый вес округляется вверх до 0,5 кг, минимум к оплате — 1 кг. Ставка авиа зависит от типа товара, минимум — 1 кг, выше — без округления. Косметика и электроника — индивидуально, электронику везём только тарифом «1–3 дня».</p>
     </section>
   );
 }
