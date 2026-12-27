@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { articles } from '@/lib/blog';
+import { hasCityCalculator } from '@/lib/cityPilot';
 import { CITIES } from '@/lib/cities';
 import { MARKETPLACES } from '@/lib/marketplaces';
 import { SERVICES } from '@/lib/services';
@@ -19,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const cityPages: MetadataRoute.Sitemap = CITIES.map((c) => ({
     url: `https://taopost.ru/kak-zakazat-iz-kitaya/${c.slug}`,
-    lastModified: CONTENT_UPDATED,
+    lastModified: hasCityCalculator(c.slug) ? new Date('2026-12-27') : CONTENT_UPDATED,
     changeFrequency: 'monthly' as const,
     priority: 0.75,
   }));

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CALC_TYPES, CARGO_DAYS_MAX, CARGO_DAYS_MIN, CDEK_RANGE_NOTE, MIN_BUYOUT_CNY, computePriceCalc, mileQuery, parseAmount, rangeText, type MileRange } from '@/lib/priceCalc';
 import { AIR_EXPRESS_FROM_RUB, AIR_EXPRESS_DAYS_TEXT, AIR_FROM_RUB, AIR_DAYS_TEXT, RETAIL_BASE_RUB, RETAIL_TIERS } from '@/lib/retailTariff';
+import { ymReachGoal } from '@/lib/metrika';
 import { ORDER_EVENT } from '@/lib/showcase';
 import { INext, IUp } from '../icons';
 import { useFlow, useOtherFlow } from './HomeFlow';
@@ -38,7 +39,12 @@ async function lookup<T>(path: string, controller: AbortController): Promise<T> 
   } finally { clearTimeout(timer); }
 }
 
-export default function A7Calculator({ title = 'Стоимость доставки и выкупа' }: { title?: string }) {
+type Destination = { name: string; slug: string; pickupInMoscow: boolean };
+
+export default function A7Calculator({ title = 'Стоимость доставки и выкупа', destination }: {
+  title?: string;
+  destination?: Destination;
+}) {
   const { flow, setFlow } = useFlow();
   const hideSelf = useOtherFlow('self'), hideHelp = useOtherFlow('help');
   const buyout = flow === 'help';
@@ -46,11 +52,11 @@ export default function A7Calculator({ title = 'Стоимость достав�
   const [rate, setRate] = useState('');
   const [fxInfo, setFxInfo] = useState('Курс нужен, чтобы перевести стоимость покупки в рубли.');
   const [fxBusy, setFxBusy] = useState(false);
-  const [receive, setReceive] = useState<'self' | 'pickup' | 'courier'>('pickup');
-  const [city, setCity] = useState('');
+  const [receive, setReceive] = useState<'self' | 'pickup' | 'courier'>(destination?.pickupInMoscow ? 'self' : 'pickup');
+  const [city, setCity] = useState(destination?.name ?? '');
   const [picked, setPicked] = useState<City | null>(null);
   const [options, setOptions] = useState<City[]>([]);
-  const [cityInfo, setCityInfo] = useState('');
+  const [cityInfo, setCityInfo] = useState(destination ? 'Проверяем город…' : '');
   const [attempt, setAttempt] = useState(0);
   // Ответ хранится вместе с запросом: в сумму идёт только цена для текущих города и веса.
   const [answer, setAnswer] = useState<{ key: string; rates: Rates | null } | null>(null);
@@ -186,6 +192,17 @@ export default function A7Calculator({ title = 'Стоимость достав�
   const subtotal = !full && !blocked && (d || q)
     ? (buyout && !q ? 'Стоимость покупки и комиссия пока не учтены' : !hasMile ? `СДЭК${picked ? ` · ${picked.city}` : ''} оплачивается отдельно` : '')
     : '';
+  // Считаем только готовую смету после ввода, один раз за сценарий на странице.
+  const measured = useRef(new Set<string>());
+  useEffect(() => {
+    if (!destination || !full || measured.current.has(flow)) return;
+    const timer = setTimeout(() => {
+      measured.current.add(flow);
+      ymReachGoal('city_calculation', { page: destination.slug, mode: flow, receive });
+    }, 750);
+    return () => clearTimeout(timer);
+  }, [destination, flow, full, receive, totalText]);
+
   const notes: string[] = [];
   if (d && result.weightKg < 1) notes.push('Можно объединить покупки. Если общий вес с упаковкой останется в пределах 1 кг, цена до Москвы не изменится.');
   if (d && d.billableWeight >= 35) notes.push(`Ставка ${money(d.rateRub)}/кг применяется ко всему весу после округления.`);
@@ -194,15 +211,22 @@ export default function A7Calculator({ title = 'Стоимость достав�
   if (!self && hasMile) notes.push('СДЭК оплачивается при получении.');
   notes.push(`До Москвы — ${CARGO_DAYS_MIN}–${CARGO_DAYS_MAX} дней с отправки из Китая.`);
 
+  if (destination && mile && mile.periodMin > 0 && mile.periodMax >= mile.periodMin) {
+    const period = mile.periodMin === mile.periodMax ? mile.periodMin : `${mile.periodMin}–${mile.periodMax}`;
+    notes.push(`СДЭК после передачи в Москве — ещё ${period} дн.`);
+  }
+
   // Кнопка «Указать вес / цену / курс / город / тариф» (render6 в макете).
   const firstGap = entries.findIndex((e, i) => !lines[i].weightKg || !lines[i].qty);
   const needPrice = buyout && !complete, needRate = buyout && !rateNum;
+  const retryCity = !picked && cityInfo.startsWith('Не удалось');
   const action = firstGap >= 0 ? (!lines[firstGap].weightKg ? 'Указать вес' : 'Указать количество')
-    : needPrice ? 'Указать цену товара' : needRate ? 'Получить курс юаня' : !picked ? 'Указать город' : mileBusy ? 'Считаем СДЭК…' : mileFailed ? 'Повторить расчёт СДЭК' : 'Выбрать другой способ';
+    : needPrice ? 'Указать цену товара' : needRate ? 'Получить курс юаня' : retryCity ? 'Повторить поиск города' : !picked ? 'Указать город' : mileBusy ? 'Считаем СДЭК…' : mileFailed ? 'Повторить расчёт СДЭК' : 'Выбрать другой способ';
   function resolve() {
     if (firstGap >= 0) { const el = kgRefs.current[entries[firstGap].id]; el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: 'center' }); return; }
     if (needPrice) { document.querySelector<HTMLInputElement>('#lines .cny')?.focus(); return; }
     if (needRate) { fxRef.current?.click(); return; }
+    if (retryCity) { setAttempt((n) => n + 1); return; }
     if (!picked) { cityRef.current?.focus(); return; }
     if (mileFailed) { setAttempt((n) => n + 1); return; }
     if (!mileBusy) receiveRef.current?.focus();
@@ -213,7 +237,7 @@ export default function A7Calculator({ title = 'Стоимость достав�
   const scope = !d ? 'Выкуп без доставки' : full && !self ? (buyout ? 'С выкупом и СДЭК' : 'С доставкой СДЭК') : q ? 'С выкупом до Москвы' : 'Доставка до Москвы';
   const quickNote = !d ? 'Укажите вес для расчёта доставки' : buyout && !q ? 'Без стоимости покупки и выкупа' : !hasMile ? 'СДЭК пока не включён' : '';
 
-  const ymParams = JSON.stringify({ place: 'calculator', mode: buyout ? 'buyout' : 'self', weight: d?.billableWeight ?? null, city: picked?.city ?? null, total: full ? result.totalRub : null, totalMax: full ? result.totalMaxRub : null });
+  const ymParams = JSON.stringify({ place: 'calculator', page: destination?.slug, mode: buyout ? 'buyout' : 'self', weight: d?.billableWeight ?? null, city: picked?.city ?? null, total: full ? result.totalRub : null, totalMax: full ? result.totalMaxRub : null });
 
   // Пример экономии: две посылки до 1 кг против одной общей (initSaving6 в макете).
   const deliveryOf = (kg: number) => computePriceCalc({ buyout: false, lines: [{ qty: 1, weightKg: kg, priceCny: 0 }], rate: 0, lastMileRub: 0 }).delivery!;
@@ -238,8 +262,8 @@ export default function A7Calculator({ title = 'Стоимость достав�
             <button type="button" aria-pressed={flow === 'self'} onClick={(e) => switchFlow('self', e)}>Куплю сам</button>
             <button type="button" aria-pressed={flow === 'help'} onClick={(e) => switchFlow('help', e)}>Нужен выкуп</button>
           </div>
-          <h3>Авто до Москвы</h3>
-          <a href="#calculator" className="city7" onClick={(e) => { e.preventDefault(); setReceive('pickup'); setTimeout(() => cityRef.current?.focus(), 30); }}>Узнать цену до моего города →</a>
+          <h3>{destination && !self ? 'Авто до Москвы + СДЭК' : 'Авто до Москвы'}</h3>
+          {!destination && <a href="#calculator" className="city7" onClick={(e) => { e.preventDefault(); setReceive('pickup'); setTimeout(() => cityRef.current?.focus(), 30); }}>Узнать цену до моего города →</a>}
           <small>Посылка до 1 кг стоит {RETAIL_BASE_RUB} ₽, даже если весит 100 г. Введите вес с упаковкой или выберите пример.</small>
           <div id="minimum" role="status" hidden={!buyout} className={blocked ? 'warning' : undefined}>
             {complete ? `Сумма ${yuan(orderTotal)} · минимум ${MIN_BUYOUT_CNY} ¥` : `Выкуп от ${MIN_BUYOUT_CNY} ¥ с одной площадки`}

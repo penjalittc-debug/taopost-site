@@ -8,6 +8,10 @@ import PageHero from '@/components/PageHero';
 import PageCta from '@/components/PageCta';
 import { CITIES, getCityBySlug } from '@/lib/cities';
 import { articles } from '@/lib/blog';
+import { hasCityCalculator } from '@/lib/cityPilot';
+import { RETAIL_BASE_RUB } from '@/lib/retailTariff';
+import { MIN_BUYOUT_CNY } from '@/lib/priceCalc';
+import { CityDelivery, registerHref, telegramHref, cityDescription } from './CityDelivery';
 import s from './city.module.css';
 
 type Params = { gorod: string };
@@ -23,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   // Уникальное описание из локального текста города — чтобы Google не считал
   // страницы городов дубликатами. Берём первое предложение localText.
   const firstSentence = city.localText ? city.localText.split('. ')[0].trim() + '.' : '';
-  const description = firstSentence
+  const description = hasCityCalculator(city.slug) ? cityDescription(city) : firstSentence
     ? `${firstSentence} Срок — ${city.deliveryDays} (авто) или ${city.deliveryDaysAvia} (авиа). Выкуп с Taobao, Poizon, 1688 — комиссия 10% (мин. 500 ₽), от 15 000 ₽ — 7%, от 35 000 ₽ — 5%.`
     : `Пошаговая инструкция как заказать товары из Китая ${city.nameIn}. Доставка с Taobao, Poizon, Pinduoduo, 1688 ${city.nameIn} — ${city.deliveryDays}. Выкуп, проверка, гарантия сохранности.`;
   return {
@@ -34,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     },
     openGraph: {
       title: `Доставка из Китая ${city.nameIn} — TaoPost`,
-      description: `Доставка ${city.nameIn} за ${city.deliveryDays}. Выкуп с Taobao, Poizon, 1688, Pinduoduo.`,
+      description: hasCityCalculator(city.slug) ? description : `Доставка ${city.nameIn} за ${city.deliveryDays}. Выкуп с Taobao, Poizon, 1688, Pinduoduo.`,
       url: `https://taopost.ru/kak-zakazat-iz-kitaya/${city.slug}`,
     },
   };
@@ -114,10 +118,15 @@ export default async function CityGuidePage({ params }: { params: Promise<Params
   const city = getCityBySlug(gorod);
   if (!city) notFound();
 
+  const pilot = hasCityCalculator(city.slug);
   const otherCities = CITIES.filter((c) => c.slug !== city.slug).slice(0, 12);
   const featuredArticles = articles.slice(0, 4);
 
   const cityFaq = [
+    ...(pilot ? [{
+      q: 'Можно заказать одну вещь без комиссии за выкуп?',
+      a: `Да. Зарегистрируйтесь, укажите адрес склада и код клиента при покупке, затем добавьте трек-номер в кабинете. При самостоятельной оплате продавцу комиссии за выкуп нет. Если покупаем за вас, минимальная сумма товаров с одной площадки — ${MIN_BUYOUT_CNY} ¥.`,
+    }] : []),
     {
       q: `Сколько идёт посылка из Китая ${city.nameIn}?`,
       a: `Авто-доставка занимает ${city.deliveryDays} с момента отправки нашим складом. Авиа — ${city.deliveryDaysAvia}. К этому добавьте 1–3 дня на выкуп товара продавцом и приёмку на нашем складе в Гуанчжоу.`,
@@ -175,9 +184,13 @@ export default async function CityGuidePage({ params }: { params: Promise<Params
       telephone: '+7 977 696-77-78',
     },
     areaServed: { '@type': 'City', name: city.name },
-    description: `Карго доставка товаров из Китая ${city.nameIn} с Taobao, Poizon, Pinduoduo, 1688. Срок ${city.deliveryDays} (авто) или ${city.deliveryDaysAvia} (авиа).`,
+    description: pilot ? cityDescription(city) : `Карго доставка товаров из Китая ${city.nameIn} с Taobao, Poizon, Pinduoduo, 1688. Срок ${city.deliveryDays} (авто) или ${city.deliveryDaysAvia} (авиа).`,
     offers: [
-      { '@type': 'Offer', name: 'Автодоставка', price: '390', priceCurrency: 'RUB', priceSpecification: { '@type': 'UnitPriceSpecification', price: '390', priceCurrency: 'RUB', unitCode: 'KGM' } },
+      pilot ? {
+        '@type': 'Offer', name: 'Автодоставка до Москвы, посылка до 1 кг',
+        price: String(RETAIL_BASE_RUB), priceCurrency: 'RUB',
+        eligibleQuantity: { '@type': 'QuantitativeValue', maxValue: 1, unitCode: 'KGM' },
+      } : { '@type': 'Offer', name: 'Автодоставка', price: '390', priceCurrency: 'RUB', priceSpecification: { '@type': 'UnitPriceSpecification', price: '390', priceCurrency: 'RUB', unitCode: 'KGM' } },
       { '@type': 'Offer', name: 'Авиадоставка', price: '1600', priceCurrency: 'RUB', priceSpecification: { '@type': 'UnitPriceSpecification', price: '1600', priceCurrency: 'RUB', unitCode: 'KGM' } },
     ],
     url: `https://taopost.ru/kak-zakazat-iz-kitaya/${city.slug}`,
@@ -189,9 +202,10 @@ export default async function CityGuidePage({ params }: { params: Promise<Params
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
       <div className="innerpage">
-      <Header />
+      <Header localCalculator={pilot} />
       <main>
 
+        {pilot ? <CityDelivery city={city} /> : <>
         {/* Hero */}
         <PageHero
           parent={{ label: 'Как заказать из Китая', href: '/kak-zakazat-iz-kitaya' }}
@@ -272,6 +286,8 @@ export default async function CityGuidePage({ params }: { params: Promise<Params
             </div>
           </div>
         </section>
+
+        </>}
 
         {/* Guides by platform */}
         <section className={s.guides}>
@@ -377,17 +393,26 @@ export default async function CityGuidePage({ params }: { params: Promise<Params
           </div>
         </section>
 
-        <PageCta
+        {pilot ? (
+          <PageCta
+            title={`Начните с адреса склада в Китае`}
+            lede="После регистрации в личном кабинете появятся адрес склада в Гуанчжоу и ваш код клиента."
+            actions={[
+              { label: 'Зарегистрироваться', href: registerHref, external: true, ymGoal: 'cabinet_click', ymParams: JSON.stringify({ place: 'city_bottom', page: city.slug }) },
+              { label: 'Telegram', href: telegramHref, external: true, variant: 'ghost', ymGoal: 'telegram_click', ymParams: JSON.stringify({ place: 'city_bottom', page: city.slug }) },
+            ]}
+          />
+        ) : <PageCta
           title={`Заказать из Китая ${city.nameIn}`}
           lede="Менеджер ответит за 5 минут — поможет с выбором товара, оформлением и доставкой"
           actions={[
             { label: 'Начать заказ →', href: 'https://t.me/Taopostchat_official', variant: 'primary', external: true },
             { label: 'Telegram канал', href: 'https://t.me/Taopostchat_official', variant: 'ghost', external: true },
           ]}
-        />
+        />}
 
       </main>
-      <Footer />
+      <Footer localCalculator={pilot} />
       </div>
     </>
   );

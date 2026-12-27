@@ -1,4 +1,6 @@
 'use client';
+import { usePathname } from 'next/navigation';
+import { hasCityCalculator } from '@/lib/cityPilot';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { computePriceCalc } from '@/lib/priceCalc';
 import { IClose, INext, IUp } from './icons';
@@ -20,6 +22,8 @@ const MENU: [string, [string, string][]][] = [
 ];
 
 export default function A7Modal() {
+  const pathname = usePathname();
+  const localCalculator = pathname.startsWith('/kak-zakazat-iz-kitaya/') && hasCityCalculator(pathname.split('/')[2]);
   const ref = useRef<HTMLDialogElement>(null);
   const [state, setState] = useState<{ kind: A7ModalKind; place?: string; text?: string } | null>(null);
 
@@ -43,7 +47,7 @@ export default function A7Modal() {
       id="modal"
       ref={ref}
       onClose={() => { setState(null); document.dispatchEvent(new Event('a7:modal-closed')); }}
-      onClick={(e) => { if (e.target === ref.current) close(); if ((e.target as HTMLElement).closest?.('#panel a[href^="/"]')) close(); }}
+      onClick={(e) => { if (e.target === ref.current) close(); if ((e.target as HTMLElement).closest?.('#panel a[href^="/"], #panel .menu7 a[href="#calculator"]')) close(); }}
     >
       <button className="icon closer" aria-label="Закрыть" id="closer" type="button" onClick={close}><IClose /></button>
       <div id="panel">
@@ -80,7 +84,7 @@ export default function A7Modal() {
             {MENU.map(([name, links]) => (
               <Fragment key={name}>
                 <h4>{name}</h4>
-                {links.map(([href, t]) => <a key={href} href={href}>{t}<INext /></a>)}
+                {links.map(([href, t]) => <a key={href} href={localCalculator && href === '/#calculator' ? '#calculator' : href}>{t}<INext /></a>)}
               </Fragment>
             ))}
             <h4>Связаться</h4>

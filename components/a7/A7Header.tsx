@@ -14,7 +14,7 @@ const NAV: [string, string][] = [
   ['/business', 'Для бизнеса'],
 ];
 
-export default function A7Header() {
+export default function A7Header({ localCalculator = false }: { localCalculator?: boolean }) {
   const { winter } = useSeason();
   return (
     <header className="wrap flex spread">
@@ -23,7 +23,7 @@ export default function A7Header() {
         <img src="/a7/brand-a4a7ad61d7f0.svg" alt="TaoPost" />
       </a>
       <nav className="flex">
-        {NAV.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+        {NAV.map(([href, label]) => <a key={href} href={localCalculator && href === '/#calculator' ? '#calculator' : href}>{label}</a>)}
       </nav>
       <div className="flex compact">
         <a className="track" href="https://app.taopost.ru/?src=site" target="_blank" rel="noopener noreferrer" data-ym-goal="cabinet_click" data-ym-params='{"place":"header_track"}'>Отследить</a>

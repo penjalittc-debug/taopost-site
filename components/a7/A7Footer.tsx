@@ -12,7 +12,7 @@ const COLS: [string, [string, string][]][] = [
   ['Клиентам', [['/prilozhenie', 'Приложение'], ['/oferta', 'Оферта'], ['/privacy', 'Конфиденциальность'], ['/oferta-vykup', 'Оферта на выкуп'], ['/terms', 'Соглашение']]],
 ];
 
-export default function A7Footer() {
+export default function A7Footer({ localCalculator = false }: { localCalculator?: boolean }) {
   return (
     <footer id="contacts">
       <div className="wrap">
@@ -31,7 +31,7 @@ export default function A7Footer() {
                 <a href="https://app.taopost.ru/?src=site" target="_blank" rel="noopener noreferrer" data-ym-goal="cabinet_click" data-ym-params='{"place":"footer_track"}'>Отследить посылку</a>
               )}
               {title === 'Клиентам' && <FooterLogin />}
-              {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+              {links.map(([href, label]) => <a key={href} href={localCalculator && href === '/#calculator' ? '#calculator' : href}>{label}</a>)}
             </div>
           ))}
         </div>
