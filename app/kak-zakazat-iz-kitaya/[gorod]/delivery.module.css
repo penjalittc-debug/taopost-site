@@ -73,3 +73,9 @@
   .offer :global(.object) { width: 52px; }
   .examples { padding: 20px; }
 }
+.examples .total { font-weight: 600; color: var(--g); }
+.examples small { display: block; color: var(--muted); line-height: 1.45; }
+@media (max-width: 480px) {
+  .examples div { align-items: baseline; flex-wrap: wrap; }
+  .local h2, .copy h1 { overflow-wrap: anywhere; }
+}

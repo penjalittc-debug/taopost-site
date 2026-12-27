@@ -39,7 +39,7 @@ async function lookup<T>(path: string, controller: AbortController): Promise<T> 
   } finally { clearTimeout(timer); }
 }
 
-type Destination = { name: string; slug: string; pickupInMoscow: boolean };
+type Destination = { code?: number; name: string; slug: string; pickupInMoscow: boolean };
 
 export default function A7Calculator({ title = 'Стоимость доставки и выкупа', destination }: {
   title?: string;
@@ -54,9 +54,13 @@ export default function A7Calculator({ title = 'Стоимость достав�
   const [fxBusy, setFxBusy] = useState(false);
   const [receive, setReceive] = useState<'self' | 'pickup' | 'courier'>(destination?.pickupInMoscow ? 'self' : 'pickup');
   const [city, setCity] = useState(destination?.name ?? '');
-  const [picked, setPicked] = useState<City | null>(null);
+  // На страницах с проверенным кодом не выбираем город по одному названию:
+  // например, СДЭК возвращает несколько населённых пунктов с названием Казань.
+  const [picked, setPicked] = useState<City | null>(() => destination?.code
+    ? { code: destination.code, city: destination.name }
+    : null);
   const [options, setOptions] = useState<City[]>([]);
-  const [cityInfo, setCityInfo] = useState(destination ? 'Проверяем город…' : '');
+  const [cityInfo, setCityInfo] = useState(destination && !picked ? 'Проверяем город…' : '');
   const [attempt, setAttempt] = useState(0);
   // Ответ хранится вместе с запросом: в сумму идёт только цена для текущих города и веса.
   const [answer, setAnswer] = useState<{ key: string; rates: Rates | null } | null>(null);
