@@ -419,6 +419,8 @@ async function handleB2B(data: Payload, traffic?: Traffic) {
   // 1) Главный канал — админка приложения. Приняла — письмо не шлём.
   const appNumber = await sendToApp({
     kind: isOpt ? 'opt' : 'b2b',
+    toCity: isOpt ? cutStr(data.toCity, 80) : undefined,
+    weight: isOpt ? cutStr(data.weight, 40) : undefined,
     phone,
     contactVia: ci.via,
     messenger: ci.messenger,

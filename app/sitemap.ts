@@ -1,3 +1,4 @@
+import { cargoCities,cargoPath } from '@/lib/cargoCities';
 import { MetadataRoute } from 'next';
 import { articles } from '@/lib/blog';
 import { hasCityCalculator } from '@/lib/cityPilot';
@@ -36,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // закрывают коммерческие запросы, которых не было ни на одной странице.
   const servicePages: MetadataRoute.Sitemap = SERVICES.map((s) => ({
     url: `https://taopost.ru/${s.slug}`,
-    lastModified: new Date('2026-09-18'),
+    lastModified: new Date(s.slug==='kargo-dostavka'?'2026-12-28':'2026-09-18'),
     changeFrequency: 'monthly' as const,
     priority: 0.9,
   }));
@@ -99,6 +100,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     ...cityPages,
+    ...cargoCities.map(c=>({url:'https://taopost.ru'+cargoPath(c),lastModified:new Date('2026-12-28'),changeFrequency:'monthly' as const,priority:0.8})),
     {
       url: 'https://taopost.ru/blog',
       lastModified: CONTENT_UPDATED,

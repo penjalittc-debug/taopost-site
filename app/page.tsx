@@ -206,7 +206,7 @@ export default async function Home() {
           <A7Business />
           <A7End />
         </main>
-        <A7Footer />
+        <A7Footer hideCargo />
       </HomeFlowProvider>
       <TelegramFloat />
       <OrderDialog />

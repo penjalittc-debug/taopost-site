@@ -11,8 +11,7 @@ import { A7SeasonProvider } from "@/components/a7/A7Season";
 import A7Modal from "@/components/a7/A7Modal";
 import MetrikaTracker from "@/components/MetrikaTracker";
 import AppLinkSource from "@/components/AppLinkSource";
-import ExitIntent from "@/components/ExitIntent";
-import StickyMobileCTA from "@/components/StickyMobileCTA";
+import RetailPrompts from "@/components/RetailPrompts";
 import CookieNotice from "@/components/CookieNotice";
 
 // Шрифт — локальные файлы (app/fonts.css, public/fonts), не next/font/google:
@@ -77,7 +76,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: `history.scrollRestoration = 'manual'; if (!location.hash) window.scrollTo(0, 0);` }} />
       </head>
       <body className="font-rubik a7">
-        <Script id="yandex-metrika" strategy="afterInteractive">{`
+        {process.env.NEXT_PUBLIC_OPT_PREVIEW !== "1" && <><Script id="yandex-metrika" strategy="afterInteractive">{`
           (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
             m[i].l=1*new Date();
@@ -91,7 +90,7 @@ export default function RootLayout({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="https://mc.yandex.ru/watch/108426590" style={{position:'absolute', left:'-9999px'}} alt="" />
           </div>
-        </noscript>
+        </noscript></>}
         <MetrikaTracker />
         {/* Пробрасывает канал, с которого человек пришёл на сайт, в ссылки на
             приложение — иначе в регистрациях все сливаются в «сайт». */}
@@ -101,8 +100,7 @@ export default function RootLayout({
           {children}
           <A7Modal />
         </A7SeasonProvider>
-        <StickyMobileCTA />
-        <ExitIntent />
+        <RetailPrompts />
         <CookieNotice />
       </body>
     </html>
