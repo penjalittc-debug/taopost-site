@@ -98,6 +98,7 @@ export default function Estimate({ city }: { city?: CargoCity } = {}) {
     setDemo(false);
     if (!started.current) {
       ymReachGoal('opt_calc_used', { route: city?.slug ?? 'base' });
+      ymReachGoal('tp_cargo_calc', { route: city?.slug ?? 'base' });
       started.current = true;
     }
   }
@@ -172,13 +173,18 @@ export default function Estimate({ city }: { city?: CargoCity } = {}) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      if (!res.ok || !(await res.json()).ok) throw Error();
+      const result = res.ok ? await res.json() : null;
+      if (!result?.ok) throw Error();
       setStatus('done');
-      ymReachGoal('opt_form_submit', {
+      const event = {
         route: city?.slug ?? 'base',
         mode: include ? 'estimate' : 'product',
         contactVia: via,
-      });
+      };
+      ymReachGoal('opt_form_submit', event);
+      if (result.cargoRecorded === true && payload.traffic?.utmSource !== 'qa_release') {
+        ymReachGoal('tp_cargo_lead', event);
+      }
     } catch {
       setStatus('error');
     }

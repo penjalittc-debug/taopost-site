@@ -437,6 +437,10 @@ async function handleB2B(data: Payload, traffic?: Traffic) {
     page: pagePath,
   });
   if (appNumber !== null) {
+    // Только подтверждённая запись карго. Резервные каналы и антиспам не дают конверсию.
+    if (isOpt && /^\/kargo-dostavka(?:\/|$)/.test(pagePath) && appNumber > 0) {
+      return NextResponse.json({ ok: true, cargoRecorded: true });
+    }
     return NextResponse.json({ ok: true });
   }
 
