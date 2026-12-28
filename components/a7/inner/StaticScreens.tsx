@@ -40,7 +40,7 @@ export function A7Buy() {
     <main className="wrap sub" id="screen-buy">
 <a className="crumb" href="/"><IBack /> На главную</a>
 <div className="halves buy purchase">
-<div className="buyIntro"><h1 tabIndex={-1}>Выкуп по ссылке</h1>
+<div className="buyIntro"><h1 tabIndex={-1}>Выкуп товаров из Китая по ссылке</h1>
 <p>Выберите товар и подготовьте ссылку, фото и нужный вариант. Вы оплачиваете счёт в&nbsp;рублях, а&nbsp;мы выкупаем товар в&nbsp;Китае.</p>
 <div className="buyTerms"><strong>От 300 ¥ с одной площадки</strong><span>Комиссия 10%, минимум 500 ₽. От 15&nbsp;000&nbsp;₽ — 7%, от 35&nbsp;000&nbsp;₽ — 5%.</span><a className="textlink" href="/oferta-vykup">Условия выкупа <IUp /></a></div>
 <a className="btn" id="directBuy" href="https://app.taopost.ru/services/buyout?src=site" target="_blank" rel="noopener noreferrer" data-ym-goal="order_open" data-ym-params='{"place":"vykup_screen"}'>Оформить в приложении <IUp /></a>

@@ -18,7 +18,7 @@ export default function A7Hero() {
         <div className="wrap hero halves">
           <div className="copy">
             <div className="solo"><IBox />Доставка от одной вещи</div>
-            <h1>Покупки в Китае <br />с доставкой <br /><em>в Россию</em></h1>
+            <h1>Доставка покупок <br />из Китая <br /><em>в Россию</em></h1>
             <p className="intro">Покупайте на Taobao, 1688 и Poizon. Бесплатно сделаем до 5 фото и объединим покупки в одну посылку.</p>
             <a className="priceTag offer5" href="#calculator" data-ym-goal="scroll_to_calculator" data-ym-params='{"place":"hero"}'>
               <span aria-hidden="true" className="object o-truck" />

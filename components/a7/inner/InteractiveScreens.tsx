@@ -25,7 +25,7 @@ export function A7Guide() {
         <a href="/" className="crumb"><IBack /> На главную</a>
         <div><a href="/tarify">Тарифы</a><a href="/kak-zakazat-iz-kitaya" aria-current="page">Как заказать</a><a href="/faq">Помощь</a><a href="/business">Для бизнеса</a></div>
       </div>
-      <h1 tabIndex={-1}>Первая покупка в Китае</h1>
+      <h1 tabIndex={-1}>Как заказать товары из Китая</h1>
       <p className="lead">Выберите магазин и способ оплаты. Подскажем, как оформить заказ и где забрать посылку.</p>
       <div id="first7">
         <div className="start7">
