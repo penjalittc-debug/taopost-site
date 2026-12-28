@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import StoryToc from '@/components/a7/inner/StoryToc';
+import TocDetails from '@/components/a7/inner/TocDetails';
 import { IBack, INext } from '@/components/a7/icons';
 import { JOURNAL7 } from '@/components/a7/inner/journal7';
 import { articles, getArticleBySlug } from '@/lib/blog';
@@ -86,7 +87,10 @@ export default async function ArticlePage({ params }: Props) {
         url: 'https://taopost.ru/logo.png',
       },
     },
-    datePublished: article.date,
+    // Даты — в формате ISO (раньше сюда уходила строка «5 декабря 2026», которую поисковики не читают).
+    // Переписанная статья сохраняет дату первой публикации, дата правки идёт отдельно.
+    datePublished: article.publishedIso ?? article.isoDate,
+    dateModified: article.isoDate,
     url: `https://taopost.ru/blog/${article.slug}`,
     mainEntityOfPage: `https://taopost.ru/blog/${article.slug}`,
   };
@@ -160,11 +164,11 @@ export default async function ArticlePage({ params }: Props) {
               <h1 tabIndex={-1}>{article.title}</h1>
               <time dateTime={article.isoDate}>{article.date}</time>
             </div>
-            <div className="jStoryPic">{art(article, true)}</div>
+            <div className="jStoryPic">{art(article)}</div>
           </div>
           <div className="jReading">
             <aside>
-              <details open><summary>В статье</summary><StoryToc items={toc} /></details>
+              <TocDetails><summary>В статье</summary><StoryToc items={toc} /></TocDetails>
               {ctaLink('toc')}
             </aside>
             <article id="storyBody">

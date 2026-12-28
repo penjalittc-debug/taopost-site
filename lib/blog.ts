@@ -6,6 +6,8 @@ export interface Article {
   categoryColor: string;
   date: string;
   isoDate: string;
+  /** Дата первой публикации, если статью потом переписали (isoDate — дата последней правки). */
+  publishedIso?: string;
   readTime: string;
   keywords: string;
   content: string;
@@ -513,6 +515,7 @@ export const articles: Article[] = [
     categoryColor: '#f59e0b',
     date: '13 сентября 2026',
     isoDate: '2026-09-13',
+    publishedIso: '2026-04-08',
     readTime: '6 мин',
     keywords: 'нормы беспошлинного ввоза 2026, таможенный лимит посылки из китая, лимит 200 евро посылка, пошлина на посылки из китая, беспошлинный ввоз россия 2026, пошлина 5 процентов еаэс',
     content: `
@@ -814,6 +817,7 @@ export const articles: Article[] = [
     categoryColor: '#005C43',
     date: '5 декабря 2026',
     isoDate: '2026-12-05',
+    publishedIso: '2026-06-02',
     readTime: '9 мин',
     keywords: 'как заказать с пойзон, как заказать с poizon в россию, как заказать с пойзона самостоятельно, заказать с пойзон через посредника, как заказать с китайского пойзона, dewu как заказать, выкуп с poizon, доставка с poizon',
     content: `
@@ -2206,6 +2210,7 @@ export const articles: Article[] = [
     categoryColor: '#ff6600',
     date: '7 ноября 2026',
     isoDate: '2026-11-07',
+    publishedIso: '2026-06-01',
     readTime: '10 мин',
     keywords: 'как заказать с 1688 в россию, как заказывать с 1688, 1688 как заказывать в россию, как зарегистрироваться на 1688, как оплатить 1688, посредник 1688, выкуп с 1688, доставка с 1688, 1688 опт',
     content: `
