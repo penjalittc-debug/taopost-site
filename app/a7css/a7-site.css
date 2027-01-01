@@ -59,6 +59,14 @@
 .a7 #reader .crumbs7 { margin-bottom: 14px; }
 .a7 #storyBody aside { margin: 1.6em 0; }
 
+/* Статья на телефоне: текст начинается на первом экране. Обложка остаётся в списке блога и на широком
+   экране; оглавление свёрнуто (TocDetails). Замер 28.12.2026 на 390 px: текст начинался на 1 288 px. */
+@media (max-width: 740px) {
+  .a7 #reader .jIntro .jStoryPic { display: none; }
+  .a7 #reader .jReading { margin-top: 12px; }
+  .a7 #reader .jReading aside { margin-bottom: 16px; padding: 13px 17px; }
+}
+
 /* Действующие плавающие элементы сайта (их нет в макете) — в цветах и материалах A7. */
 .a7 .cn.cn { background: #fffdf8; color: var(--ink); box-shadow: var(--edge), 0 18px 40px -22px #11352d66; border: 1px solid var(--rule); border-radius: 14px; }
 .a7 .cn.cn :is(p, span, .cn__text) { color: var(--ink); }

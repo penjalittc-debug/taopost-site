@@ -9,7 +9,7 @@ import { SERVICES } from '@/lib/services';
 // Одна общая дата последнего контентного обновления. Обновлять вручную при
 // заметных правках макета/контента — тогда Google/Яндекс получают правдивый
 // сигнал вместо всегда-текущего `new Date()`, которому они перестают доверять.
-const CONTENT_UPDATED = new Date('2026-08-03');
+const CONTENT_UPDATED = new Date('2026-12-19'); // 19.12.2026 — сайт переведён на дизайн A7
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogArticles: MetadataRoute.Sitemap = articles.map((article) => ({

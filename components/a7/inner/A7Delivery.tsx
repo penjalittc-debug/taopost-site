@@ -22,7 +22,7 @@ export default function A7Delivery() {
         <a href="/" className="crumb"><IBack /> На главную</a>
         <div><a href="/tarify" aria-current="page">Тарифы</a><a href="/kak-zakazat-iz-kitaya">Как заказать</a><a href="/faq">Помощь</a><a href="/business">Для бизнеса</a></div>
       </div>
-      <h1 tabIndex={-1}>Доставка из Китая</h1>
+      <h1 tabIndex={-1}>Тарифы доставки из Китая в Россию</h1>
       <p className="lead">Выберите способ доставки до Москвы. Срок считаем с отправки со склада в Китае.</p>
       <div className="ways" role="group" aria-label="Способ доставки">
         {[
