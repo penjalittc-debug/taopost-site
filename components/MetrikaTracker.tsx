@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { ymHit, ymReachGoal } from '@/lib/metrika';
+import { IS_BY } from '@/lib/by';
 
 const SECTIONS: Record<string, { title: string; goal?: string }> = {
   about:        { title: 'TaoPost — О компании',     goal: 'view_about' },
@@ -23,7 +24,8 @@ export default function MetrikaTracker() {
       const cfg = SECTIONS[id];
       if (!cfg) return;
       seen.add(id);
-      ymHit(`${location.origin}/#${id}`, { title: cfg.title, referer: location.href });
+      // На taopost.by разделы страницы не считаем отдельными просмотрами: иначе цифры завышены.
+      if (!IS_BY) ymHit(`${location.origin}/#${id}`, { title: cfg.title, referer: location.href });
       if (cfg.goal) ymReachGoal(cfg.goal);
     };
 
@@ -69,6 +71,10 @@ export default function MetrikaTracker() {
         try { params = JSON.parse(raw); } catch { /* ignore */ }
       }
       ymReachGoal(goal, params);
+      // cabinet_click — это и «Отследить», и регистрация. Для taopost.by новых клиентов считаем отдельно.
+      if (IS_BY && el instanceof HTMLAnchorElement && el.href.includes('mode=register')) {
+        ymReachGoal('register_click', params);
+      }
     };
     document.addEventListener('click', onClick, { capture: true });
 

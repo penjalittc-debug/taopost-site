@@ -14,6 +14,7 @@ import AppLinkSource from "@/components/AppLinkSource";
 import RetailPrompts from "@/components/RetailPrompts";
 import CookieNotice from "@/components/CookieNotice";
 import { IS_BY } from "@/lib/by";
+import { YM_ID } from "@/lib/metrika";
 
 // Шрифт — локальные файлы (app/fonts.css, public/fonts), не next/font/google:
 // сборка на сервере в Москве падала, когда Google Fonts был недоступен (20.11.2026).
@@ -78,20 +79,20 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: `history.scrollRestoration = 'manual'; if (!location.hash) window.scrollTo(0, 0);` }} />
       </head>
       <body className="font-rubik a7">
-        {/* У taopost.by должен быть свой счётчик: посещения Беларуси не смешиваем с taopost.ru. */}
-        {process.env.NEXT_PUBLIC_OPT_PREVIEW !== "1" && !IS_BY && <><Script id="yandex-metrika" strategy="afterInteractive">{`
+        {/* Номер счётчика — lib/metrika.ts: у taopost.by он свой. */}
+        {process.env.NEXT_PUBLIC_OPT_PREVIEW !== "1" && YM_ID > 0 && <><Script id="yandex-metrika" strategy="afterInteractive">{`
           (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
             m[i].l=1*new Date();
             for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
             k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-          })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108426590', 'ym');
-          ym(108426590, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+          })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=${YM_ID}', 'ym');
+          ym(${YM_ID}, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
         `}</Script>
         <noscript>
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://mc.yandex.ru/watch/108426590" style={{position:'absolute', left:'-9999px'}} alt="" />
+            <img src={`https://mc.yandex.ru/watch/${YM_ID}`} style={{position:'absolute', left:'-9999px'}} alt="" />
           </div>
         </noscript></>}
         <MetrikaTracker />
