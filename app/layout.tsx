@@ -13,6 +13,7 @@ import MetrikaTracker from "@/components/MetrikaTracker";
 import AppLinkSource from "@/components/AppLinkSource";
 import RetailPrompts from "@/components/RetailPrompts";
 import CookieNotice from "@/components/CookieNotice";
+import { IS_BY } from "@/lib/by";
 
 // Шрифт — локальные файлы (app/fonts.css, public/fonts), не next/font/google:
 // сборка на сервере в Москве падала, когда Google Fonts был недоступен (20.11.2026).
@@ -35,7 +36,8 @@ export const metadata: Metadata = {
     apple: '/icon.png',
     shortcut: '/icon.png',
   },
-  verification: {
+  // У taopost.by будут свои подтверждения Вебмастера и Search Console.
+  verification: IS_BY ? undefined : {
     yandex: "3645f89ced68555a",
     google: "VFHewv95jRMQ5VGbuT82s-ODtkXKbS8b2Nz9VZ3LIZI",
   },
@@ -76,7 +78,8 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: `history.scrollRestoration = 'manual'; if (!location.hash) window.scrollTo(0, 0);` }} />
       </head>
       <body className="font-rubik a7">
-        {process.env.NEXT_PUBLIC_OPT_PREVIEW !== "1" && <><Script id="yandex-metrika" strategy="afterInteractive">{`
+        {/* У taopost.by должен быть свой счётчик: посещения Беларуси не смешиваем с taopost.ru. */}
+        {process.env.NEXT_PUBLIC_OPT_PREVIEW !== "1" && !IS_BY && <><Script id="yandex-metrika" strategy="afterInteractive">{`
           (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
             m[i].l=1*new Date();

@@ -1,0 +1,26 @@
+/* taopost.by: только то, чего нет в a7.css. */
+.a7 .byn { margin: 6px 0 0; font-size: 17px; color: #d7eee4; }
+.a7 .tier .bynCell { margin: 0 0 0 10px; display: inline; font-weight: 400; }
+.a7 .byExamples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.a7 .byExample { display: flex; flex-direction: column; gap: 4px; background: #fff; border-radius: 17px; box-shadow: var(--edge); padding: clamp(16px, 1.5vw, 24px); }
+.a7 .byExample b { font-weight: 550; font-size: clamp(17px, 1.34vw, 21px); letter-spacing: -.025em; }
+.a7 .byExample span { color: var(--muted); font-size: 15px; margin-bottom: auto; }
+.a7 .byExample strong { font-weight: 560; font-size: clamp(24px, 2vw, 32px); letter-spacing: -.04em; color: var(--g); margin-top: 16px; }
+.a7 .byExample small { margin: 0; }
+.a7 .byRoute { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: start; }
+.a7 .byText { max-width: 820px; }
+.a7 .byText h2 { font-size: clamp(26px, 2.3vw, 36px); margin-top: 44px; }
+.a7 .byText h2:first-child { margin-top: 0; }
+.a7 .byText p, .a7 .byText li { max-width: 68ch; }
+.a7 .byText ul { list-style: disc; padding-left: 22px; margin: 14px 0 0; color: var(--muted); font-size: 18px; line-height: 1.5; }
+.a7 .byText li { margin-top: 8px; }
+@media (max-width: 960px) {
+  .a7 .byExamples { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .a7 .byRoute { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 400px) { .a7 .byExamples { grid-template-columns: 1fr; } }
+/* Внутренние страницы: гирлянда не закрывает строку «На главную», меньше пустоты под заголовком. */
+.a7 main > .pageHero7 { border-top: 0; padding: 24px 0 0; }
+html.winter .a7 main > .pageHero7 { padding-top: 58px; }
+.a7 main > .pageHero7 + .block { padding-top: clamp(36px, 4vw, 60px); }
+.a7 #formula { margin-top: 8px; }

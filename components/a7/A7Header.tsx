@@ -3,10 +3,17 @@
 import { IMenu, ISend, ISnow, IUser } from './icons';
 import { openA7Modal } from './A7Modal';
 import { useSeason } from './A7Season';
+import { BY_APP, IS_BY } from '@/lib/by';
 
 // Шапка A7 Ready (source/index.html → header). Пункты макета ведут на действующие страницы.
 // Прежние ссылки шапки (тарифы, гарантии, о компании, блог, контакты) остались в подвале и меню.
-const NAV: [string, string][] = [
+const NAV: [string, string][] = IS_BY ? [
+  ['/kak-zakazat', 'Как заказать'],
+  ['/tarify', 'Тарифы'],
+  ['/poizon', 'Poizon'],
+  ['/taobao-1688', 'Taobao и 1688'],
+  ['/#calculator', 'Рассчитать'],
+] : [
   ['/kak-zakazat-iz-kitaya', 'Первая покупка'],
   ['/poizon', 'Подборка Poizon'],
   ['/vykup-tovarov', 'Выкуп по ссылке'],
@@ -26,7 +33,7 @@ export default function A7Header({ localCalculator = false }: { localCalculator?
         {NAV.map(([href, label]) => <a key={href} href={localCalculator && href === '/#calculator' ? '#calculator' : href}>{label}</a>)}
       </nav>
       <div className="flex compact">
-        <a className="track" href="https://app.taopost.ru/?src=site" target="_blank" rel="noopener noreferrer" data-ym-goal="cabinet_click" data-ym-params='{"place":"header_track"}'>Отследить</a>
+        <a className="track" href={IS_BY ? BY_APP : 'https://app.taopost.ru/?src=site'} target="_blank" rel="noopener noreferrer" data-ym-goal="cabinet_click" data-ym-params='{"place":"header_track"}'>Отследить</a>
         {winter && (
           <button type="button" id="pauseSnow" aria-pressed="false" aria-label="Остановить анимацию" title="Остановить анимацию">
             <ISnow /><span className="state" aria-hidden="true" />

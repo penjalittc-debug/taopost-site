@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { BY_SRC, IS_BY } from '@/lib/by';
 
 /**
  * Пробрасывает источник посетителя с сайта в приложение.
@@ -64,7 +65,8 @@ export default function AppLinkSource() {
           // Отметка «пришёл через сайт» (05.12.2026): по ней приложение даёт
           // новому клиенту скидку 10 % на доставку. Ставим всегда — источник
           // ниже может смениться на рекламный канал, а отметка должна дойти.
-          if (url.searchParams.get('via') !== 'site') {
+          // На taopost.by отметку не ставим: скидку для Беларуси не решали.
+          if (!IS_BY && url.searchParams.get('via') !== 'site') {
             url.searchParams.set('via', 'site');
             a.href = url.toString();
           }
@@ -72,7 +74,7 @@ export default function AppLinkSource() {
           // 'site' и 'blog' — заглушки «канал неизвестен»: известный канал
           // их заменяет. Любую другую метку в ссылке не трогаем.
           const current = url.searchParams.get('src');
-          if (current && current !== 'site' && current !== 'blog') return;
+          if (current && current !== 'site' && current !== 'blog' && current !== BY_SRC) return;
           url.searchParams.set('src', stored!.s);
           if (stored!.c) url.searchParams.set('utm_campaign', stored!.c);
           // Название статьи без её метки blog вводит в заблуждение — убираем.

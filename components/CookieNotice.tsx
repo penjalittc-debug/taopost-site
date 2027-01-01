@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { IS_BY, RU_ORIGIN } from '@/lib/by';
 
 const STORAGE_KEY = 'taopost.cookie_notice.v1';
 
@@ -30,7 +31,7 @@ export default function CookieNotice() {
     <div className="cn" role="region" aria-label="Уведомление об использовании cookies">
       <div className="cn__text">
         Сайт использует cookies и обрабатывает персональные данные в соответствии с{' '}
-        <a href="/privacy">политикой конфиденциальности</a>. Продолжая пользоваться сайтом,
+        <a href={IS_BY ? `${RU_ORIGIN}/privacy` : '/privacy'}>политикой конфиденциальности</a>. Продолжая пользоваться сайтом,
         вы соглашаетесь с этим.
       </div>
       <div className="cn__actions">

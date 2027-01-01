@@ -4,6 +4,7 @@ import { hasCityCalculator } from '@/lib/cityPilot';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { computePriceCalc } from '@/lib/priceCalc';
 import { IClose, INext, IUp } from './icons';
+import { BY_APP, BY_REGISTER, IS_BY } from '@/lib/by';
 
 // Единое окно макета A7 Ready (dialog#modal → #panel): вход, регистрация, меню, видео склада.
 // Открывается событием a7:modal из любого компонента — как popup() в source/service.js.
@@ -11,11 +12,15 @@ export type A7ModalKind = 'login' | 'register' | 'menu' | 'video' | 'example' | 
 export const openA7Modal = (kind: A7ModalKind, place?: string, text?: string) =>
   window.dispatchEvent(new CustomEvent('a7:modal', { detail: { kind, place, text } }));
 
-const APP = 'https://app.taopost.ru/?src=site';
-const REGISTER = 'https://app.taopost.ru/auth?mode=register&src=site';
+const APP = IS_BY ? BY_APP : 'https://app.taopost.ru/?src=site';
+const REGISTER = IS_BY ? BY_REGISTER : 'https://app.taopost.ru/auth?mode=register&src=site';
 
 // Меню телефона: группы макета, ссылки — на действующие страницы сайта.
-const MENU: [string, [string, string][]][] = [
+const MENU: [string, [string, string][]][] = IS_BY ? [
+  ['Покупки', [['/kak-zakazat', 'Как заказать'], ['/#calculator', 'Рассчитать до Минска'], ['/tarify', 'Тарифы']]],
+  ['Магазины', [['/poizon', 'Poizon'], ['/taobao-1688', 'Taobao и 1688']]],
+  ['TaoPost', [['/voprosy', 'Частые вопросы'], ['/kontakty', 'Контакты'], ['/dokumenty', 'Документы']]],
+] : [
   ['Покупки', [['/kak-zakazat-iz-kitaya', 'Первая покупка'], ['/#calculator', 'Рассчитать доставку'], ['/vykup-tovarov', 'Выкуп по ссылке'], ['/tarify', 'Тарифы']]],
   ['Магазины', [['/poizon', 'Подборка Poizon'], ['/taobao', 'Маркетплейсы'], ['/blog', 'Блог и инструкции']]],
   ['TaoPost', [['/faq', 'Помощь'], ['/kontakty', 'Контакты'], ['/o-kompanii', 'О компании'], ['/garantii', 'Гарантии'], ['/business', 'Для бизнеса']]],

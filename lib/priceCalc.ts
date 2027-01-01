@@ -36,9 +36,9 @@ function feeFor(goodsRub: number) {
   return { pct: step.pct, feeRub: Math.max(MIN_FEE_RUB, byPct), isMin: byPct < MIN_FEE_RUB };
 }
 
-/** Оплачиваемый вес: вверх до 0,5 кг, минимум 1 кг. */
-function billableKg(kg: number): number {
-  return Math.max(1, Math.ceil((Math.round(kg * 1000) / 1000) / 0.5) * 0.5);
+/** Оплачиваемый вес: вверх до 0,5 кг, минимум 1 кг (у taopost.by — 5 кг). */
+function billableKg(kg: number, minKg: number): number {
+  return Math.max(minKg, Math.ceil((Math.round(kg * 1000) / 1000) / 0.5) * 0.5);
 }
 
 /** Коробка под вес — для тарифа СДЭК (копия STANDARD_BOXES, lib/cdekBox). */
@@ -78,10 +78,13 @@ export function mileQuery(cityCode: number, weightG: number, goodsRub: number): 
   return q.toString();
 }
 
-export function computePriceCalc({ buyout, lines: all, rate, lastMileRub, lastMileMaxRub = lastMileRub }: {
+export function computePriceCalc({ buyout, lines: all, rate, lastMileRub, lastMileMaxRub = lastMileRub, rateFor = retailRate, minKg = 1 }: {
   buyout: boolean; lines: CalcLine[]; rate: number; lastMileRub: number;
   /** Верхняя граница СДЭК; не задана — равна нижней, null — неизвестна. */
   lastMileMaxRub?: number | null;
+  /** Ставка за кг по оплачиваемому весу; у taopost.by своя (lib/by.ts). */
+  rateFor?: (billableKg: number) => number;
+  minKg?: number;
 }) {
   const lines = all.filter((l) => l.qty > 0);
   const priced = buyout ? lines.filter((l) => l.priceCny > 0) : [];
@@ -106,8 +109,8 @@ export function computePriceCalc({ buyout, lines: all, rate, lastMileRub, lastMi
   const weightKg = Math.round(lines.reduce((s, l) => s + l.weightKg * l.qty, 0) * 1000) / 1000;
   let delivery = null;
   if (weightKg > 0) {
-    const billableWeight = billableKg(weightKg);
-    const rateRub = retailRate(billableWeight);
+    const billableWeight = billableKg(weightKg, minKg);
+    const rateRub = rateFor(billableWeight);
     delivery = { billableWeight, rateRub, costRub: billableWeight * rateRub };
   }
 

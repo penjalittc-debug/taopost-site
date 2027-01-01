@@ -3,12 +3,13 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Calculator as CalcIcon, Send, ShoppingBag, X } from 'lucide-react';
 import { ORDER_EVENT } from '@/lib/showcase';
+import { IS_BY } from '@/lib/by';
 
 const SHOW_AFTER_PX = 600;
 const DISMISS_KEY = 'taopost.sticky_cta_dismissed';
 
 export default function StickyMobileCTA() {
-  const home = usePathname() === '/';
+  const home = usePathname() === '/' && !IS_BY;
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
@@ -52,7 +53,7 @@ export default function StickyMobileCTA() {
         </a>
       ) : (
         <a
-          href="#calculator"
+          href={IS_BY ? '/#calculator' : '#calculator'}
           className="smc__btn smc__btn--primary"
           data-ym-goal="sticky_calc_click"
         >

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Сборка taopost.by (NEXT_PUBLIC_SITE=by) лежит рядом и не затирает сборку taopost.ru.
+  distDir: process.env.NEXT_PUBLIC_SITE === 'by' ? '.next-by' : '.next',
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
