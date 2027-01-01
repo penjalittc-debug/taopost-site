@@ -21,9 +21,9 @@ export function byMeta(path: string, title: string, description: string): Metada
     },
     openGraph: {
       title, description, url, siteName: 'TaoPost', locale: 'ru_BY', type: 'website',
-      images: [{ url: `${BY_ORIGIN}/logo.png`, alt: 'TaoPost' }],
+      images: [{ url: `${BY_ORIGIN}/og-by.png`, width: 1200, height: 630, alt: 'TaoPost — доставка из Китая в Беларусь' }],
     },
-    twitter: { card: 'summary', title, description, images: [`${BY_ORIGIN}/logo.png`] },
+    twitter: { card: 'summary_large_image', title, description, images: [`${BY_ORIGIN}/og-by.png`] },
   };
 }
 
@@ -31,10 +31,44 @@ export function Json({ data }: { data: unknown }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
+export function FaqJson({ items }: { items: [string, string][] }) {
+  return <Json data={{
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: items.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+  }} />;
+}
+
+const SHOPS: [string, string, string][] = [
+  ['/taobao', 'Taobao', 'Розница: одежда, дом, хобби'],
+  ['/pinduoduo', 'Pinduoduo', 'Недорогие товары на каждый день'],
+  ['/1688', '1688', 'Опт и партии на продажу'],
+  ['/poizon', 'Poizon', 'Кроссовки и брендовая одежда'],
+];
+/** Ссылки между страницами площадок. */
+export function Shops({ current, title = 'Другие площадки' }: { current?: string; title?: string }) {
+  return (
+    <section className="wrap block">
+      <h2>{title}</h2>
+      <div className="byShops">
+        {SHOPS.filter(([href]) => href !== current).map(([href, name, note]) => (
+          <a key={href} href={href}><b>{name}</b><span>{note}</span><INext /></a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /** Внутренняя страница: шапка A7, содержимое, последний призыв. */
-export function ByPage({ crumb, title, lede, children, cta = true }: { crumb: string; title: string; lede: ReactNode; children: ReactNode; cta?: boolean }) {
+export function ByPage({ path, crumb, title, lede, children, cta = true }: { path: string; crumb: string; title: string; lede: ReactNode; children: ReactNode; cta?: boolean }) {
   return (
     <main>
+      <Json data={{
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Главная', item: BY_ORIGIN },
+          { '@type': 'ListItem', position: 2, name: crumb, item: `${BY_ORIGIN}${path}` },
+        ],
+      }} />
       <PageHero currentCrumb={crumb} title={title} lede={lede} />
       {children}
       {cta && <ByEnd />}

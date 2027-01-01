@@ -14,6 +14,13 @@
 .a7 .byText p, .a7 .byText li { max-width: 68ch; }
 .a7 .byText ul { list-style: disc; padding-left: 22px; margin: 14px 0 0; color: var(--muted); font-size: 18px; line-height: 1.5; }
 .a7 .byText li { margin-top: 8px; }
+/* Ссылки внутри текста и блок «Другие площадки». */
+.a7 .byText p a:not(.btn) { color: var(--g); text-decoration: underline; text-underline-offset: 3px; }
+.a7 .byShops { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
+.a7 .byShops a { position: relative; display: flex; flex-direction: column; gap: 4px; background: #fff; border-radius: 17px; box-shadow: var(--edge); padding: 20px 52px 20px 20px; }
+.a7 .byShops b { font-weight: 550; font-size: 20px; letter-spacing: -.025em; }
+.a7 .byShops span { color: var(--muted); font-size: 15px; }
+.a7 .byShops svg { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); }
 @media (max-width: 960px) {
   .a7 .byExamples { grid-template-columns: 1fr 1fr; gap: 10px; }
   .a7 .byRoute { grid-template-columns: 1fr; gap: 32px; }

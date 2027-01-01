@@ -14,7 +14,7 @@ const DOCS: [string, string][] = [
 
 export default function Page() {
   return (
-    <ByPage crumb="Документы" title="Документы" lede="Документы опубликованы на основном сайте taopost.ru." cta={false}>
+    <ByPage path="/dokumenty" crumb="Документы" title="Документы" lede="Документы опубликованы на основном сайте taopost.ru." cta={false}>
       <section className="wrap block byRoute">
         <div>
           <h2>Условия работы</h2>

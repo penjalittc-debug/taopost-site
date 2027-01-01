@@ -7,7 +7,7 @@ export const metadata = byMeta('/kontakty', 'Контакты TaoPost для к�
 
 export default function Page() {
   return (
-    <ByPage crumb="Контакты" title="Контакты" lede="Быстрее всего отвечаем в Telegram." cta={false}>
+    <ByPage path="/kontakty" crumb="Контакты" title="Контакты" lede="Быстрее всего отвечаем в Telegram." cta={false}>
       <section className="wrap sub public journal byContacts">
         <div className="jWays">
           <a className="jWay" href={TELEGRAM} target="_blank" rel="noopener noreferrer" data-ym-goal="telegram_click" data-ym-params='{"place":"by_kontakty"}'><span className="object o-mail" aria-hidden="true" /><span>Поддержка в Telegram</span><b>@Taopostchat_official</b><small>Каждый день с 9:00 до 22:00 по Минску и Москве</small><IUp /></a>

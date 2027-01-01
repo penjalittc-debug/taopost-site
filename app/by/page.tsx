@@ -9,16 +9,17 @@ import { BY_FAQ } from '@/lib/byFaq';
 import { getBynPer100, getCnyRate } from '@/lib/byRates';
 
 export const metadata = byMeta('/', `Доставка из Китая в Беларусь — от ${BY_MIN_RUB} ₽/кг до Минска | TaoPost`,
-  `Покупки с Taobao, Poizon и 1688 с доставкой в Минск. ${BY_BASE_RUB} ₽/кг, минимум ${BY_MIN_KG} кг, фактический вес. Склад в Китае, выкуп по ссылке, регистрация по +375.`);
+  `Доставка товаров из Китая в Минск: ${BY_BASE_RUB} ₽/кг, минимум ${BY_MIN_KG} кг, вес фактический. Taobao, Pinduoduo, 1688 и Poizon. Свой склад в Китае и выкуп по ссылке.`);
 
 const SHOPS: [string, string, string][] = [
   ['/poizon', '/a7/image-f638f12c4ba5.png', 'Poizon'],
-  ['/taobao-1688', '/a7/brand-fb852153f3f8.svg', 'Taobao'],
-  ['/taobao-1688#opt', '/a7/image-a5712b2ec6de.png', '1688'],
+  ['/taobao', '/a7/brand-fb852153f3f8.svg', 'Taobao'],
+  ['/pinduoduo', '/a7/image-9f6835c7e221.jpg', 'Pinduoduo'],
+  ['/1688', '/a7/image-a5712b2ec6de.png', '1688'],
 ];
 const serviceLd = {
   '@context': 'https://schema.org', '@type': 'Service', '@id': `${BY_ORIGIN}/#service`,
-  name: 'Доставка из Китая в Минск', serviceType: 'Доставка и выкуп товаров из Китая', url: BY_ORIGIN,
+  name: 'Доставка из Китая в Беларусь', serviceType: 'Доставка и выкуп товаров из Китая', url: BY_ORIGIN,
   areaServed: { '@type': 'Country', name: 'Беларусь' },
   provider: { '@type': 'Organization', name: 'TaoPost', legalName: 'Guangzhou Yashiming Import & Export Co., Ltd. (广州亚世名进出口有限公司)', url: BY_ORIGIN, logo: `${BY_ORIGIN}/logo.png`, email: 'support@taopost.ru' },
   offers: { '@type': 'Offer', priceCurrency: 'RUB', price: String(BY_BASE_RUB), priceSpecification: { '@type': 'UnitPriceSpecification', price: String(BY_BASE_RUB), priceCurrency: 'RUB', unitCode: 'KGM' } },

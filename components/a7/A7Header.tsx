@@ -10,8 +10,10 @@ import { BY_APP, IS_BY } from '@/lib/by';
 const NAV: [string, string][] = IS_BY ? [
   ['/kak-zakazat', 'Как заказать'],
   ['/tarify', 'Тарифы'],
+  ['/taobao', 'Taobao'],
+  ['/pinduoduo', 'Pinduoduo'],
+  ['/1688', '1688'],
   ['/poizon', 'Poizon'],
-  ['/taobao-1688', 'Taobao и 1688'],
   ['/#calculator', 'Рассчитать'],
 ] : [
   ['/kak-zakazat-iz-kitaya', 'Первая покупка'],

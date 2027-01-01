@@ -1,14 +1,14 @@
-import { ByPage, RouteRows, byMeta } from '@/components/by/blocks';
+import { ByPage, RouteRows, Shops, byMeta } from '@/components/by/blocks';
 import ByHow from '@/components/by/ByHow';
 import { BY_MIN_KG } from '@/lib/by';
 import { MIN_BUYOUT_CNY } from '@/lib/priceCalc';
 
-export const metadata = byMeta('/kak-zakazat', 'Как заказать из Китая в Беларусь — пошагово | TaoPost',
-  'Первая покупка на Taobao, Poizon или 1688 с доставкой в Минск: регистрация по +375, адрес склада в Китае, выкуп по ссылке и получение.');
+export const metadata = byMeta('/kak-zakazat', 'Как заказать из Китая в Беларусь — пошаговая инструкция | TaoPost',
+  'Как заказать товар из Китая в Беларусь через Taobao, Pinduoduo, 1688 или Poizon: регистрация по +375, адрес склада в Китае, выкуп по ссылке и получение.');
 
 export default function Page() {
   return (
-    <ByPage crumb="Как заказать" title="Как заказать из Китая в Беларусь" lede="Купите товар сами или поручите это нам. В обоих случаях посылка придёт в Минск.">
+    <ByPage path="/kak-zakazat" crumb="Как заказать" title="Как заказать из Китая в Беларусь" lede="Купите товар сами или поручите это нам. В обоих случаях посылка придёт в Минск.">
       <ByHow />
       <section className="wrap block byRoute">
         <div><h2>Что будет с посылкой</h2><p>Статус виден в личном кабинете. Там же придёт счёт за доставку.</p></div>
@@ -24,6 +24,7 @@ export default function Page() {
           <li>Собирайте посылку от {BY_MIN_KG} кг: за меньший вес оплата такая же.</li>
         </ul>
       </section>
+      <Shops title="Где покупать в Китае" />
     </ByPage>
   );
 }

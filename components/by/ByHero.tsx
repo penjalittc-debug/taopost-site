@@ -14,8 +14,8 @@ export default function ByHero({ byn }: { byn: string }) {
         <div className="wrap hero halves">
           <div className="copy">
             <div className="solo"><IBox />Одна цена до Минска</div>
-            <h1>Покупки в Китае <br />с доставкой <br /><em>в Минск</em></h1>
-            <p className="intro">Покупайте на Taobao, 1688 и Poizon. Соберём покупки из разных магазинов в одну посылку и привезём в Минск через Москву.</p>
+            <h1>Доставка <br />из Китая <br /><em>в Беларусь</em></h1>
+            <p className="intro">Покупайте на Taobao, Pinduoduo, 1688 и Poizon. Соберём покупки из разных магазинов в одну посылку и привезём в Минск через Москву.</p>
             <a className="priceTag offer5" href="#calculator" data-ym-goal="scroll_to_calculator" data-ym-params='{"place":"by_hero"}'>
               <span aria-hidden="true" className="object o-truck" />
               <span><b>{BY_BASE_RUB} ₽/кг</b><span>{byn ? `${byn} · ` : ''}от {BY_MIN_KG} кг</span></span>

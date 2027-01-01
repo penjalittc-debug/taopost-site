@@ -7,7 +7,7 @@ export const RU_ORIGIN = 'https://taopost.ru';
 
 // src=taopost.by: приложение засчитает источник «сайт», но без скидки 10 % новым клиентам с taopost.ru
 // (lib/welcomeDiscount приложения: скидку дают только src=site/blog и via=site). Её для Беларуси не решали.
-// country=BY приложение пока не читает — страну в анкете клиент выбирает сам.
+// country=BY приложение читает с 01.01.2027: в анкете сразу выбрана Беларусь и код +375.
 export const BY_SRC = 'taopost.by';
 export const BY_APP = `https://app.taopost.ru/?src=${BY_SRC}`;
 export const BY_REGISTER = `https://app.taopost.ru/auth?mode=register&country=BY&src=${BY_SRC}`;
@@ -49,7 +49,9 @@ export const BY_PAGES: { path: string; ru?: string }[] = [
   { path: '/', ru: '/' },
   { path: '/tarify', ru: '/tarify' },
   { path: '/poizon', ru: '/poizon' },
-  { path: '/taobao-1688' },
+  { path: '/taobao', ru: '/taobao' },
+  { path: '/pinduoduo', ru: '/pinduoduo' },
+  { path: '/1688', ru: '/1688' },
   { path: '/kak-zakazat', ru: '/kak-zakazat-iz-kitaya' },
   { path: '/voprosy', ru: '/faq' },
   { path: '/kontakty', ru: '/kontakty' },
