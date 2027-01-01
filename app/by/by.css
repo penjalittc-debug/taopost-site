@@ -31,3 +31,16 @@
 html.winter .a7 main > .pageHero7 { padding-top: 58px; }
 .a7 main > .pageHero7 + .block { padding-top: clamp(36px, 4vw, 60px); }
 .a7 #formula { margin-top: 8px; }
+/* Статьи: четыре карточки по две в ряд, таблицы внутри текста. */
+.a7 .byJournal .lead { margin: 14px 0 34px; }
+.a7 .byPosts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 20px; }
+.a7 .byPosts h2 { font-size: clamp(22px, 1.9vw, 30px); letter-spacing: -.033em; line-height: 1.19; }
+.a7 .byTable { overflow-x: auto; margin: 0 0 1.4em; background: #fff; border-radius: 16px; box-shadow: var(--edge); }
+.a7 .byTable table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; overflow-wrap: normal; }
+.a7 .byTable th, .a7 .byTable td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.a7 .byTable tr:last-child td { border-bottom: 0; }
+.a7 .byTable th { font-weight: 570; color: var(--g); }
+.a7 .byTable td:first-child { font-weight: 550; }
+@media (max-width: 740px) { .a7 .byTable th, .a7 .byTable td { padding: 10px 12px; } .a7 .byTable table { font-size: 15px; } }
+@media (max-width: 550px) { .a7 .byPosts { grid-template-columns: 1fr; } }
+html.winter .a7 main > .byJournal { padding-top: 58px; }

@@ -56,4 +56,10 @@ export const BY_PAGES: { path: string; ru?: string }[] = [
   { path: '/voprosy', ru: '/faq' },
   { path: '/kontakty', ru: '/kontakty' },
   { path: '/dokumenty' },
+  // Статьи (тексты — lib/byBlog.ts). Пары на taopost.ru нет: тексты свои, под Беларусь.
+  { path: '/blog' },
+  { path: '/blog/taobao-na-russkom' },
+  { path: '/blog/1688-na-russkom' },
+  { path: '/blog/skolko-stoit-posylka-iz-kitaya-v-minsk' },
+  { path: '/blog/skolko-idet-posylka-iz-kitaya-v-minsk' },
 ];

@@ -19,7 +19,7 @@ const REGISTER = IS_BY ? BY_REGISTER : 'https://app.taopost.ru/auth?mode=registe
 const MENU: [string, [string, string][]][] = IS_BY ? [
   ['Покупки', [['/kak-zakazat', 'Как заказать'], ['/#calculator', 'Рассчитать до Минска'], ['/tarify', 'Тарифы']]],
   ['Магазины', [['/taobao', 'Taobao'], ['/pinduoduo', 'Pinduoduo'], ['/1688', '1688'], ['/poizon', 'Poizon']]],
-  ['TaoPost', [['/voprosy', 'Частые вопросы'], ['/kontakty', 'Контакты'], ['/dokumenty', 'Документы']]],
+  ['TaoPost', [['/blog', 'Статьи'], ['/voprosy', 'Частые вопросы'], ['/kontakty', 'Контакты'], ['/dokumenty', 'Документы']]],
 ] : [
   ['Покупки', [['/kak-zakazat-iz-kitaya', 'Первая покупка'], ['/#calculator', 'Рассчитать доставку'], ['/vykup-tovarov', 'Выкуп по ссылке'], ['/tarify', 'Тарифы']]],
   ['Магазины', [['/poizon', 'Подборка Poizon'], ['/taobao', 'Маркетплейсы'], ['/blog', 'Блог и инструкции']]],

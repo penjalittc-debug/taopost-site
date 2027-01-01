@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- разметка A7: обычные ссылки, как на taopost.ru */
 import ByCalculator from '@/components/by/ByCalculator';
 import { ByPage, RouteRows, TierTable, byMeta } from '@/components/by/blocks';
 import { BY_LADDER_TEXT, BY_MIN_KG, TELEGRAM } from '@/lib/by';
@@ -41,7 +42,7 @@ export default async function Page() {
         </ul>
         <h2>Как посчитать стоимость доставки</h2>
         <p>Взвешиваем упакованную коробку и округляем вес вверх до 0,5 кг. Объёмный вес не считаем: лёгкая, но большая коробка стоит столько же, сколько маленькая того же веса. Если вышло меньше {BY_MIN_KG} кг, к оплате будет {BY_MIN_KG} кг.</p>
-        <p>Цена не зависит от магазина: покупки с <a href="/taobao">Taobao</a>, <a href="/pinduoduo">Pinduoduo</a>, <a href="/1688">1688</a> и <a href="/poizon">Poizon</a> едут по одной ставке.</p>
+        <p>Цена не зависит от магазина: покупки с <a href="/taobao">Taobao</a>, <a href="/pinduoduo">Pinduoduo</a>, <a href="/1688">1688</a> и <a href="/poizon">Poizon</a> едут по одной ставке. Расчёты на 5, 10 и 40 кг — в статье <a href="/blog/skolko-stoit-posylka-iz-kitaya-v-minsk">«Сколько стоит посылка из Китая в Минск»</a>.</p>
       </section>
     </ByPage>
   );

@@ -9,7 +9,7 @@ import { BY_APP, IS_BY } from '@/lib/by';
 const COLS: [string, [string, string][]][] = IS_BY ? [
   ['Покупки', [['/kak-zakazat', 'Как заказать'], ['/taobao', 'Taobao'], ['/pinduoduo', 'Pinduoduo'], ['/1688', '1688'], ['/poizon', 'Poizon']]],
   ['Доставка', [['/#calculator', 'Калькулятор'], ['/tarify', 'Тарифы до Минска']]],
-  ['TaoPost', [['/voprosy', 'Частые вопросы'], ['/kontakty', 'Контакты'], ['https://taopost.ru', 'Сайт для России']]],
+  ['TaoPost', [['/blog', 'Статьи'], ['/voprosy', 'Частые вопросы'], ['/kontakty', 'Контакты'], ['https://taopost.ru', 'Сайт для России']]],
   ['Клиентам', [['/dokumenty', 'Документы']]],
 ] : [
   ['Покупки', [['/kak-zakazat-iz-kitaya', 'Как заказать'], ['/vykup-tovarov', 'Выкуп по ссылке'], ['/poizon', 'Подборка Poizon'], ['/taobao', 'Маркетплейсы'], ['/blog', 'Блог'], ['/1688', '1688'], ['/pinduoduo', 'Pinduoduo'], ['/tmall', 'Tmall']]],

@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- разметка A7: обычные ссылки, как на taopost.ru */
 import { ByFaq, ByPage, Examples, FaqJson, Shops, byMeta } from '@/components/by/blocks';
 import ByHow from '@/components/by/ByHow';
 import { BY_BASE_RUB, BY_MIN_KG, BY_MIN_SUM_RUB, MINSK_DAYS_TEXT } from '@/lib/by';
@@ -24,7 +25,7 @@ export default async function Page() {
       <section className="wrap block byText">
         <h2>Таобао на русском: как искать товары</h2>
         <p>Карточки товаров на Taobao написаны на китайском. Проще всего искать по фото: нажмите на значок камеры в строке поиска и загрузите снимок вещи. На компьютере страницу переведёт браузер.</p>
-        <p>Не поняли описание или размер? Пришлите ссылку в чат, переведём бесплатно.</p>
+        <p>Не поняли описание или размер? Пришлите ссылку в чат, переведём бесплатно. Иероглифы из карточки и готовые слова для поиска собрали в статье <a href="/blog/taobao-na-russkom">«Таобао на русском»</a>.</p>
         <h2>Как выбрать продавца</h2>
         <ul>
           <li>Смотрите отзывы с фотографиями покупателей, а не только общую оценку.</li>

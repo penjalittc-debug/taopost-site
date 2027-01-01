@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- разметка A7: обычные ссылки, как на taopost.ru */
 import { ByPage, RouteRows, Shops, byMeta } from '@/components/by/blocks';
 import ByHow from '@/components/by/ByHow';
 import { BY_MIN_KG } from '@/lib/by';
@@ -11,7 +12,7 @@ export default function Page() {
     <ByPage path="/kak-zakazat" crumb="Как заказать" title="Как заказать из Китая в Беларусь" lede="Купите товар сами или поручите это нам. В обоих случаях посылка придёт в Минск.">
       <ByHow />
       <section className="wrap block byRoute">
-        <div><h2>Что будет с посылкой</h2><p>Статус виден в личном кабинете. Там же придёт счёт за доставку.</p></div>
+        <div><h2>Что будет с посылкой</h2><p>Статус виден в личном кабинете. Там же придёт счёт за доставку.</p><p><a className="textlink" href="/blog/skolko-idet-posylka-iz-kitaya-v-minsk">Сроки по этапам</a></p></div>
         <RouteRows />
       </section>
       <section className="wrap block byText">
