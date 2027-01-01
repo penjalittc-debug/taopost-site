@@ -10,7 +10,7 @@ export default function Page() {
     <ByPage path="/kontakty" crumb="Контакты" title="Контакты" lede="Быстрее всего отвечаем в Telegram." cta={false}>
       <section className="wrap sub public journal byContacts">
         <div className="jWays">
-          <a className="jWay" href={TELEGRAM} target="_blank" rel="noopener noreferrer" data-ym-goal="telegram_click" data-ym-params='{"place":"by_kontakty"}'><span className="object o-mail" aria-hidden="true" /><span>Поддержка в Telegram</span><b>@Taopostchat_official</b><small>Каждый день с 9:00 до 22:00 по Минску и Москве</small><IUp /></a>
+          <a className="jWay" href={TELEGRAM} target="_blank" rel="noopener noreferrer" data-ym-goal="telegram_click" data-ym-params='{"place":"by_kontakty"}'><span className="object o-mail" aria-hidden="true" /><span>Поддержка в Telegram</span><b>@Taopostchat_official</b><small>Пн–сб с 9:00 до 18:00 по Минску и Москве</small><IUp /></a>
           <a className="jWay" href="tel:+79776967778" data-ym-goal="phone_click"><span className="object o-phone" aria-hidden="true" /><span>Телефон в России</span><b>+7 977 696-77-78</b><small>Пн–пт с 10:00 до 19:00</small><IUp /></a>
           <a className="jWay" href="mailto:support@taopost.ru" data-ym-goal="email_click"><span className="object o-book" aria-hidden="true" /><span>Электронная почта</span><b>support@taopost.ru</b><small>Официальные обращения</small><IUp /></a>
         </div>
